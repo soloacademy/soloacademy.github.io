@@ -181,32 +181,23 @@ var POINT=hdg('原子のつくり',true)+
  '<p>周期表の縦の列ごとに、できるイオンの電荷が決まっています。</p>'+figCharge()+figIonList()+
  SM+'→ イオンがわかれば、化合物の化学式もある程度予想できる。</p>';
 
-var H1='(1) 次の原子がイオンになったとき、陽子と電子の数を書きなさい。';
-var SOL1=HD+'(1)</p>'+wrap(ionSvg(R1,"ans"))+SM+'Naは電子を1個失って1+、Oは電子を2個受けとって2−のイオンになります。</p>'+
- HD+'(2)</p>'+figIonList(false);
-function ir(k,a,f,c){return '<p style="margin:.3rem 0">'+k+' '+a+'　<b class="'+c+'">'+f+'</b></p>'}
-var SOL2=HD+'(1)</p>'+wrap(ionSvg(R2,"ans"))+SM+'Alは電子を3個失って3+、Sは電子を2個受けとって2−のイオンになります。</p>'+
- HD+'(2)</p>'+ir("(1)","銀イオン","Ag⁺","m")+ir("(2)","銅イオン","Cu²⁺","m")+ir("(3)","亜鉛イオン","Zn²⁺","m")+ir("(4)","バリウムイオン","Ba²⁺","m")+
- SM+'※ 周期表にない金属は、銀が1+、ほかは2+と覚えます。</p>';
+var SOL1=wrap(ionSvg(R1,"ans"))+SM+'Naは電子を1個失って1+、Oは電子を2個受けとって2−のイオンになります。</p>';
+
+/* 補充問題：イオンの式。元素記号をタップして、電荷を選ぶ(順番はばらばら) */
+var IQ=[["O","酸化物","2−"],["Na","ナトリウム","+"],["Mg","マグネシウム","2+"],["Cl","塩化物","−"],["Ag","銀","+"],["Al","アルミニウム","3+"],["Ca","カルシウム","2+"],["H","水素","+"],["S","硫化物","2−"],["Zn","亜鉛","2+"],["K","カリウム","+"],["Cu","銅","2+"],["Fe","鉄","2+"],["Ba","バリウム","2+"]];
+var QBODY='<p>次のイオンの式になるように、<span style="white-space:nowrap">元素記号をタップして、</span><span style="white-space:nowrap">電荷を選びなさい。</span></p>';
 
 window.UNIT={
 no:"3-1",title:"イオン(単原子イオン)",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
-{type:"problem",title:"問題",body:'<p>イオンについて、次の問いに答えなさい。</p>',
+{type:"problem",title:"問題",body:'<p>次の原子がイオンになったとき、陽子と電子の数を書きなさい。</p>',
  parts:[
-  {head:H1,type:"slots",svg:ionSvg(R1,"blank"),W:340,H:RH*2-14,fields:fields(R1)},
-  {head:'(2) 次のイオンの式を、語群から選んで、空欄に入れなさい。',type:"tree",svg:figIonList(true),answers:ANS,choices:CH}
+  {type:"slots",svg:ionSvg(R1,"blank"),W:340,H:RH*2-14,fields:fields(R1)}
  ]},
 {type:"answer",html:SOL1},
-{type:"problem",title:"補充問題",body:TIGHT+'<p>イオンについて、次の問いに答えなさい。</p>',
- parts:[
-  {head:H1,type:"slots",svg:ionSvg(R2,"blank"),W:340,H:RH*2-14,fields:fields(R2)},
-  {head:'(2) 次のイオンを表す式を選びなさい。',label:"(1)",text:"銀イオン",type:"pick",choices:["Ag²⁺","Ag⁺","Ag⁻","Ag²⁻"],accept:["Ag⁺"]},
-  {label:"(2)",text:"銅イオン",type:"pick",choices:["Cu⁺","Cu²⁻","Cu²⁺","Cu⁻"],accept:["Cu²⁺"]},
-  {label:"(3)",text:"亜鉛イオン",type:"pick",choices:["Zn²⁻","Zn³⁺","Zn⁺","Zn²⁺"],accept:["Zn²⁺"]},
-  {label:"(4)",text:"バリウムイオン",type:"pick",choices:["Ba⁺","Ba²⁺","Ba²⁻","Ba³⁺"],accept:["Ba²⁺"]}
- ],
- solution:SOL2}
+{type:"problem",title:"補充問題",body:QBODY,cols:2,
+ parts:IQ.map(function(q){return {label:"",text:q[1]+"イオン",type:"charge",els:[q[0]],accept:[q[2]]}}),
+ solution:figIonList(false)}
 ]};
 })();
