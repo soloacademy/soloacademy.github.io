@@ -86,19 +86,41 @@ function boxes(mark,y0,stable){
  return s}
 function figStable(){
  var s=boxes(function(z,cx,y){var k=z===12?'m b':z===17?'v b':(z===2||z===10||z===18)?'b':'g b';return T(cx,y+23.5,16,E[z-1],k,'middle','stroke:none')},Y0,true)+
-  '<rect x="'+n(X0+7*PX-5)+'" y="'+(Y0-5)+'" width="'+(CW+10)+'" height="'+(2*PY+CW+10)+'" rx="9" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-dasharray="5 3"/>'+
+  '<rect x="'+n(X0+7*PX-2.5)+'" y="'+(Y0-4)+'" width="'+(CW+5)+'" height="'+(2*PY+CW+8)+'" rx="9" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-dasharray="5 3"/>'+
   T(268,19,12,'右はしの原子は安定','b','end')+T(268,36,10,'電子の数は、2個・10個・18個','g','end')+
   '<line x1="272" y1="23" x2="287" y2="23" stroke="'+INK+'" stroke-width="1.5"/><path d="M281,18 L287,23 L281,28" fill="none" stroke="'+INK+'" stroke-width="1.5"/>';
  return '<div class="fig"><svg viewBox="0 0 340 172" role="img" aria-label="周期表の図。右はしの列のHe、Ne、Arのマスが、点線で囲んである。Mgは赤、Clは青で、ほかの元素は灰色。右はしの原子は安定で、電子の数は、2個、10個、18個。各マスの左下に、原子番号が書いてある">'+s+'</svg></div>'}
 
-/* ---------- 図4：電荷を記した周期表(列の上に電荷。灰色の元素は、ふつうイオンにならない) ---------- */
+/* ---------- 図4：電荷を記した周期表(列の上に電荷。( )は別の電荷になる場合。右はしは点線で囲む) ---------- */
 var CC=["+","2+","3+","","3−","2−","−","0"],CK=["m","m","m","g","v","v","v","g"];
+var ALTB=["(7−)","(6−)","(5−)"],ALTA={4:"(5+)",5:"(6+)",6:"(7+)"};
 function figCharge(){
- var Y1=24,s='',c;
- for(c=0;c<8;c++)if(CC[c])s+=T(X0+c*PX+CW/2,18,16,CC[c],CK[c]+' b','middle','stroke:none');
- s+=boxes(function(z,cx,y){return ION[z]?T(cx,y+23.5,16,E[z-1],'b','middle','stroke:none'):T(cx,y+23.5,16,E[z-1],'g b','middle','stroke:none')},Y1,false);
- return '<div class="fig"><svg viewBox="0 0 340 190" role="img" aria-label="周期表の図。列の上に、イオンの電荷が書いてある。1列目はH、Li、Na、Kで+。2列目はBe、Mg、Caで2+。3列目はB、Alで3+。4列目のCとSiは、ふつうイオンにならない。5列目はN、Pで3−。6列目はO、Sで2−。7列目はF、Clで−。8列目のHe、Ne、Arは、ふつうイオンにならない。各マスの左下に、原子番号が書いてある">'+s+'</svg></div>'}
+ var Y1=44,s='',c,hx,kx=X0+CW/2,cax=X0+PX+CW/2;
+ function up(x){return '<line x1="'+n(x)+'" y1="234" x2="'+n(x)+'" y2="218" stroke="'+MUTED+'" stroke-width="1.5"/><path d="M'+n(x-5)+',225 L'+n(x)+',218 L'+n(x+5)+',225" fill="none" stroke="'+MUTED+'" stroke-width="1.5"/>'}
+ for(c=0;c<8;c++){hx=n(X0+c*PX+CW/2);
+  if(c===3){s+=T(hx,18,10,'(4+)','g','middle','stroke:none')+T(hx,31,10,'(4−)','g','middle','stroke:none');continue}
+  s+=T(hx,c<3?16:(c<7?30:23),16,CC[c],CK[c]+' b','middle','stroke:none');
+  if(c<3)s+=T(hx,31,10,ALTB[c],'g','middle','stroke:none');
+  if(ALTA[c])s+=T(hx,13,10,ALTA[c],'g','middle','stroke:none')}
+ s+=boxes(function(z,cx,y){return T(cx,y+23.5,16,E[z-1],'b','middle','stroke:none')},Y1,false)+
+  '<rect x="'+n(X0+7*PX-2.5)+'" y="'+(Y1-4)+'" width="'+(CW+5)+'" height="'+(2*PY+CW+8)+'" rx="9" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-dasharray="5 3"/>'+
+  up(kx)+up(cax)+T(kx,252,12,'Ag','g','middle','stroke:none')+T(cax,252,12,'他の金属','g','middle','stroke:none');
+ return '<div class="fig"><svg viewBox="0 0 340 260" role="img" aria-label="周期表の図。列の上に、イオンの電荷が書いてある。灰色の( )は、別の電荷になる場合。1列目はH、Li、Na、Kで+(7−)。2列目はBe、Mg、Caで2+(6−)。3列目はB、Alで3+(5−)。4列目はC、Siで、(4+)か(4−)。5列目はN、Pで3−(5+)。6列目はO、Sで2−(6+)。7列目はF、Clで−(7+)。8列目のHe、Ne、Arは0で、点線で囲んである。各マスの左下に、原子番号が書いてある。Kの下に矢印と銀(Ag)、Caの下に矢印と他の金属が書いてある">'+s+'</svg></div>'}
 
+/* ---------- 図5：イオン一覧(電荷ごとの枠。+＝赤、−＝青、名前＝灰) ---------- */
+function figIonList(){
+ var G=[
+  {x:4,y:0,w:150,c:"m",o:36,L:[["H⁺","水素"],["Na⁺","ナトリウム"],["K⁺","カリウム"],["Ag⁺","銀"]]},
+  {x:4,y:116,w:150,c:"v",o:36,L:[["Cl⁻","塩化物"],["O²⁻","酸化物"],["S²⁻","硫化物"]]},
+  {x:166,y:0,w:170,c:"m",o:40,L:[["Mg²⁺","マグネシウム"],["Ca²⁺","カルシウム"],["Cu²⁺","銅"],["Zn²⁺","亜鉛"],["Ba²⁺","バリウム"],["Fe²⁺","鉄"]]},
+  {x:166,y:160,w:170,c:"m",o:40,L:[["Al³⁺","アルミニウム"]]}],s='',al=[];
+ G.forEach(function(g){
+  var h=g.L.length*22+16;
+  s+='<rect x="'+g.x+'" y="'+g.y+'" width="'+g.w+'" height="'+h+'" rx="14" fill="#fff" stroke="'+(g.c==="m"?"#c2410c":"#1f5fa8")+'" stroke-width="1.5"/>';
+  g.L.forEach(function(r,i){var y=g.y+24+i*22;
+   s+=T(g.x+14,y,16,r[0],g.c+' b','start','stroke:none')+T(g.x+14+g.o,y,10,'('+r[1]+'イオン)','g','start','stroke:none');
+   al.push(r[1]+'イオン'+r[0])})});
+ return '<div class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="イオンの一覧。'+al.join('、')+'">'+s+'</svg></div>'}
 
 /* ---------- 図2：MgとClのイオンのなり方(大きい円＝陽子、小さい円＝電子)。陽子は薄い灰、電子と−は青、+は赤 ---------- */
 function figIon(){
@@ -141,8 +163,9 @@ var POINT='<p>原子は、<b>原子核</b>(陽子と中性子)と、そのまわ
  figIon()+
  SM+'※ 電子が減ると+、増えると−のイオンになります。</p>'+
  '<p>周期表の縦の列ごとに、できるイオンの電荷が決まっています。</p>'+figCharge()+
- '<p>周期表のマスを、イオンにすると、次のようになります。</p>'+fig2("full")+
- SM+'※ 灰色の元素は、ふつうイオンになりません。</p>';
+ SM+'※ 灰色の( )は、別の電荷になる場合です。</p>'+
+ '<p>覚えるイオンを、電荷ごとにまとめます。</p>'+figIonList()+
+ SM+'→ イオンがわかれば、化合物の化学式もある程度予想できる。</p>';
 
 var H1='(1) 次の原子がイオンになったとき、陽子と電子の数を書きなさい。';
 var SOL1=HD+'(1)</p>'+wrap(ionSvg(R1,"ans"))+SM+'Naは電子を1個失って1+、Oは電子を2個受けとって2−のイオンになります。</p>'+
