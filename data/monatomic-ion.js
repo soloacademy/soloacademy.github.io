@@ -1,5 +1,5 @@
 (function(){
-var BOX="#b4bbc3",MUTED="#5d6874";
+var BOX="#b4bbc3",MUTED="#5d6874",INK="#26303b";
 function n(v){return Math.round(v*10)/10}
 function T(x,y,fs,txt,cls,anchor,st){return '<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+fs+'"'+(cls?' class="'+cls+'"':'')+(anchor?' text-anchor="'+anchor+'"':'')+(st?' style="'+st+'"':'')+'>'+txt+'</text>'}
 function wrap(svg){return '<div class="fig">'+svg+'</div>'}
@@ -79,16 +79,17 @@ function figAtom(){
 function boxes(mark,y0,stable){
  var s='',z,p,x,y,cx,on;
  for(z=1;z<=20;z++){
-  p=pos(z);x=X0+p[1]*PX;y=y0+p[0]*PY;cx=x+CW/2;on=stable&&p[1]===7;
+  p=pos(z);x=X0+p[1]*PX;y=y0+p[0]*PY;cx=x+CW/2;on=false;
   s+='<rect x="'+n(x)+'" y="'+y+'" width="'+CW+'" height="'+CW+'" rx="4" fill="'+(on?"#e3edf8":"#fff")+'" stroke="'+(on?"#1f5fa8":BOX)+'" stroke-width="'+(on?1.8:1.2)+'"/>'+
    '<text x="'+n(x+4)+'" y="'+(y+34)+'" font-size="10" class="g" style="stroke:none">'+z+'</text>'+
    mark(z,cx,y)}
  return s}
 function figStable(){
- var s=boxes(function(z,cx,y){return T(cx,y+23.5,16,E[z-1],'b','middle','stroke:none')},Y0,true)+
-  T(268,19,12,'右はしの原子は安定','v b','end')+T(268,36,10,'電子の数は、2個・10個・18個','g','end')+
-  '<line x1="272" y1="23" x2="291" y2="23" stroke="#1f5fa8" stroke-width="1.5"/><path d="M285,18 L291,23 L285,28" fill="none" stroke="#1f5fa8" stroke-width="1.5"/>';
- return '<div class="fig"><svg viewBox="0 0 340 172" role="img" aria-label="周期表の図。右はしの列のHe、Ne、Arのマスが、青く囲んである。右はしの原子は安定で、電子の数は、2個、10個、18個。各マスの左下に、原子番号が書いてある">'+s+'</svg></div>'}
+ var s=boxes(function(z,cx,y){var k=z===12?'m b':z===17?'v b':(z===2||z===10||z===18)?'b':'g b';return T(cx,y+23.5,16,E[z-1],k,'middle','stroke:none')},Y0,true)+
+  '<rect x="'+n(X0+7*PX-5)+'" y="'+(Y0-5)+'" width="'+(CW+10)+'" height="'+(2*PY+CW+10)+'" rx="9" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-dasharray="5 3"/>'+
+  T(268,19,12,'右はしの原子は安定','b','end')+T(268,36,10,'電子の数は、2個・10個・18個','g','end')+
+  '<line x1="272" y1="23" x2="287" y2="23" stroke="'+INK+'" stroke-width="1.5"/><path d="M281,18 L287,23 L281,28" fill="none" stroke="'+INK+'" stroke-width="1.5"/>';
+ return '<div class="fig"><svg viewBox="0 0 340 172" role="img" aria-label="周期表の図。右はしの列のHe、Ne、Arのマスが、点線で囲んである。Mgは赤、Clは青で、ほかの元素は灰色。右はしの原子は安定で、電子の数は、2個、10個、18個。各マスの左下に、原子番号が書いてある">'+s+'</svg></div>'}
 
 /* ---------- 図4：電荷を記した周期表(列の上に電荷。灰色の元素は、ふつうイオンにならない) ---------- */
 var CC=["+","2+","3+","","3−","2−","−","0"],CK=["m","m","m","g","v","v","v","g"];
@@ -97,6 +98,34 @@ function figCharge(){
  for(c=0;c<8;c++)if(CC[c])s+=T(X0+c*PX+CW/2,18,16,CC[c],CK[c]+' b','middle','stroke:none');
  s+=boxes(function(z,cx,y){return ION[z]?T(cx,y+23.5,16,E[z-1],'b','middle','stroke:none'):T(cx,y+23.5,16,E[z-1],'g b','middle','stroke:none')},Y1,false);
  return '<div class="fig"><svg viewBox="0 0 340 190" role="img" aria-label="周期表の図。列の上に、イオンの電荷が書いてある。1列目はH、Li、Na、Kで+。2列目はBe、Mg、Caで2+。3列目はB、Alで3+。4列目のCとSiは、ふつうイオンにならない。5列目はN、Pで3−。6列目はO、Sで2−。7列目はF、Clで−。8列目のHe、Ne、Arは、ふつうイオンにならない。各マスの左下に、原子番号が書いてある">'+s+'</svg></div>'}
+
+
+/* ---------- 図2：MgとClのイオンのなり方(大きい円＝陽子、小さい円＝電子)。陽子は薄い灰、電子と−は青、+は赤 ---------- */
+function figIon(){
+ var BL="#1f5fa8",RD="#c2410c",FA="#9aa5b1",s='<defs><marker id="ahk" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L6,3.5 L0,7 z" fill="'+INK+'"/></marker></defs>';
+ function atom(cx,oy,p,e){
+  return '<circle cx="'+cx+'" cy="'+(oy+50)+'" r="38" fill="none" stroke="#c9d0d7" stroke-width="1.5"/>'+
+   T(cx-14,oy+56,11,'陽子','g','middle','fill:'+FA+';stroke:none')+T(cx-14,oy+70,11,p+'+','g','middle','fill:'+FA+';stroke:none')+
+   '<circle cx="'+(cx+28)+'" cy="'+(oy+34)+'" r="22" fill="#fff" stroke="'+BL+'" stroke-width="1.5"/>'+
+   T(cx+28,oy+32,11,'電子','v b','middle','stroke:none')+T(cx+28,oy+46,11,e+'−','v b','middle','stroke:none')}
+ function minus(cx,cy){return '<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#fff" stroke="'+BL+'" stroke-width="1.3"/>'+T(cx,cy+4,11,'−','v b','middle','stroke:none')}
+ function brace(oy,t,k){var a=oy+14,b=oy+86,m=oy+50;
+  return '<path d="M290,'+a+' Q296,'+a+' 296,'+(a+8)+' L296,'+(m-8)+' Q296,'+m+' 301,'+m+' Q296,'+m+' 296,'+(m+8)+' L296,'+(b-8)+' Q296,'+b+' 290,'+b+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'+
+   T(306,m+6,18,t,k+' b','start','stroke:none')}
+ function row(oy,nm,sym,ion,ik,p,e,e2,st,mg){
+  var r=atom(44,oy,p,e)+atom(232,oy,p,e2)+
+   '<line x1="104" y1="'+(oy+78)+'" x2="182" y2="'+(oy+78)+'" stroke="'+INK+'" stroke-width="1.5" marker-end="url(#ahk)"/>';
+  if(mg)r+='<path d="M118,'+(oy+78)+' C134,'+(oy+78)+' 128,'+(oy+58)+' 134,'+(oy+46)+'" fill="none" stroke="'+INK+'" stroke-width="1.5" marker-end="url(#ahk)"/>'+minus(144,oy+30)+minus(163,oy+46);
+  else r+=minus(124,oy+34)+'<path d="M131,'+(oy+34)+' C152,'+(oy+34)+' 146,'+(oy+78)+' 166,'+(oy+78)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>';
+  r+=T(143,oy+98,10,'安定','g b','middle')+T(143,oy+110,10,st+'と同じ','g','middle')+
+   T(56,oy+104,11,nm+'原子','g','middle')+T(56,oy+124,16,sym,'b','middle')+
+   T(244,oy+104,11,nm+'イオン','g','middle')+T(244,oy+124,16,ion,ik+' b','middle');
+  return r}
+ s+=row(0,'マグネシウム','Mg','Mg²⁺','m',12,12,10,'Ne',true)+brace(0,'2+','m')+
+    row(140,'塩化物'.replace('塩化物','塩素'),'Cl','Cl⁻','v',17,17,18,'Ar',false);
+ s=s.replace('塩素イオン','塩化物イオン');
+ s+=brace(140,'−','v');
+ return '<div class="fig"><svg viewBox="0 0 340 268" role="img" aria-label="原子がイオンになる図。大きい円が陽子、小さい円が電子。マグネシウム原子は、陽子12個、電子12個。電子が2個出て、マグネシウムイオンMg²⁺になり、陽子12個、電子10個で、電荷は2+。電子の数はNeと同じで安定。塩素原子は、陽子17個、電子17個。電子が1個入って、塩化物イオンCl⁻になり、陽子17個、電子18個で、電荷は−。電子の数はArと同じで安定">'+s+'</svg></div>'}
 
 var ANS={};Object.keys(ION).forEach(function(z){ANS["e"+z]=ION[z][0]});
 var CH=["Mg²⁺","O²⁻","H⁺","Cl⁻","Na⁺","Al³⁺","N³⁻","K⁺","S²⁻","Li⁺","F⁻","Ca²⁺","B³⁺","P³⁻","Be²⁺"];
@@ -109,7 +138,7 @@ var POINT='<p>原子は、<b>原子核</b>(陽子と中性子)と、そのまわ
  SM+'※ 原子番号＝陽子の数＝電子の数</p>'+
  '<p>周期表の右はしの原子は、<b>安定</b>です。</p>'+figStable()+
  '<p>ほかの原子は、電子を失ったり受けとったりして、右はしの原子と同じ電子の数になります。電気を帯びたものを<b>イオン</b>といいます。</p>'+
- wrap(ionSvg(RP,"full"))+
+ figIon()+
  SM+'※ 電子が減ると+、増えると−のイオンになります。</p>'+
  '<p>周期表の縦の列ごとに、できるイオンの電荷が決まっています。</p>'+figCharge()+
  '<p>周期表のマスを、イオンにすると、次のようになります。</p>'+fig2("full")+
