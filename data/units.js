@@ -35,5 +35,6 @@ window.UNITS=[
   {id:"nerve",grade:2,no:"2-15",title:"神経と反射"},
   {id:"circuit",grade:2,no:"2-16",title:"電流と回路"},
   {id:"power",grade:2,no:"2-17",title:"電力と電力量"},
-  {id:"magnetism",grade:2,no:"2-18",title:"電流と磁界"}
+  {id:"magnetism",grade:2,no:"2-18",title:"電流と磁界"},
+  {id:"monatomic-ion",grade:3,no:"3-1",title:"イオン(単原子イオン)"}
 ];
