@@ -107,20 +107,24 @@ function figCharge(){
   up(kx)+up(cax)+T(kx,252,12,'Ag','g','middle','stroke:none')+T(cax,252,12,'他の金属','g','middle','stroke:none');
  return '<div class="fig"><svg viewBox="0 0 340 260" role="img" aria-label="周期表の図。列の上に、イオンの電荷が書いてある。灰色の( )は、別の電荷になる場合。1列目はH、Li、Na、Kで+(7−)。2列目はBe、Mg、Caで2+(6−)。3列目はB、Alで3+(5−)。4列目はC、Siで、(4+)か(4−)。5列目はN、Pで3−(5+)。6列目はO、Sで2−(6+)。7列目はF、Clで−(7+)。8列目のHe、Ne、Arは0で、点線で囲んである。各マスの左下に、原子番号が書いてある。Kの下に矢印と銀(Ag)、Caの下に矢印と他の金属が書いてある">'+s+'</svg></div>'}
 
-/* ---------- 図5：イオン一覧(電荷ごとの枠。+＝赤、−＝青、名前＝灰) ---------- */
-function figIonList(){
- var G=[
-  {x:4,y:0,w:150,c:"m",o:36,L:[["H⁺","水素"],["Na⁺","ナトリウム"],["K⁺","カリウム"],["Ag⁺","銀"]]},
-  {x:4,y:116,w:150,c:"v",o:36,L:[["Cl⁻","塩化物"],["O²⁻","酸化物"],["S²⁻","硫化物"]]},
-  {x:166,y:0,w:170,c:"m",o:40,L:[["Mg²⁺","マグネシウム"],["Ca²⁺","カルシウム"],["Cu²⁺","銅"],["Zn²⁺","亜鉛"],["Ba²⁺","バリウム"],["Fe²⁺","鉄"]]},
-  {x:166,y:160,w:170,c:"m",o:40,L:[["Al³⁺","アルミニウム"]]}],s='',al=[];
- G.forEach(function(g){
-  var h=g.L.length*22+16;
-  s+='<rect x="'+g.x+'" y="'+g.y+'" width="'+g.w+'" height="'+h+'" rx="14" fill="#fff" stroke="'+(g.c==="m"?"#c2410c":"#1f5fa8")+'" stroke-width="1.5"/>';
-  g.L.forEach(function(r,i){var y=g.y+24+i*22;
-   s+=T(g.x+14,y,16,r[0],g.c+' b','start','stroke:none')+T(g.x+14+g.o,y,10,'('+r[1]+'イオン)','g','start','stroke:none');
-   al.push(r[1]+'イオン'+r[0])})});
- return '<div class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="イオンの一覧。'+al.join('、')+'">'+s+'</svg></div>'}
+/* ---------- 図5：イオン一覧(電荷ごとの枠。+＝赤、−＝青、名前＝灰)。blank＝式が空欄(問題用。枠は灰色) ---------- */
+var GRP=[
+ {c:"m",pos:[0,0],L:[["H⁺","水素"],["Na⁺","ナトリウム"],["K⁺","カリウム"],["Ag⁺","銀"]]},
+ {c:"v",pos:[0,116],L:[["Cl⁻","塩化物"],["O²⁻","酸化物"],["S²⁻","硫化物"]]},
+ {c:"m",pos:[1,0],L:[["Mg²⁺","マグネシウム"],["Ca²⁺","カルシウム"],["Cu²⁺","銅"],["Zn²⁺","亜鉛"],["Ba²⁺","バリウム"],["Fe²⁺","鉄"]]},
+ {c:"m",pos:[1,160],L:[["Al³⁺","アルミニウム"]]}];
+function figIonList(blank){
+ var GE=blank?[[2,156,70],[170,166,70]]:[[4,150,0],[166,170,0]],s='',al=[],id=0,col=[[36],[40]];
+ GRP.forEach(function(g,gi){
+  var ge=GE[g.pos[0]],x=ge[0],w=ge[1],y0=g.pos[1],h=g.L.length*22+16,o=blank?70:col[g.pos[0]][0]+4;
+  s+='<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="14" fill="#fff" stroke="'+(blank?BOX:g.c==="m"?"#c2410c":"#1f5fa8")+'" stroke-width="1.5"/>';
+  g.L.forEach(function(r,i){var y=y0+24+i*22;id++;
+   if(blank)s+='<g class="bl" data-b="i'+id+'"><rect x="'+(x+26)+'" y="'+(y-14.5)+'" width="38" height="20" rx="4"/>'+
+    '<text class="bt" x="'+(x+45)+'" y="'+y+'" font-size="13" text-anchor="middle"></text>'+
+    '<text class="bm" x="'+(x+13)+'" y="'+y+'" font-size="13" text-anchor="middle"></text></g>'+T(x+o,y,10,r[1]+'イオン','g','start','stroke:none');
+   else s+=T(x+14,y,16,r[0],g.c+' b','start','stroke:none')+T(x+14+o,y,10,'('+r[1]+'イオン)','g','start','stroke:none');
+   al.push(r[1]+'イオン'+(blank?'':r[0]))})});
+ return '<div class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="イオンの一覧。'+(blank?'名前だけが書いてあり、イオンの式が空欄。':'')+al.join('、')+'">'+s+'</svg></div>'}
 
 /* ---------- 図2：MgとClのイオンのなり方(大きい円＝陽子、小さい円＝電子)。陽子は薄い灰、電子と−は青、+は赤 ---------- */
 function figIon(){
@@ -149,8 +153,7 @@ function figIon(){
  s+=brace(140,'−','v');
  return '<div class="fig"><svg viewBox="0 0 340 268" role="img" aria-label="原子がイオンになる図。大きい円が陽子、小さい円が電子。マグネシウム原子は、陽子12個、電子12個。電子が2個出て、マグネシウムイオンMg²⁺になり、陽子12個、電子10個で、電荷は2+。電子の数はNeと同じで安定。塩素原子は、陽子17個、電子17個。電子が1個入って、塩化物イオンCl⁻になり、陽子17個、電子18個で、電荷は−。電子の数はArと同じで安定">'+s+'</svg></div>'}
 
-var ANS={};Object.keys(ION).forEach(function(z){ANS["e"+z]=ION[z][0]});
-var CH=["Mg²⁺","O²⁻","H⁺","Cl⁻","Na⁺","Al³⁺","N³⁻","K⁺","S²⁻","Li⁺","F⁻","Ca²⁺","B³⁺","P³⁻","Be²⁺"];
+var ANS={},CH=[];(function(){var k=0;GRP.forEach(function(g){g.L.forEach(function(r){k++;ANS["i"+k]=r[0];CH.push(r[0])})})})();
 
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var HD='<p style="margin:.9rem 0 .15rem">';
@@ -169,7 +172,7 @@ var POINT='<p>原子は、<b>原子核</b>(陽子と中性子)と、そのまわ
 
 var H1='(1) 次の原子がイオンになったとき、陽子と電子の数を書きなさい。';
 var SOL1=HD+'(1)</p>'+wrap(ionSvg(R1,"ans"))+SM+'Naは電子を1個失って1+、Oは電子を2個受けとって2−のイオンになります。</p>'+
- HD+'(2)</p>'+fig2("ans");
+ HD+'(2)</p>'+figIonList(false);
 function ir(k,a,f,c){return '<p style="margin:.3rem 0">'+k+' '+a+'　<b class="'+c+'">'+f+'</b></p>'}
 var SOL2=HD+'(1)</p>'+wrap(ionSvg(R2,"ans"))+SM+'Alは電子を3個失って3+、Sは電子を2個受けとって2−のイオンになります。</p>'+
  HD+'(2)</p>'+ir("(1)","銀イオン","Ag⁺","m")+ir("(2)","銅イオン","Cu²⁺","m")+ir("(3)","亜鉛イオン","Zn²⁺","m")+ir("(4)","バリウムイオン","Ba²⁺","m")+
@@ -182,7 +185,7 @@ sections:[
 {type:"problem",title:"問題",body:'<p>イオンについて、次の問いに答えなさい。</p>',
  parts:[
   {head:H1,type:"slots",svg:ionSvg(R1,"blank"),W:340,H:RH*2-14,fields:fields(R1)},
-  {head:'(2) 周期表の空欄に、できるイオンを選んで入れなさい。',type:"tree",svg:fig2("blank"),answers:ANS,choices:CH}
+  {head:'(2) 次のイオンの式を、語群から選んで、空欄に入れなさい。',type:"tree",svg:figIonList(true),answers:ANS,choices:CH}
  ]},
 {type:"answer",html:SOL1},
 {type:"problem",title:"補充問題",body:TIGHT+'<p>イオンについて、次の問いに答えなさい。</p>',
