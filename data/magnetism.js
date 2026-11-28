@@ -61,12 +61,14 @@ function figStraight(){
   T(184,40,13,"電流","m b")+T(232,80,13,"磁界","v b");
  s+='</g>';
  /* 右側：手のひら側から見た手の画像(ChatGPTソロ作)。親指＝電流の向き(上)、4本の指＝導線をにぎる向き */
+ var hcx=262,hcy=126,hr=66,Kh=.32,pa='',pb='',tt;
+ for(tt=0;tt<=Math.PI+.001;tt+=Math.PI/36)pb+=(pb?'L':'M')+n(hcx+hr*Math.cos(tt))+','+n(hcy-Kh*hr*Math.sin(tt));
+ for(tt=Math.PI;tt<=2*Math.PI+.001;tt+=Math.PI/36)pa+=(pa?'L':'M')+n(hcx+hr*Math.cos(tt))+','+n(hcy-Kh*hr*Math.sin(tt));
+ s+='<path d="'+pb+'" fill="none" stroke="'+FLD+'" stroke-width="2.5" stroke-linecap="round"/>';
  s+='<image href="'+HANDIMG+'" x="215" y="58" width="100" height="102"/>';
- var hcx=262,hcy=126,hr=66,Kh=.32,pa='',tt;
- for(tt=230.5*Math.PI/180;tt<=318*Math.PI/180+.001;tt+=Math.PI/90)pa+=(pa?'L':'M')+n(hcx+hr*Math.cos(tt))+','+n(hcy-Kh*hr*Math.sin(tt));
- s+=arr(262,182,262,24,CUR,3.5)+'<path d="'+pa+'" fill="none" stroke="'+FLD+'" stroke-width="2.5" stroke-linecap="round"/>';
- [252*Math.PI/180,298*Math.PI/180].forEach(function(t){s+=chev(hcx+hr*Math.cos(t),hcy-Kh*hr*Math.sin(t),Math.atan2(-Kh*Math.cos(t),-Math.sin(t)),FLD)});
- return svgY(196,"直線の導線と右手の図。左側は、導線の立体図。導線を上向きに電流が流れる(赤い矢印)。導線のまわりに、水平な円状の磁界(青い横長の楕円)があり、上から見て反時計まわり。輪に、右斜め奥と左斜め手前に、磁界の向きの矢じるしがある。輪の左はしに方位磁針があり、針の中心が輪の上にある。針は、S極(灰色)が奥、N極(赤)が手前を向き、上下は同じ大きさ。右側は、手のひら側から見た手で、親指を上向きに立て、ほかの4本の指で導線をにぎる。親指に重ねた赤い矢印が電流の向き。そのまわりを回る青い矢印が磁界の向きで、手の手前側だけに描いてある",s)}
+   s+=arr(262,182,262,24,CUR,3.5)+'<path d="'+pa+'" fill="none" stroke="'+FLD+'" stroke-width="2.5" stroke-linecap="round"/>';
+ [250*Math.PI/180,290*Math.PI/180].forEach(function(t){s+=chev(hcx+hr*Math.cos(t),hcy-Kh*hr*Math.sin(t),Math.atan2(-Kh*Math.cos(t),-Math.sin(t)),FLD)});
+ return svgY(196,"直線の導線と右手の図。左側は、導線の立体図。導線を上向きに電流が流れる(赤い矢印)。導線のまわりに、水平な円状の磁界(青い横長の楕円)があり、上から見て反時計まわり。輪に、右斜め奥と左斜め手前に、磁界の向きの矢じるしがある。輪の左はしに方位磁針があり、針の中心が輪の上にある。針は、S極(灰色)が奥、N極(赤)が手前を向き、上下は同じ大きさ。右側は、手のひら側から見た手で、親指を上向きに立て、ほかの4本の指で導線をにぎる。親指に重ねた赤い矢印が電流の向き。そのまわりを回る青い矢印が磁界の向きで、手に隠れた奥側は見えず、手の外に出たところから、再び見える",s)}
 
 
 /* ---------- 図2：右手(親指＝電流の向き、ほかの指＝磁界の向き) ---------- */
