@@ -20,15 +20,15 @@ function ionSvg(R,mode){
    blk(200,oy,'<tspan font-weight="700">'+r.a+'</tspan>イオン',bl?"":r.p2,bl?"":r.e2,mode==="ans")+
    '<line x1="112" y1="'+(oy+53)+'" x2="188" y2="'+(oy+53)+'" stroke="'+MUTED+'" stroke-width="1.5"/>'+
    '<path d="M183,'+(oy+48)+' L188,'+(oy+53)+' L183,'+(oy+58)+'" fill="none" stroke="'+MUTED+'" stroke-width="1.5"/>'+
-   (mode==="full"?T(150,oy+46,11,r.lab,'v','middle'):'')+
+   (mode==="full"?T(150,oy+46,11,r.lab,'v','middle')+T(150,oy+68,10,'安定','g b','middle')+T(150,oy+80,10,r.st+'と同じ','g','middle'):'')+
    T(308,oy+60,18,r.ion,r.k+' b','middle');
-  al.push(r.a+'原子は、陽子'+r.p+'個、電子'+r.e+'個。矢印で、'+r.a+'イオン'+r.ion+'になる。'+(bl?'イオンの陽子と電子の数は空欄':'陽子'+r.p2+'個、電子'+r.e2+'個'+(mode==="full"?'。'+r.lab:'')))});
+  al.push(r.a+'原子は、陽子'+r.p+'個、電子'+r.e+'個。矢印で、'+r.a+'イオン'+r.ion+'になる。'+(bl?'イオンの陽子と電子の数は空欄':'陽子'+r.p2+'個、電子'+r.e2+'個'+(mode==="full"?'。'+r.lab+'。'+r.st+'と同じ電子の数で安定':'')))});
  return '<svg viewBox="0 0 '+W+' '+(RH*R.length-14)+'" role="img" aria-label="原子がイオンになる図。'+al.join('。')+'">'+s+'</svg>'}
 function fields(R){var f=[];R.forEach(function(r,i){
  f.push({x:230,y:i*RH+26,w:28,h:22,accept:[r.p2],aria:r.a+'イオンの陽子の数'});
  f.push({x:230,y:i*RH+58,w:28,h:22,accept:[r.e2],aria:r.a+'イオンの電子の数'})});return f}
-function r1(a,p,e2,ion,k,lab){return {a:a,p:p,e:p,p2:p,e2:e2,ion:ion,k:k,lab:lab}}
-var RP=[r1("Mg",12,10,"Mg²⁺","m","電子2個が出る"),r1("Cl",17,18,"Cl⁻","v","電子1個が入る")];
+function r1(a,p,e2,ion,k,lab,st){return {a:a,p:p,e:p,p2:p,e2:e2,ion:ion,k:k,lab:lab,st:st}}
+var RP=[r1("Mg",12,10,"Mg²⁺","m","電子2個が出る","Ne"),r1("Cl",17,18,"Cl⁻","v","電子1個が入る","Ar")];
 var R1=[r1("Na",11,10,"Na⁺","m"),r1("O",8,10,"O²⁻","v")];
 var R2=[r1("Al",13,10,"Al³⁺","m"),r1("S",16,18,"S²⁻","v")];
 
@@ -61,6 +61,43 @@ function fig2(mode){
  else lab="周期表の図。イオンになる元素のマスには、元素記号のかわりにイオンが書いてある。"+rows.map(function(r,i){return (i+1)+"行目は、左から"+r.map(function(z){return ION[z]?ION[z][0]:E[z-1]}).join("、")}).join("。")+"。各マスの左下に、原子番号が書いてある。灰色の元素記号は、ふつうイオンにならない元素"+(mode==="full"?"。右下の空きに、参考として、周期表にない金属のイオン、Ag⁺、Cu²⁺、Zn²⁺、Ba²⁺、Fe²⁺が書いてある":"");
  return '<div class="fig"><svg viewBox="0 0 340 172" role="img" aria-label="'+lab+'">'+s+'</svg></div>'}
 
+
+/* ---------- 図0：原子のつくり(He：陽子2・中性子2・電子2)。陽子+＝赤、電子−＝青、中性子＝灰 ---------- */
+function ball(cx,cy,r,k,sg){var c=k==="m"?"#c2410c":k==="v"?"#1f5fa8":MUTED;
+ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#fff" stroke="'+c+'" stroke-width="1.5"/>'+(sg?T(cx,cy+5,14,sg,k+' b','middle','stroke:none'):'')}
+function figAtom(){
+ var s='<circle cx="90" cy="75" r="55" fill="none" stroke="'+BOX+'" stroke-width="1.2" stroke-dasharray="4 3"/>'+
+  ball(81,66,9,"m","+")+ball(99,84,9,"m","+")+ball(99,66,9,"g","")+ball(81,84,9,"g","")+
+  ball(35,75,8,"v","−")+ball(145,75,8,"v","−")+
+  T(200,36,14,'原子核','b')+'<line x1="196" y1="46" x2="196" y2="92" stroke="'+BOX+'" stroke-width="1.5"/>'+
+  ball(214,56,9,"m","+")+T(232,61,14,'陽子','m')+
+  ball(214,82,9,"g","")+T(232,87,14,'中性子','g')+
+  ball(205,118,8,"v","−")+T(222,123,14,'電子','v');
+ return '<div class="fig"><svg viewBox="0 0 340 140" role="img" aria-label="原子のつくりの図。中心に原子核があり、原子核は、陽子(+)2個と中性子2個からできている。まわりを、電子(−)2個がまわっている">'+s+'</svg></div>'}
+
+/* ---------- 図3：周期表の右はし(He・Ne・Ar)が安定 ---------- */
+function boxes(mark,y0,stable){
+ var s='',z,p,x,y,cx,on;
+ for(z=1;z<=20;z++){
+  p=pos(z);x=X0+p[1]*PX;y=y0+p[0]*PY;cx=x+CW/2;on=stable&&p[1]===7;
+  s+='<rect x="'+n(x)+'" y="'+y+'" width="'+CW+'" height="'+CW+'" rx="4" fill="'+(on?"#e3edf8":"#fff")+'" stroke="'+(on?"#1f5fa8":BOX)+'" stroke-width="'+(on?1.8:1.2)+'"/>'+
+   '<text x="'+n(x+4)+'" y="'+(y+34)+'" font-size="10" class="g" style="stroke:none">'+z+'</text>'+
+   mark(z,cx,y)}
+ return s}
+function figStable(){
+ var s=boxes(function(z,cx,y){return T(cx,y+23.5,16,E[z-1],'b','middle','stroke:none')},Y0,true)+
+  T(268,19,12,'右はしの原子は安定','v b','end')+T(268,36,10,'電子の数は、2個・10個・18個','g','end')+
+  '<line x1="272" y1="23" x2="291" y2="23" stroke="#1f5fa8" stroke-width="1.5"/><path d="M285,18 L291,23 L285,28" fill="none" stroke="#1f5fa8" stroke-width="1.5"/>';
+ return '<div class="fig"><svg viewBox="0 0 340 172" role="img" aria-label="周期表の図。右はしの列のHe、Ne、Arのマスが、青く囲んである。右はしの原子は安定で、電子の数は、2個、10個、18個。各マスの左下に、原子番号が書いてある">'+s+'</svg></div>'}
+
+/* ---------- 図4：電荷を記した周期表(列の上に電荷。灰色の元素は、ふつうイオンにならない) ---------- */
+var CC=["+","2+","3+","","3−","2−","−","0"],CK=["m","m","m","g","v","v","v","g"];
+function figCharge(){
+ var Y1=24,s='',c;
+ for(c=0;c<8;c++)if(CC[c])s+=T(X0+c*PX+CW/2,18,16,CC[c],CK[c]+' b','middle','stroke:none');
+ s+=boxes(function(z,cx,y){return ION[z]?T(cx,y+23.5,16,E[z-1],'b','middle','stroke:none'):T(cx,y+23.5,16,E[z-1],'g b','middle','stroke:none')},Y1,false);
+ return '<div class="fig"><svg viewBox="0 0 340 190" role="img" aria-label="周期表の図。列の上に、イオンの電荷が書いてある。1列目はH、Li、Na、Kで+。2列目はBe、Mg、Caで2+。3列目はB、Alで3+。4列目のCとSiは、ふつうイオンにならない。5列目はN、Pで3−。6列目はO、Sで2−。7列目はF、Clで−。8列目のHe、Ne、Arは、ふつうイオンにならない。各マスの左下に、原子番号が書いてある">'+s+'</svg></div>'}
+
 var ANS={};Object.keys(ION).forEach(function(z){ANS["e"+z]=ION[z][0]});
 var CH=["Mg²⁺","O²⁻","H⁺","Cl⁻","Na⁺","Al³⁺","N³⁻","K⁺","S²⁻","Li⁺","F⁻","Ca²⁺","B³⁺","P³⁻","Be²⁺"];
 
@@ -68,10 +105,14 @@ var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var HD='<p style="margin:.9rem 0 .15rem">';
 var TIGHT='<style>.pick .pk-bt{gap:.4rem}.pick button.choice{padding:.1rem .55rem;min-width:2.6rem}</style>';
 
-var POINT='<p>原子が電子を失ったり受けとったりして、電気を帯びたものを<b>イオン</b>といいます。</p>'+
+var POINT='<p>原子は、<b>原子核</b>(陽子と中性子)と、そのまわりの<b>電子</b>からできています。</p>'+figAtom()+
+ SM+'※ 原子番号＝陽子の数＝電子の数</p>'+
+ '<p>周期表の右はしの原子は、<b>安定</b>です。</p>'+figStable()+
+ '<p>ほかの原子は、電子を失ったり受けとったりして、右はしの原子と同じ電子の数になります。電気を帯びたものを<b>イオン</b>といいます。</p>'+
  wrap(ionSvg(RP,"full"))+
- SM+'※ 原子番号＝陽子の数＝電子の数。電子が減ると+、増えると−のイオンになります。</p>'+
- '<p>周期表の位置で、できるイオンが決まります。</p>'+fig2("full")+
+ SM+'※ 電子が減ると+、増えると−のイオンになります。</p>'+
+ '<p>周期表の縦の列ごとに、できるイオンの電荷が決まっています。</p>'+figCharge()+
+ '<p>周期表のマスを、イオンにすると、次のようになります。</p>'+fig2("full")+
  SM+'※ 灰色の元素は、ふつうイオンになりません。</p>';
 
 var H1='(1) 次の原子がイオンになったとき、陽子と電子の数を書きなさい。';
