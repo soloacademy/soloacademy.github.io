@@ -25,6 +25,13 @@ function cntCss(){
   st.textContent=".cnt{row-gap:0}.cnt .cn-h{flex:0 0 100%;display:flex;align-items:center;gap:.6rem}.cnt .cn-g{display:flex;flex-wrap:nowrap;flex:none;gap:0}.cnt .cn-r{display:flex;align-items:center;gap:.5rem;flex-wrap:nowrap}.cnt button.cn-b{display:inline-flex;align-items:baseline;min-height:44px;padding:0 .08rem;border:0;border-radius:0;background:none;color:var(--ink);cursor:pointer}.cnt button.cn-b:hover{background:none}.cnt button.cn-b:active{background:var(--tint)}.cn-s{font-size:1.5rem;font-weight:700;line-height:44px}.cn-u{font-size:.95rem;margin-left:1px;position:relative;top:.45rem;color:var(--accent);font-weight:700;line-height:1.2}.cn-u:empty{display:none}.cn-s i{font-style:normal}.cn-f{font-size:.95rem;position:relative;top:.45rem;margin-left:1px;line-height:1.2}.cnt button.cn-ion{margin-left:.35rem}.cnt button.cn-ion:first-child,.cnt button.cn-ion.cn-par{margin-left:0}.cgrid .cn-f{font-size:.75rem;top:.38rem}.cgrid{display:grid;column-gap:.5rem;row-gap:.3rem;margin:.6rem 0}.cgrid .part{margin:0;min-width:0}.cgrid .part{flex-direction:column;flex-wrap:nowrap;justify-content:space-between}.cgrid .cn-h{display:block;flex:none;font-size:.8rem;line-height:1.5}.cgrid .part{align-items:stretch}.cgrid .cn-r{flex-wrap:wrap;gap:0 .1rem}.cgrid button.cn-ion{margin-left:.25rem}.cgrid .cn-b{min-height:40px}.cgrid .cn-s{font-size:1.1rem;line-height:40px}.cgrid .cn-u{font-size:.75rem;top:.38rem}.cgrid .part .mark.ok,.cgrid .part .mark.ng{width:1rem;height:1rem}";
   document.head.appendChild(st);
 }
+var chDone=false;
+function chgCss(){
+  if(chDone)return;chDone=true;
+  var st=document.createElement("style");
+  st.textContent=".cnt.chg .cn-u{top:-.5rem;font-size:.85rem}.cgrid .cnt.chg .cn-u{top:-.4rem;font-size:.75rem}.cnt.chg button.cn-b{min-width:2.8rem}";
+  document.head.appendChild(st);
+}
 var eqDone=false;
 function eqCss(){
   if(eqDone)return;eqDone=true;
@@ -123,6 +130,19 @@ function problem(sec){
       z.onclick=function(){ids.forEach(function(k){if(vals[k]){bs[vals[k]].disabled=false;put(k,"")}});setSel(nextId())};
       cs.appendChild(z);box.appendChild(cs);setSel(nextId());
       return rs;
+    }
+    if(p.type==="charge"){
+      cntCss();chgCss();
+      var HC=["","+","2+","3+","−","2−","3−"],hv="",hr=h("div","part cnt chg"),hm=h("span","mark");
+      hm.setAttribute("aria-live","polite");hr.setAttribute("role","group");
+      hr.setAttribute("aria-label",((p.label||"")+" "+(p.text||"")).replace(/<[^>]*>/g,""));
+      hr.appendChild(h("span","cn-h",(p.label?p.label+" ":"")+(p.text||"")));
+      var hg=h("span","cn-g"),hx=h("button","cn-b",'<span class="cn-s">'+p.els[0]+'</span><span class="cn-u"></span>'),hu=hx.lastChild;
+      hx.type="button";hx.setAttribute("aria-label",p.els[0]+"の電荷 なし");
+      hx.onclick=function(){hv=HC[(HC.indexOf(hv)+1)%HC.length];hu.textContent=hv;hu.style.color=hv.indexOf("+")>=0?"var(--mass)":"var(--accent)";hx.setAttribute("aria-label",p.els[0]+"の電荷 "+(hv||"なし"));hm.textContent="";hm.className="mark"};
+      hg.appendChild(hx);var hw=h("span","cn-r");hw.appendChild(hg);hw.appendChild(hm);hr.appendChild(hw);
+      if(sec.cols){if(!gw){gw=h("div","cgrid");gw.style.gridTemplateColumns="repeat("+sec.cols+",minmax(0,1fr))";box.appendChild(gw)}gw.appendChild(hr)}else box.appendChild(hr);
+      return {p:{type:"count",accept:p.accept},i:{get value(){return hv}},m:hm};
     }
     if(p.type==="count"){
       cntCss();
