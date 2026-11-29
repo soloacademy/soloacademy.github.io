@@ -32,18 +32,20 @@ var QBODY='<p>次のイオンの式になるように、<span style="white-space
 
 /* 補充問題：電離の式(語群は、電気分解でできる物質もまぜる) */
 var HOW='<p class="note" style="font-size:.8rem;margin:.2rem 0">点線の枠をタップして、語群から化学式を選びます。左の小さい枠は係数で、タップするたびに 2→3→4→空欄(1) と変わります。係数が1のときは、空欄のままにします。</p>';
+function R(t){return '<span class="m">'+t+'</span>'}
+function B(t){return '<span class="v">'+t+'</span>'}
 var E=[
  {k:"(1)",name:"塩化ナトリウム",L:[["NaCl",1]],R:[["Na⁺",1],["Cl⁻",1]],ch:["Na","Cl₂","NaCl","Na⁺","Cl⁻","H⁺"],
-  s:[["NaCl"+nm("塩化ナトリウム"),"→"],["Na⁺"+nm("ナトリウムイオン"),"+"],["Cl⁻"+nm("塩化物イオン")]]},
+  s:[["NaCl"+nm("塩化ナトリウム"),"→"],[R("Na⁺")+nm("ナトリウムイオン"),"+"],[B("Cl⁻")+nm("塩化物イオン")]]},
  {k:"(2)",name:"硫酸銅",L:[["CuSO₄",1]],R:[["Cu²⁺",1],["SO₄²⁻",1]],ch:["Cu²⁺","SO₄²⁻","CuSO₄","Cu","SO₄","O²⁻"],
-  s:[["CuSO₄"+nm("硫酸銅"),"→"],["Cu²⁺"+nm("銅イオン"),"+"],[Q("SO₄²⁻")+nm("硫酸イオン")]]},
+  s:[["CuSO₄"+nm("硫酸銅"),"→"],[R("Cu²⁺")+nm("銅イオン"),"+"],[B("SO₄²⁻")+nm("硫酸イオン")]]},
  {k:"(3)",name:"水酸化ナトリウム",L:[["NaOH",1]],R:[["Na⁺",1],["OH⁻",1]],ch:["OH⁻","Na","NaOH","H⁺","Na⁺","O²⁻"],
-  s:[["NaOH"+nm("水酸化ナトリウム"),"→"],["Na⁺"+nm("ナトリウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]]},
+  s:[["NaOH"+nm("水酸化ナトリウム"),"→"],[R("Na⁺")+nm("ナトリウムイオン"),"+"],[B("OH⁻")+nm("水酸化物イオン")]]},
  {k:"(4)",name:"水酸化バリウム",L:[["Ba(OH)₂",1]],R:[["Ba²⁺",1],["OH⁻",2]],ch:["Ba²⁺","BaOH","Ba(OH)₂","OH⁻","Ba","O²⁻"],
-  s:[["Ba(OH)₂"+nm("水酸化バリウム"),"→"],["Ba²⁺"+nm("バリウムイオン"),"+"],["2"+Q("OH⁻")+nm("水酸化物イオン")]]}];
+  s:[["Ba(OH)₂"+nm("水酸化バリウム"),"→"],[R("Ba²⁺")+nm("バリウムイオン"),"+"],["2"+B("OH⁻")+nm("水酸化物イオン")]]}];
 var SOL=E.map(function(e){return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'の電離</p>'+eqr(e.s,true)}).join('');
 
-/* ---------- 問題の解答：2-4の解答の形(式の下に、左右へ開く斜めの線と、元素の名前と電荷)。最後に、電荷の合計 ----------
+/* ---------- 問題の解答：2-4の解答の形(式の下に、左右へ開く斜めの線と、元素の名前と電荷) ----------
    電荷は、2-4の周期表のとおり((5+)・(6+)などの小さい灰色の電荷も使う)。+＝赤、−＝青 */
 var FW={S:13.5,O:15.5,C:14.5,N:15,H:15.5,"₃":10,"₄":10,"²":8,"⁻":8,"⁺":8};
 function fw(t){var w=0,i;for(i=0;i<t.length;i++)w+=FW[t.charAt(i)]||12;return w}
@@ -54,17 +56,17 @@ function segP(a){return a.map(function(g){return g[0]}).join('')}
 var MUTED="#5d6874";
 function ln(x1,y1,x2,y2){return '<line x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'+n(x2)+'" y2="'+n(y2)+'" stroke="'+MUTED+'" stroke-width="1"/>'}
 function n(v){return Math.round(v*10)/10}
-function mkA(nameJ,s1,s2,rest,k,c1,n1,c2,n2,sum){
+function mkA(nameJ,s1,s2,rest,k,c1,n1,c2,n2){
  function lab(nmJ,c,m){var g=[[nmJ,""],["("+c+")",c.indexOf("+")>=0?"m":"v"]];if(m>1)g.push(["×"+m,""]);return g}
- return {n:nameJ,s1:s1,s2:s2,rest:rest,k:k,l:[lab(c1[0],c1[1],n1),lab(c2[0],c2[1],n2)],sum:sum}}
+ return {n:nameJ,s1:s1,s2:s2,rest:rest,k:k,l:[lab(c1[0],c1[1],n1),lab(c2[0],c2[1],n2)]}}
 var A=[
- mkA("硫酸イオン","S","O","₄²⁻","v",["硫黄","6+"],1,["酸素","2"+MN],4,[["合計 ",""],["6+","m"],[" と ",""],["8"+MN,"v"],[" で ",""],["2"+MN,"v"]]),
- mkA("アンモニウムイオン","N","H","₄⁺","m",["窒素","3"+MN],1,["水素","+"],4,[["合計 ",""],["4+","m"],[" と ",""],["3"+MN,"v"],[" で ",""],["+","m"]]),
- mkA("水酸化物イオン","O","H","⁻","v",["酸素","2"+MN],1,["水素","+"],1,[["合計 ",""],["+","m"],[" と ",""],["2"+MN,"v"],[" で ",""],[MN,"v"]]),
- mkA("炭酸イオン","C","O","₃²⁻","v",["炭素","4+"],1,["酸素","2"+MN],3,[["合計 ",""],["4+","m"],[" と ",""],["6"+MN,"v"],[" で ",""],["2"+MN,"v"]]),
- mkA("硝酸イオン","N","O","₃⁻","v",["窒素","5+"],1,["酸素","2"+MN],3,[["合計 ",""],["5+","m"],[" と ",""],["6"+MN,"v"],[" で ",""],[MN,"v"]])];
+ mkA("硫酸イオン","S","O","₄²⁻","v",["硫黄","6+"],1,["酸素","2"+MN],4),
+ mkA("アンモニウムイオン","N","H","₄⁺","m",["窒素","3"+MN],1,["水素","+"],4),
+ mkA("水酸化物イオン","O","H","⁻","v",["酸素","2"+MN],1,["水素","+"],1),
+ mkA("炭酸イオン","C","O","₃²⁻","v",["炭素","4+"],1,["酸素","2"+MN],3),
+ mkA("硝酸イオン","N","O","₃⁻","v",["窒素","5+"],1,["酸素","2"+MN],3)];
 function figAns(){
- var TY=3,SX=13,LF=11,G=10,CF=170,PITCH=106,s='',al=[];
+ var TY=3,SX=13,LF=11,G=10,CF=170,PITCH=84,s='',al=[];
  A.forEach(function(r,i){
   var oy=i*PITCH,base=oy+38,ly=base+TY+SX+12,
    w1=fw(r.s1),w2=fw(r.s2),tot=w1+w2+fw(r.rest),xs=CF-tot/2,ca=xs+w1/2,cb=xs+w1+w2/2,
@@ -74,10 +76,9 @@ function figAns(){
    '<text x="'+n(xs)+'" y="'+base+'" font-size="20" class="'+r.k+' b" style="stroke:none">'+r.s1+r.s2+r.rest+'</text>'+
    ln(ca-TY,base+TY,ca-TY-SX,base+TY+SX)+ln(cb+TY,base+TY,cb+TY+SX,base+TY+SX)+
    '<text x="'+n(cl)+'" y="'+ly+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.l[0])+'</text>'+
-   '<text x="'+n(cr)+'" y="'+ly+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.l[1])+'</text>'+
-   '<text x="'+CF+'" y="'+(ly+17)+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.sum)+'</text>';
-  al.push(r.n+r.s1+r.s2+r.rest+'は、'+segP(r.l[0])+'と'+segP(r.l[1])+'。'+segP(r.sum))});
- return '<div class="fig"><svg viewBox="0 0 340 '+(PITCH*(A.length-1)+92)+'" role="img" aria-label="多原子イオンの式の作り方。各イオンの式の下に、元素の名前と電荷が書いてあり、最後に電荷の合計が書いてある。'+al.join('。')+'。どれも合計が0にならない">'+s+'</svg></div>'}
+   '<text x="'+n(cr)+'" y="'+ly+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.l[1])+'</text>';
+  al.push(r.n+r.s1+r.s2+r.rest+'は、'+segP(r.l[0])+'と'+segP(r.l[1])+'。')});
+ return '<div class="fig"><svg viewBox="0 0 340 '+(PITCH*(A.length-1)+70)+'" role="img" aria-label="多原子イオンの式の作り方。各イオンの式の下に、元素の名前と電荷が書いてある。'+al.join('。')+'">'+s+'</svg></div>'}
 
 window.UNIT={
 no:"3-2",title:"イオン(多原子イオン)",
@@ -85,7 +86,7 @@ sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
 {type:"problem",title:"問題",body:QBODY,cols:2,
  parts:IQ.map(function(q){return {label:"",text:q[1]+"イオン",type:"charge",els:[q[0]],accept:[q[2]]}})},
-{type:"answer",html:figAns()+SM+'※ 合計が0ではないので、全体でイオンになります。</p>'},
+{type:"answer",html:figAns()},
 {type:"problem",title:"補充問題",body:'<p>次の物質の電離のようすを、化学式で表しなさい。</p>'+HOW,
  parts:E.map(function(e){return {label:e.k,text:'<b>'+e.name+'の電離</b>',type:"eq",L:e.L,R:e.R,choices:e.ch}}),
  solution:SOL}

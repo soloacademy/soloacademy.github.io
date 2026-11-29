@@ -103,7 +103,7 @@ var POINT=
  figPower()+
  SM+'※ 電力は、1秒あたりに消費される電気エネルギーの量です。</p>'+
  hd('電力量(J・Wh)')+
- F('<span style="color:var(--muted)">③</span> '+M('J(電力量)')+' ＝ W(電力) × '+V('秒')+'<br><span style="color:var(--muted)">④</span> '+M('Wh(電力量)')+' ＝ W(電力) × '+V('h')).replace('white-space:normal','white-space:normal;font-size:.9rem')+
+ F('<span style="color:var(--muted)">③</span> '+nw(M('J(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('s(秒)'))+'<br><span style="color:var(--muted)">④</span> '+nw(M('Wh(電力量・熱量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('h(時間)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
  SM+'※ ③は、④の時間(h)を、秒に変えたものです。1h ＝ 3600秒</p>'+
  figHeat()+
  '<p>(例) 20W × 15秒 ＝ <b>300J</b></p>'+
