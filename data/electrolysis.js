@@ -23,18 +23,19 @@ function frame(o){
 function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','m b','middle')}
 function eminus(){return T(118,18,13,'e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'e⁻','v b','middle')+arr(233,209,24,BL)}
 
-/* ---------- 厳選ポイントの図1：陽極と陰極 ---------- */
-function figEl(){
- return svg(145,'電気分解の装置の図。塩化銅水溶液の入ったビーカーに、電極が2本入っている。導線は真上から電極につながる。電源の+極につないだ右の電極が陽極、電源の'+MN+'極につないだ左の電極が陰極',frame({yb:135,col:true,sol:'塩化銅水溶液'})+lab(),true)}
+/* ---------- 生じた物質のしるし(灰色)：気体＝小さい泡、固体＝電極にうすくつく。side＝L(陰極側)/R(陽極側) ---------- */
+function bub(side){var P=[[3,180,3],[7,166,2.5],[4,152,3],[9,134,2.5]];
+ return P.map(function(q){return '<circle cx="'+(side==="R"?XR+5+q[0]:XL-5-q[0])+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
+function film(){return '<rect x="'+(XL-9)+'" y="120" width="4" height="70" rx="1.5" fill="#9aa5b1"/>'}
 
-/* ---------- 厳選ポイントの図2：塩化銅水溶液の電気分解 ---------- */
+/* ---------- 厳選ポイントの図：塩化銅水溶液の電気分解(陽極・陰極も、この図で見せる) ---------- */
 function figCu(){
  var s=frame({yb:215,col:true,sol:'塩化銅水溶液'})+lab()+eminus()+
   T(135,145,14,'Cu²⁺','m b','middle')+arr(112,88,140,RD)+
   T(205,127,14,'Cl⁻','v b','middle')+arr(226,252,122,BL)+
   T(205,163,14,'Cl⁻','v b','middle')+arr(226,252,158,BL)+
-  T(42,145,14,'Cu','b','middle')+T(298,145,14,'Cl₂','b','middle');
- return svg(224,'塩化銅水溶液の電気分解の図。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子e⁻は、陽極から電源を通って陰極へ移る。陰極に銅Cu、陽極に塩素Cl₂ができる',s,true)}
+  film()+bub('R')+T(42,145,14,'Cu','b','middle')+T(298,145,14,'Cl₂','b','middle');
+ return svg(224,'塩化銅水溶液の電気分解の図。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子e⁻は、陽極から電源を通って陰極へ移る。陰極に銅Cu(電極にうすくつく)、陽極に塩素Cl₂(気体の泡)ができる。電源の+極につないだ右の電極が陽極、'+MN+'極につないだ左の電極が陰極',s,true)}
 
 /* ---------- 問題・解答の図：塩酸の電気分解 ---------- */
 function bk(id,x,y,w,h,fs){var cx=x+w/2;
@@ -48,7 +49,7 @@ function figHCl(blank){
   s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',115,128,40,24,15)+bk('a4',185,128,40,24,15)+bk('a5',22,128,40,24,15)+bk('a6',278,128,40,24,15);
   lb='塩酸の電気分解の図。ビーカーに電極が2本入っていて、電源の+極につないだのは右、'+MN+'極につないだのは左。左の電極の名前、右の電極の名前、左へ向かうイオン、右へ向かうイオン、左の電極にできる物質、右の電極にできる物質が、空欄';
  }else{
-  s+=lab()+T(135,145,14,'H⁺','m b','middle')+T(205,145,14,'Cl⁻','v b','middle')+T(42,145,14,'H₂','b','middle')+T(298,145,14,'Cl₂','b','middle');
+  s+=lab()+T(135,145,14,'H⁺','m b','middle')+T(205,145,14,'Cl⁻','v b','middle')+T(42,145,14,'H₂','b','middle')+T(298,145,14,'Cl₂','b','middle')+bub('L')+bub('R');
   lb='塩酸の電気分解の図。左の電極は、'+MN+'極につないだ陰極で、陽イオンのH⁺が向かい、水素H₂ができる。右の電極は、+極につないだ陽極で、陰イオンのCl⁻が向かい、塩素Cl₂ができる';
  }
  return svg(224,lb,s,!blank?false:true)}
@@ -72,9 +73,8 @@ var EQ='<div class="formula" style="white-space:normal;padding:.8rem 1rem">'+
 
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
-var POINT=hdg('陽極と陰極',true)+
- '<p>電源の<b class="m">+極</b>につないだ電極が<b class="m">陽極</b>、<b class="v">'+MN+'極</b>につないだ電極が<b class="v">陰極</b>です。</p>'+figEl()+
- hdg('電気分解のようす')+
+var POINT=hdg('電気分解',true)+
+ '<p>電源の<b class="m">+極</b>につないだ電極が<b class="m">陽極</b>、<b class="v">'+MN+'極</b>につないだ電極が<b class="v">陰極</b>です。</p>'+
  '<p>塩化銅水溶液に電流を流すと、銅と塩素に分解します。</p>'+figCu()+
  SM+'※ <span class="m">陽イオン</span>は<span class="v">陰極</span>へ、<span class="v">陰イオン</span>は<span class="m">陽極</span>へ引かれます。電子(<span class="v">e⁻</span>)は、陽極から陰極へ移ります。</p>'+
  hdg('電気分解と電離')+

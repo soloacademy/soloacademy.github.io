@@ -129,7 +129,7 @@ function figIonList(blank){
    if(blank)s+='<g class="bl" data-b="i'+id+'"><rect x="'+(x+26)+'" y="'+(y-14.5)+'" width="38" height="20" rx="4"/>'+
     '<text class="bt" x="'+(x+45)+'" y="'+y+'" font-size="13" text-anchor="middle"></text>'+
     '<text class="bm" x="'+(x+13)+'" y="'+y+'" font-size="13" text-anchor="middle"></text></g>'+T(x+o,y,10,r[1]+'イオン','g','start','stroke:none');
-   else s+=T(x+14,y,16,r[0],g.c+' b','start','stroke:none')+T(x+14+o,y,10,'('+r[1]+'イオン)','g','start','stroke:none');
+   else s+=T(x+14,y,16,r[0],g.c+' b','start','stroke:none')+T(x+14+o,y,12,'('+r[1]+')','g','start','stroke:none');
    al.push(r[1]+'イオン'+(blank?'':r[0]))})});
  return '<div class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="イオンの一覧。'+(blank?'名前だけが書いてあり、イオンの式が空欄。':'')+al.join('、')+'">'+s+'</svg></div>'}
 
@@ -171,13 +171,15 @@ function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'"
 var POINT=hdg('原子のつくり',true)+
  '<p>原子は、<b>原子核</b>(陽子と中性子)と、そのまわりの<b>電子</b>からできています。</p>'+figAtom()+
  SM+'※ 原子番号＝陽子の数＝電子の数</p>'+
- hdg('電子の受け渡し')+figStable()+
+ hdg('周期表と安定')+figStable()+
  SM+'※ 電子の数は、2個・10個・18個で安定</p>'+
- '<p>ほかの原子は、電子を失ったり受けとったりして、右はしの原子と同じ電子の数になります。電気を帯びたものを<b>イオン</b>といいます。</p>'+
+ hdg('イオンのなり方')+
+ '<p>ほかの原子の多くは、電子を失ったり受けとったりして、右はしの原子と同じ電子の数になります。電気を帯びた原子を<b>イオン</b>といいます。</p>'+
  figIon()+
- SM+'※ 電子が減ると+、増えると−のイオンになります。</p>'+
+ SM+'※ 電子が減ると+、増えると−のイオンになります。H⁺だけは、電子が0個になります。</p>'+
  hdg('周期表とイオン')+
  '<p>周期表の縦の列ごとに、できるイオンの電荷が決まっています。</p>'+figCharge()+figIonList()+
+ SM+'※ 名前は、すべて「〜イオン」です。</p>'+
  SM+'→ イオンがわかれば、化合物の化学式もある程度予想できる。</p>';
 
 var SOL1=wrap(ionSvg(R1,"ans"))+SM+'Naは電子を1個失って1+、Oは電子を2個受けとって2−のイオンになります。</p>';

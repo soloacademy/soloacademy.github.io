@@ -3,28 +3,30 @@ var MN="\u2212";
 /* 電離の式：多原子の陽イオン＝赤、多原子の陰イオン＝青(少し大きく太字)、そのほか＝黒、( )の中＝小さい灰色。
    「+」「→」は、すぐ前の化学式にくっつけ、幅がたりないときは、化学式の間で折り返す */
 var BIG='font-size:1.1rem;font-weight:700';
-function Pc(t){return '<span class="m" style="'+BIG+'">'+t+'</span>'}
-function Q(t){return '<span class="v" style="'+BIG+'">'+t+'</span>'}
+function Pc(t){return '<span class="m" style="display:inline-block;line-height:1.45;border:1.5px solid currentColor;border-radius:.5rem;padding:0 .4rem;font-weight:700">'+t+'</span>'}
+function Q(t){return '<span class="v" style="display:inline-block;line-height:1.45;border:1.5px solid currentColor;border-radius:.5rem;padding:0 .4rem;font-weight:700">'+t+'</span>'}
+function Rd(t){return '<span class="m">'+t+'</span>'}
+function Bl(t){return '<span class="v">'+t+'</span>'}
 function nm(x){return '<span style="font-size:.7rem;color:var(--muted)">('+x+')</span>'}
 function eqr(a,last){return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;row-gap:.05rem;font-size:.95rem;margin:0 0 '+(last?'0':'.6rem')+'">'+
  a.map(function(x){return '<span style="white-space:nowrap">'+x[0]+(x[1]?'<span style="margin-left:.35rem">'+x[1]+'</span>':'')+'</span>'}).join('')+'</div>'}
 var EQS='<div class="formula" style="white-space:normal;padding:.8rem 1rem">'+
- eqr([["H₂SO₄"+nm("硫酸"),"→"],["2H⁺","+"],[Q("SO₄²⁻")+nm("硫酸イオン")]])+
- eqr([["HNO₃"+nm("硝酸"),"→"],["H⁺","+"],[Q("NO₃⁻")+nm("硝酸イオン")]])+
- eqr([["H₂CO₃"+nm("炭酸"),"→"],["2H⁺","+"],[Q("CO₃²⁻")+nm("炭酸イオン")+" ※"]])+
+ eqr([["H₂SO₄"+nm("硫酸"),"→"],["2"+Rd("H⁺"),"+"],[Q("SO₄²⁻")+nm("硫酸イオン")]])+
+ eqr([["HNO₃"+nm("硝酸"),"→"],[Rd("H⁺"),"+"],[Q("NO₃⁻")+nm("硝酸イオン")]])+
+ eqr([["H₂CO₃"+nm("炭酸"),"→"],["2"+Rd("H⁺"),"+"],[Q("CO₃²⁻")+nm("炭酸イオン")+" ※"]])+
  eqr([["NH₃"+nm("アンモニア"),"+"],["H₂O","→"],[Pc("NH₄⁺")+nm("アンモニウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]],true)+'</div>';
 
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var EQ0='<div class="formula" style="white-space:normal;padding:.8rem 1rem">'+
- eqr([["CuCl₂"+nm("塩化銅"),"→"],["Cu²⁺"+nm("銅イオン"),"+"],["2Cl⁻"+nm("塩化物イオン")]])+
- eqr([["HCl"+nm("塩化水素"),"→"],["H⁺"+nm("水素イオン"),"+"],["Cl⁻"+nm("塩化物イオン")]],true)+'</div>';
+ eqr([["CuCl₂"+nm("塩化銅"),"→"],[Rd("Cu²⁺")+nm("銅イオン"),"+"],["2"+Bl("Cl⁻")+nm("塩化物イオン")]])+
+ eqr([["HCl"+nm("塩化水素"),"→"],[Rd("H⁺")+nm("水素イオン"),"+"],[Bl("Cl⁻")+nm("塩化物イオン")]],true)+'</div>';
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 var POINT=hdg('電離',true)+
  '<p>物質が水に溶けて、陽イオンと陰イオンに分かれることを、<b>電離</b>といいます。電離のようすは、式で表します。</p>'+EQ0+
  hdg('多原子イオン')+
- '<p>2種類以上の原子が結びついたまま、全体でイオンになるものを、<b>多原子イオン</b>といいます。</p>'+EQS+
- SM+'※ 炭酸の実際の電離は、<br>1段階　H₂CO₃ ⇄ H⁺ + HCO₃⁻<br>2段階　HCO₃⁻ ⇄ H⁺ + CO₃²⁻<br>のようになるが、CO₃²⁻を説明するために便宜的に記している</p>';
+ '<p>2個以上の原子が結びついたまま、全体でイオンになるものを、<b>多原子イオン</b>といいます(枠で囲んだもの)。</p>'+EQS+
+ '<p class="note" style="font-size:.75rem;line-height:1.6;margin:.2rem 0">※ 参考:炭酸の実際の電離は、<br>1段階　H₂CO₃ ⇄ H⁺ + HCO₃⁻<br>2段階　HCO₃⁻ ⇄ H⁺ + CO₃²⁻<br>のように、2段階で起こります。ここでは、CO₃²⁻を説明するために、まとめて書いています。</p>';
 
 /* 問題：原子のまとまりをタップして、電荷を選ぶ(順番はばらばら) */
 var IQ=[["SO₄","硫酸","2"+MN],["NH₄","アンモニウム","+"],["OH","水酸化物",MN],["CO₃","炭酸","2"+MN],["NO₃","硝酸",MN]];
@@ -66,19 +68,23 @@ var A=[
  mkA("炭酸イオン","C","O","₃²⁻","v",["炭素","4+"],1,["酸素","2"+MN],3),
  mkA("硝酸イオン","N","O","₃⁻","v",["窒素","5+"],1,["酸素","2"+MN],3)];
 function figAns(){
- var TY=3,SX=13,LF=11,G=10,CF=170,PITCH=84,s='',al=[];
+ var TY=3,SX=13,LF=11,G=10,PITCH=80,CW=170,s='',al=[];
  A.forEach(function(r,i){
-  var oy=i*PITCH,base=oy+38,ly=base+TY+SX+12,
+  var rw=Math.floor(i/2),cl0=i%2,ox=cl0*CW,CF=ox+CW/2,oy=rw*PITCH,base=oy+38,ly=base+TY+SX+12,
    w1=fw(r.s1),w2=fw(r.s2),tot=w1+w2+fw(r.rest),xs=CF-tot/2,ca=xs+w1/2,cb=xs+w1+w2/2,
    wl=segW(r.l[0])*LF/12,wr=segW(r.l[1])*LF/12,cl=ca-TY-SX,cr=cb+TY+SX,g0=(cr-wr/2)-(cl+wl/2),d=g0<G?(G-g0)/2:0;
   cl-=d;cr+=d;
-  s+='<text x="4" y="'+(oy+13)+'" font-size="14" style="stroke:none">'+r.n+'</text>'+
-   '<text x="'+n(xs)+'" y="'+base+'" font-size="20" class="'+r.k+' b" style="stroke:none">'+r.s1+r.s2+r.rest+'</text>'+
+  /* 元素記号は1つずつ、斜めの線の上端の真上に置く(フォントがちがっても、線がずれない) */
+  s+='<text x="'+(ox+4)+'" y="'+(oy+13)+'" font-size="14" style="stroke:none">'+r.n+'</text>'+
+   '<text x="'+n(ca)+'" y="'+base+'" font-size="20" class="'+r.k+' b" text-anchor="middle" style="stroke:none">'+r.s1+'</text>'+
+   '<text x="'+n(cb)+'" y="'+base+'" font-size="20" class="'+r.k+' b" text-anchor="middle" style="stroke:none">'+r.s2+'</text>'+
+   '<text x="'+n(xs+w1+w2)+'" y="'+base+'" font-size="20" class="'+r.k+' b" style="stroke:none">'+r.rest+'</text>'+
    ln(ca-TY,base+TY,ca-TY-SX,base+TY+SX)+ln(cb+TY,base+TY,cb+TY+SX,base+TY+SX)+
    '<text x="'+n(cl)+'" y="'+ly+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.l[0])+'</text>'+
    '<text x="'+n(cr)+'" y="'+ly+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.l[1])+'</text>';
   al.push(r.n+r.s1+r.s2+r.rest+'は、'+segP(r.l[0])+'と'+segP(r.l[1])+'。')});
- return '<div class="fig"><svg viewBox="0 0 340 '+(PITCH*(A.length-1)+70)+'" role="img" aria-label="多原子イオンの式の作り方。各イオンの式の下に、元素の名前と電荷が書いてある。'+al.join('。')+'">'+s+'</svg></div>'}
+ var rows=Math.ceil(A.length/2);
+ return '<div class="fig"><svg viewBox="0 0 340 '+(PITCH*(rows-1)+70)+'" role="img" aria-label="多原子イオンの式の作り方。各イオンの式の下に、元素の名前と電荷が書いてある。'+al.join('。')+'">'+s+'</svg></div>'}
 
 window.UNIT={
 no:"3-2",title:"イオン(多原子イオン)",
