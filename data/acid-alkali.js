@@ -37,20 +37,21 @@ var EQSALT=box(
 
 /* ---------- 中和 ---------- */
 var EQNEUT=box(eqr([[R("H⁺")+nm("水素イオン"),"+"],[B("OH⁻")+nm("水酸化物イオン"),"→"],["H₂O"+nm("水")]],true));
-var EQEX=box(lb('化学反応式(硫酸と水酸化カルシウム)')+
- eqr([["H₂SO₄"+nm("硫酸"),"+"],["Ca(OH)₂"+nm("水酸化カルシウム"),"→"],["2H₂O"+nm("水"),"+"],["CaSO₄"+nm("硫酸カルシウム")]],true));
-
-/* 図：硫酸と水酸化カルシウムのイオン。H⁺とOH⁻→水、SO₄²⁻とCa²⁺→塩 */
+/* 図：化学反応式の各項の下に、イオンと分子を縦に並べる(小さい四角)。H⁺とOH⁻→水、SO₄²⁻とCa²⁺→塩 */
 function ibox(cx,y,w,txt,k){
  var c=k==="m"?RD:k==="v"?BL:BOX;
- return '<rect x="'+n(cx-w/2)+'" y="'+y+'" width="'+w+'" height="26" rx="8" fill="#fff" stroke="'+c+'" stroke-width="1.5"/>'+
-  T(cx,y+19,15,txt,(k==="x"?"":k+" ")+"b","middle")}
+ return '<rect x="'+n(cx-w/2)+'" y="'+y+'" width="'+w+'" height="20" rx="6" fill="#fff" stroke="'+c+'" stroke-width="1.3"/>'+
+  T(cx,y+14.5,11,txt,(k==="x"?"":k+" ")+"b","middle")}
 function figNeut(){
- var C1=60,C2=164,C3=291,ys=[26,64,102],R3=[["H⁺","m","OH⁻","v","H₂O"],["H⁺","m","OH⁻","v","H₂O"],["SO₄²⁻","v","Ca²⁺","m","CaSO₄"]],
-  s=T(C1,14,11,"硫酸","g","middle")+T(C2,14,11,"水酸化カルシウム","g","middle")+T(C3,14,11,"水と塩","g","middle");
- R3.forEach(function(r,i){var y=ys[i];
-  s+=ibox(C1,y,60,r[0],r[1])+T(112,y+19,15,"+","g","middle")+ibox(C2,y,60,r[2],r[3])+arr(206,246,y+13,MUTED)+ibox(C3,y,70,r[4],"x")});
- return '<div class="fig"><svg viewBox="0 0 340 134" role="img" aria-label="硫酸と水酸化カルシウムの中和の図。硫酸からH⁺が2個とSO₄²⁻が1個、水酸化カルシウムからOH⁻が2個とCa²⁺が1個。H⁺とOH⁻の組は、それぞれ水H₂Oになる。SO₄²⁻とCa²⁺の組は、塩のCaSO₄になる">'+s+'</svg></div>'}
+ var C=[38,119,208,285],ys=[36,60,84],
+  H=[["H₂SO₄","硫酸"],["Ca(OH)₂","水酸化カルシウム"],["2H₂O","水"],["CaSO₄","硫酸カルシウム"]],
+  OP=[[68,"+"],[174,"→"],[238,"+"]],
+  G=[[["H⁺","m"],["H⁺","m"],["SO₄²⁻","v"]],[["OH⁻","v"],["OH⁻","v"],["Ca²⁺","m"]],[["H₂O","x"],["H₂O","x"],null],[null,null,["CaSO₄","x"]]],
+  s='';
+ H.forEach(function(h,i){s+=T(C[i],16,14,h[0],"","middle")+T(C[i],28,8.5,"("+h[1]+")","g","middle")});
+ OP.forEach(function(o){s+=T(o[0],16,14,o[1],"","middle")});
+ G.forEach(function(col,i){col.forEach(function(q,j){if(q)s+=ibox(C[i],ys[j],q[0]==="CaSO₄"?52:42,q[0],q[1])})});
+ return '<div class="fig"><svg viewBox="0 0 340 112" role="img" aria-label="硫酸と水酸化カルシウムの中和の化学反応式 H₂SO₄ + Ca(OH)₂ → 2H₂O + CaSO₄ の、各化学式の下に、イオンや分子を縦に並べた図。硫酸の下は、H⁺、H⁺、SO₄²⁻。水酸化カルシウムの下は、OH⁻、OH⁻、Ca²⁺。水2個の下は、H₂O、H₂O。硫酸カルシウムの下は、CaSO₄。H⁺とOH⁻の組は水に、SO₄²⁻とCa²⁺の組は塩になる">'+s+'</svg></div>'}
 
 var POINT=hdg('酸とアルカリ',true)+
  '<p>水に溶けて電離し、<b class="m">H⁺</b>を出す物質を<b>酸</b>、<b class="v">OH⁻</b>を出す物質を<b>アルカリ</b>といいます。</p>'+EQAA+
@@ -60,7 +61,7 @@ var POINT=hdg('酸とアルカリ',true)+
  '<p>酸の<span class="v">陰イオン</span>と、アルカリの<span class="m">陽イオン</span>が結びついてできる物質を、<b>塩</b>といいます。</p>'+EQSALT+
  hdg('中和')+
  '<p>酸の<b class="m">H⁺</b>と、アルカリの<b class="v">OH⁻</b>が結びついて、水ができる反応を、<b>中和</b>といいます。</p>'+EQNEUT+
- figNeut()+EQEX;
+ figNeut();
 
 /* ---------- 問題・補充問題 ---------- */
 var HOW='<p class="note" style="font-size:.8rem;margin:.2rem 0">点線の枠をタップして、語群から化学式を選びます。左の小さい枠は係数で、タップするたびに 2→3→4→空欄(1) と変わります。係数が1のときは、空欄のままにします。</p>';

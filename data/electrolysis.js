@@ -21,7 +21,7 @@ function frame(o){
   (o.sol?T(170,yb-8,11,o.sol,'g','middle'):'')+L(163,23,163,37,INK,3)+L(177,17,177,43,INK,1.5)+
   T(163,52,16,MN,'v b','middle')+T(177,52,16,'+','m b','middle')}
 function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','m b','middle')}
-function eminus(){return T(118,18,13,'e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'e⁻','v b','middle')+arr(233,209,24,BL)}
+function eminus(){return T(118,18,13,'2e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'2e⁻','v b','middle')+arr(233,209,24,BL)}
 
 /* ---------- 生じた物質のしるし(灰色)：気体＝小さい泡、固体＝電極にうすくつく。side＝L(陰極側)/R(陽極側) ---------- */
 function bub(side){var P=[[3,180,3],[7,166,2.5],[4,152,3],[9,134,2.5]];
@@ -34,8 +34,11 @@ function figCu(){
   T(135,145,14,'Cu²⁺','m b','middle')+arr(112,88,140,RD)+
   T(205,127,14,'Cl⁻','v b','middle')+arr(226,252,122,BL)+
   T(205,163,14,'Cl⁻','v b','middle')+arr(226,252,158,BL)+
-  film()+bub('R')+T(42,145,14,'Cu','b','middle')+T(298,145,14,'Cl₂','b','middle');
- return svg(224,'塩化銅水溶液の電気分解の図。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子e⁻は、陽極から電源を通って陰極へ移る。陰極に銅Cu(電極にうすくつく)、陽極に塩素Cl₂(気体の泡)ができる。電源の+極につないだ右の電極が陽極、'+MN+'極につないだ左の電極が陰極',s,true)}
+  film()+bub('R')+T(42,145,14,'Cu','b','middle')+T(298,145,14,'Cl₂','b','middle')+
+  T(75,243,11,'電子と結びつく','g','middle')+T(265,243,11,'電子をうばわれる','g','middle')+
+  '<text x="75" y="266" font-size="15" text-anchor="middle" style="stroke:none"><tspan class="m">Cu²⁺</tspan> + <tspan class="v">2e⁻</tspan> → Cu</text>'+
+  '<text x="265" y="266" font-size="15" text-anchor="middle" style="stroke:none">2<tspan class="v">Cl⁻</tspan> → Cl₂ + <tspan class="v">2e⁻</tspan></text>';
+ return svg(276,'塩化銅水溶液の電気分解の図。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子2個(2e⁻)は、陽極から電源を通って陰極へ移る。図の下に、陰極でCu²⁺が2e⁻と結びついてCuになる式と、陽極で2Cl⁻が2e⁻をうばわれてCl₂になる式が書いてある。陰極に銅Cu(電極にうすくつく)、陽極に塩素Cl₂(気体の泡)ができる。電源の+極につないだ右の電極が陽極、'+MN+'極につないだ左の電極が陰極',s,true)}
 
 /* ---------- 問題・解答の図：塩酸の電気分解 ---------- */
 function bk(id,x,y,w,h,fs){var cx=x+w/2;
