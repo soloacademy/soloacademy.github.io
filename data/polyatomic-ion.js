@@ -18,7 +18,11 @@ var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var EQ0='<div class="formula" style="white-space:normal;padding:.8rem 1rem">'+
  eqr([["CuCl₂"+nm("塩化銅"),"→"],["Cu²⁺"+nm("銅イオン"),"+"],["2Cl⁻"+nm("塩化物イオン")]])+
  eqr([["HCl"+nm("塩化水素"),"→"],["H⁺"+nm("水素イオン"),"+"],["Cl⁻"+nm("塩化物イオン")]],true)+'</div>';
-var POINT='<p>物質が水に溶けて、陽イオンと陰イオンに分かれることを、<b>電離</b>といいます。電離のようすは、式で表します。</p>'+EQ0+
+var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
+function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
+var POINT=hdg('電離',true)+
+ '<p>物質が水に溶けて、陽イオンと陰イオンに分かれることを、<b>電離</b>といいます。電離のようすは、式で表します。</p>'+EQ0+
+ hdg('多原子イオン')+
  '<p>2種類以上の原子が結びついたまま、全体でイオンになるものを、<b>多原子イオン</b>といいます。</p>'+EQS+
  SM+'※ 炭酸の実際の電離は、<br>1段階　H₂CO₃ ⇄ H⁺ + HCO₃⁻<br>2段階　HCO₃⁻ ⇄ H⁺ + CO₃²⁻<br>のようになるが、CO₃²⁻を説明するために便宜的に記している</p>';
 
@@ -39,12 +43,49 @@ var E=[
   s:[["Ba(OH)₂"+nm("水酸化バリウム"),"→"],["Ba²⁺"+nm("バリウムイオン"),"+"],["2"+Q("OH⁻")+nm("水酸化物イオン")]]}];
 var SOL=E.map(function(e){return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'の電離</p>'+eqr(e.s,true)}).join('');
 
+/* ---------- 問題の解答：2-4の解答の形(式の下に、左右へ開く斜めの線と、元素の名前と電荷)。最後に、電荷の合計 ----------
+   電荷は、2-4の周期表のとおり((5+)・(6+)などの小さい灰色の電荷も使う)。+＝赤、−＝青 */
+var FW={S:13.5,O:15.5,C:14.5,N:15,H:15.5,"₃":10,"₄":10,"²":8,"⁻":8,"⁺":8};
+function fw(t){var w=0,i;for(i=0;i<t.length;i++)w+=FW[t.charAt(i)]||12;return w}
+function lw(t){var w=0,i,c,k;for(i=0;i<t.length;i++){c=t.charAt(i);k=c.charCodeAt(0);w+=k>0x2E80?12:(c==="("||c===")")?4.5:(c==="+"||c===MN||c==="×")?7:(c>="A"&&c<="Z")?8.2:6.7}return w}
+function segW(a){return a.reduce(function(t,g){return t+lw(g[0])},0)}
+function segT(a){return a.map(function(g){return g[1]?'<tspan class="'+g[1]+'">'+g[0]+'</tspan>':g[0]}).join('')}
+function segP(a){return a.map(function(g){return g[0]}).join('')}
+var MUTED="#5d6874";
+function ln(x1,y1,x2,y2){return '<line x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'+n(x2)+'" y2="'+n(y2)+'" stroke="'+MUTED+'" stroke-width="1"/>'}
+function n(v){return Math.round(v*10)/10}
+function mkA(nameJ,s1,s2,rest,k,c1,n1,c2,n2,sum){
+ function lab(nmJ,c,m){var g=[[nmJ,""],["("+c+")",c.indexOf("+")>=0?"m":"v"]];if(m>1)g.push(["×"+m,""]);return g}
+ return {n:nameJ,s1:s1,s2:s2,rest:rest,k:k,l:[lab(c1[0],c1[1],n1),lab(c2[0],c2[1],n2)],sum:sum}}
+var A=[
+ mkA("硫酸イオン","S","O","₄²⁻","v",["硫黄","6+"],1,["酸素","2"+MN],4,[["合計 ",""],["6+","m"],[" と ",""],["8"+MN,"v"],[" で ",""],["2"+MN,"v"]]),
+ mkA("アンモニウムイオン","N","H","₄⁺","m",["窒素","3"+MN],1,["水素","+"],4,[["合計 ",""],["4+","m"],[" と ",""],["3"+MN,"v"],[" で ",""],["+","m"]]),
+ mkA("水酸化物イオン","O","H","⁻","v",["酸素","2"+MN],1,["水素","+"],1,[["合計 ",""],["+","m"],[" と ",""],["2"+MN,"v"],[" で ",""],[MN,"v"]]),
+ mkA("炭酸イオン","C","O","₃²⁻","v",["炭素","4+"],1,["酸素","2"+MN],3,[["合計 ",""],["4+","m"],[" と ",""],["6"+MN,"v"],[" で ",""],["2"+MN,"v"]]),
+ mkA("硝酸イオン","N","O","₃⁻","v",["窒素","5+"],1,["酸素","2"+MN],3,[["合計 ",""],["5+","m"],[" と ",""],["6"+MN,"v"],[" で ",""],[MN,"v"]])];
+function figAns(){
+ var TY=3,SX=13,LF=11,G=10,CF=170,PITCH=106,s='',al=[];
+ A.forEach(function(r,i){
+  var oy=i*PITCH,base=oy+38,ly=base+TY+SX+12,
+   w1=fw(r.s1),w2=fw(r.s2),tot=w1+w2+fw(r.rest),xs=CF-tot/2,ca=xs+w1/2,cb=xs+w1+w2/2,
+   wl=segW(r.l[0])*LF/12,wr=segW(r.l[1])*LF/12,cl=ca-TY-SX,cr=cb+TY+SX,g0=(cr-wr/2)-(cl+wl/2),d=g0<G?(G-g0)/2:0;
+  cl-=d;cr+=d;
+  s+='<text x="4" y="'+(oy+13)+'" font-size="14" style="stroke:none">'+r.n+'</text>'+
+   '<text x="'+n(xs)+'" y="'+base+'" font-size="20" class="'+r.k+' b" style="stroke:none">'+r.s1+r.s2+r.rest+'</text>'+
+   ln(ca-TY,base+TY,ca-TY-SX,base+TY+SX)+ln(cb+TY,base+TY,cb+TY+SX,base+TY+SX)+
+   '<text x="'+n(cl)+'" y="'+ly+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.l[0])+'</text>'+
+   '<text x="'+n(cr)+'" y="'+ly+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.l[1])+'</text>'+
+   '<text x="'+CF+'" y="'+(ly+17)+'" font-size="'+LF+'" class="g" text-anchor="middle" style="stroke:none">'+segT(r.sum)+'</text>';
+  al.push(r.n+r.s1+r.s2+r.rest+'は、'+segP(r.l[0])+'と'+segP(r.l[1])+'。'+segP(r.sum))});
+ return '<div class="fig"><svg viewBox="0 0 340 '+(PITCH*(A.length-1)+92)+'" role="img" aria-label="多原子イオンの式の作り方。各イオンの式の下に、元素の名前と電荷が書いてあり、最後に電荷の合計が書いてある。'+al.join('。')+'。どれも合計が0にならない">'+s+'</svg></div>'}
+
 window.UNIT={
 no:"3-2",title:"イオン(多原子イオン)",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
 {type:"problem",title:"問題",body:QBODY,cols:2,
  parts:IQ.map(function(q){return {label:"",text:q[1]+"イオン",type:"charge",els:[q[0]],accept:[q[2]]}})},
+{type:"answer",html:figAns()+SM+'※ 合計が0ではないので、全体でイオンになります。</p>'},
 {type:"problem",title:"補充問題",body:'<p>次の物質の電離のようすを、化学式で表しなさい。</p>'+HOW,
  parts:E.map(function(e){return {label:e.k,text:'<b>'+e.name+'の電離</b>',type:"eq",L:e.L,R:e.R,choices:e.ch}}),
  solution:SOL}
