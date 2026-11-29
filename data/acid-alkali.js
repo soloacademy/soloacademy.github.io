@@ -88,12 +88,36 @@ var E2=[
 function parts(a){return a.map(function(e){return {label:e.k,text:'<b>'+e.name+'</b>',type:"eq",L:e.L,R:e.R,choices:e.ch}})}
 function sol(a){return a.map(function(e){return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'</p>'+eqr(e.s,true)}).join('')}
 
+/* ---------- 参考：中和でのイオンの数の変化(左右2つのグラフ)。+＝赤、−＝青。x＝加えた量(中性が1)、y＝イオンの数(最初の数が1) ---------- */
+var GA=[["H⁺","m",[[0,1],[1,0],[1.5,0]]],["Cl⁻","v",[[0,1],[1.5,1]]],["Na⁺","m",[[0,0],[1.5,1.5]]],["OH⁻","v",[[0,0],[1,0],[1.5,0.5]]]];
+var GB=[["OH⁻","v",[[0,1],[1,0],[1.5,0]]],["Na⁺","m",[[0,1],[1.5,1]]],["Cl⁻","v",[[0,0],[1.5,1.5]]],["H⁺","m",[[0,0],[1,0],[1.5,0.5]]]];
+function gpanel(x0,t1,t2,G){
+ function px(x){return x0+24+x*104/1.5}
+ function py(y){return 118-y*56}
+ var s=T(x0+4,11,10,t1,"g")+T(x0+4,23,10,t2,"g")+
+  '<line x1="'+px(1)+'" y1="34" x2="'+px(1)+'" y2="118" stroke="'+BOX+'" stroke-width="1.2" stroke-dasharray="3 3"/>'+
+  '<line x1="'+(x0+24)+'" y1="30" x2="'+(x0+24)+'" y2="118" stroke="'+MUTED+'" stroke-width="1.2"/>'+
+  '<line x1="'+(x0+24)+'" y1="118" x2="'+(x0+130)+'" y2="118" stroke="'+MUTED+'" stroke-width="1.2"/>'+
+  '<text transform="translate('+(x0+16)+',76) rotate(-90)" font-size="9" class="g" text-anchor="middle" style="stroke:none">イオンの数</text>'+
+  T(px(1),131,9,"中性","g","middle")+T(x0+77,144,9,"加えた量","g","middle");
+ G.forEach(function(g){
+  var c=g[1]==="m"?RD:BL,pts=g[2].map(function(q){return n(px(q[0]))+","+n(py(q[1]))}).join(" "),e=g[2][g[2].length-1];
+  s+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+
+   T(px(e[0])+4,py(e[1])+4,12,g[0],g[1]+" b")});
+ return s}
+function figIons(){
+ return '<div class="fig"><svg viewBox="0 0 340 150" role="img" aria-label="中和でのイオンの数の変化のグラフ2つ。横軸は加えた量で、中性は点線。左は、塩酸に水酸化ナトリウム水溶液を加えたとき。H⁺は減って、中性で0になる。Cl⁻は変わらない。Na⁺は0から増え続ける。OH⁻は、中性までは0で、そのあと増える。右は、水酸化ナトリウム水溶液に塩酸を加えたとき。OH⁻は減って、中性で0になる。Na⁺は変わらない。Cl⁻は0から増え続ける。H⁺は、中性までは0で、そのあと増える">'+
+  gpanel(0,"塩酸に","水酸化ナトリウム水溶液を加える",GA)+gpanel(176,"水酸化ナトリウム水溶液に","塩酸を加える",GB)+'</svg></div>'}
+var REF='<p>酸とアルカリを混ぜたときの、イオンの数の変化です。</p>'+figIons()+
+ SM+'※ Na⁺とCl⁻は反応しないので、水溶液の中にそのまま残ります。</p>';
+
 window.UNIT={
 no:"3-4",title:"酸とアルカリ",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
 {type:"problem",title:"問題",body:'<p>次の中和の化学反応式を書きなさい。</p>'+HOW,parts:parts(E1)},
 {type:"answer",html:sol(E1)},
-{type:"problem",title:"補充問題",body:'<p>次の中和の化学反応式を書きなさい。</p>'+HOW,parts:parts(E2),solution:sol(E2)}
+{type:"problem",title:"補充問題",body:'<p>次の中和の化学反応式を書きなさい。</p>'+HOW,parts:parts(E2),solution:sol(E2)},
+{type:"text",title:"参考",html:REF}
 ]};
 })();
