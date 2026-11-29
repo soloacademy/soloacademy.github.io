@@ -34,13 +34,17 @@ function dots(cx,cy,angles){
  return angles.map(function(g){var a=g*Math.PI/180;
   return '<line x1="'+n(cx+40*Math.sin(a))+'" y1="'+n(cy-40*Math.cos(a))+'" x2="'+n(cx+52*Math.sin(a))+'" y2="'+n(cy-52*Math.cos(a))+'" stroke="#4c4c4c" stroke-width="5" stroke-linecap="round"/>'}).join('')}
 function figPower(){
- var X=[85,255],W=["100","40"],A=["1","0.4"],G=[[0,45,-45,90,-90,135,-135],[0,45,-45,90,-90]],s='',i;
- for(i=0;i<2;i++){
+ var X=[85,255],W=["100","40"],A=["1","0.4"],G=[[0,45,-45,90,-90,135,-135],[-135,-67.5,0,67.5,135]],s='',i,x1,y=176;
+ for(i=0;i<2;i++){x1=X[i]-45;
   s+='<image href="'+IB+'" x="'+(X[i]-50)+'" y="26" width="100" height="100"/>'+dots(X[i],57,G[i])+
    T(X[i],154,16,'100V-<tspan class="m">'+W[i]+'W</tspan>',"b","middle")+
-   T(X[i],176,13,'<tspan class="m">'+W[i]+'W</tspan> ÷ 100V ＝ <tspan class="v b">'+A[i]+'A</tspan>',null,"middle")+
-   T(X[i],196,12,i?"暗い":"明るい","g","middle")}
- return figBox(0,204,"電球の図。同じ電球のアイコンが2つ並ぶ。左は100V-100Wの電球で、光の点が7個あり、明るい。流れる電流は、100Wを100Vで割って、1A。右は100V-40Wの電球で、光の点が5個あり、暗い。流れる電流は、40Wを100Vで割って、0.4A。電力が大きいほど、明るい",s)}
+   /* 100V × □ ＝ ○W：□に、流れる電流を入れる */
+   T(x1,y,13,"100V",null,"end")+T(x1+12,y,13,"×",null,"middle")+
+   '<rect x="'+(x1+22)+'" y="'+(y-16)+'" width="36" height="22" rx="4" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'+
+   TN(x1+40,y,13,A[i]+"A","v b","middle")+
+   T(x1+68,y,13,"＝",null,"middle")+T(x1+79,y,13,W[i]+"W","m")+
+   T(X[i],210,12,i?"暗い":"明るい","g","middle")}
+ return figBox(0,218,"電球の図。同じ電球のアイコンが2つ並ぶ。左は100V-100Wの電球で、光の点が7個あり、明るい。式は、100V × □ ＝ 100Wで、□に入る流れる電流は1A。右は100V-40Wの電球で、光の点が5個あり、暗い。光の点は、上と、左下と右下、その間に1つずつ。式は、100V × □ ＝ 40Wで、□に入る流れる電流は0.4A。電力が大きいほど、明るい",s)}
 
 /* ---------- 熱量(J)：電熱線で水が温まる ---------- */
 function ar(x,y1,y2){return line(x,y1,x,y2,RED,1.5)+'<path d="M'+(x-4)+','+(y2+6)+' L'+x+','+y2+' L'+(x+4)+','+(y2+6)+'" fill="none" stroke="'+RED+'" stroke-width="1.5"/>'}
@@ -89,22 +93,22 @@ var HD='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;
 function hd(x,first){return '<h3 style="'+HD+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 function F(h){return '<div class="formula" style="white-space:normal">'+h+'</div>'}
 
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
 var POINT=
  hd('オームの法則と電力',true)+
  tri({t:NV,l:NR,r:NA}).replace('width:12rem','width:14rem')+
  SM+'※ オームの法則は、2-16で学びました。</p>'+
- F('Ω(抵抗) ＝ V(電圧) '+M('<b>÷</b>')+' A(電流)<br>'+M('W(電力)')+' ＝ V(電圧) '+M('<b>×</b>')+' '+V('A(電流)'))+
- '<p>(例) 100Vの電源に、100Wと40Wの電球をつなぐ。</p>'+
+ F('<span style="color:var(--muted)">①</span> '+nw('Ω(抵抗)')+' ＝ '+nw('V(電圧)')+' '+M('<b>÷</b>')+' '+nw('A(電流)')+'<br><span style="color:var(--muted)">②</span> '+nw(M('W(電力)'))+' ＝ '+nw('V(電圧)')+' '+M('<b>×</b>')+' '+nw(V('A(電流)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
+ '<p>(例) 100Vの電源に、'+nw('100Wと40Wの電球を')+'つなぐ。</p>'+
  figPower()+
- SM+'※ W ＝ V × A より、A ＝ W ÷ V です。</p>'+
  SM+'※ 電力は、1秒あたりに消費される電気エネルギーの量です。</p>'+
- hd('電力量(Wh・J)')+
- F(M('Wh')+' ＝ W × '+V('h')+'<br><span style="color:var(--muted)">↓ 時間を秒に変える</span><br>'+M('J')+' ＝ W × '+V('秒'))+
- SM+'※ Wh：電力量　W：電力　h：時間　J：電力量・熱量　1h ＝ 3600秒</p>'+
- F('1Wh ＝ 3600J')+
- figWh()+
+ hd('電力量(J・Wh)')+
+ F('<span style="color:var(--muted)">③</span> '+M('J(電力量)')+' ＝ W(電力) × '+V('秒')+'<br><span style="color:var(--muted)">④</span> '+M('Wh(電力量)')+' ＝ W(電力) × '+V('h')).replace('white-space:normal','white-space:normal;font-size:.9rem')+
+ SM+'※ ③は、④の時間(h)を、秒に変えたものです。1h ＝ 3600秒</p>'+
  figHeat()+
- '<p>(例) 20W × 15秒 ＝ <b>300J</b></p>';
+ '<p>(例) 20W × 15秒 ＝ <b>300J</b></p>'+
+ figWh()+
+ F('1Wh ＝ 3600J');
 
 function Q(a){return a.map(function(t,i){return '<p>('+(i+1)+') '+t+'</p>'}).join('')}
 var QBODY=Q([
