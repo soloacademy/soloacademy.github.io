@@ -62,9 +62,25 @@ var ANS={},CH=["SO₄²⁻","NH₄⁺","CO₃²⁻","OH⁻","NO₃⁻"];
 ORD.forEach(function(k,i){ANS["i"+(i+1)]=ION[k][0]});
 
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
-var POINT='<p>2種類以上の原子が結びついたまま、全体でイオンになるものを、<b>多原子イオン</b>といいます。</p>'+figGroup()+
+var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
+function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
+/* 電離の式：+＝赤、−＝青、係数・化学式＝黒、名前＝灰 */
+function P(t){return '<span class="m">'+t+'</span>'}
+function Q(t){return '<span class="v">'+t+'</span>'}
+function eq(name,l,r,last){return '<div style="font-size:.7rem;color:var(--muted);line-height:1.4">'+name+'</div><div style="font-size:.95rem;margin:0 0 '+(last?'0':'.55rem')+'">'+l+' → '+r+'</div>'}
+var EQS='<div class="formula" style="white-space:normal;padding:.7rem 1rem">'+
+ eq("硫酸","H₂SO₄","2"+P("H⁺")+" + "+Q("SO₄²⁻"))+
+ eq("硝酸","HNO₃",P("H⁺")+" + "+Q("NO₃⁻"))+
+ eq("炭酸 ※","H₂CO₃","2"+P("H⁺")+" + "+Q("CO₃²⁻"))+
+ eq("アンモニアと水","NH₃ + H₂O",P("NH₄⁺")+" + "+Q("OH⁻"),true)+'</div>';
+var POINT=hdg('多原子イオン',true)+
+ '<p>2種類以上の原子が結びついたまま、全体でイオンになるものを、<b>多原子イオン</b>といいます。</p>'+figGroup()+
  SM+'※ 電荷は、まとまり全体につきます。</p>'+
- figList();
+ figList()+
+ hdg('電離の式')+
+ '<p>酸の電離の式を見ると、多原子イオンは、分かれても、まとまりのままです。</p>'+EQS+
+ SM+'※ 電離は、あとの単元でくわしく学びます。</p>'+
+ SM+'※ 炭酸の実際の電離は、2段階です。H₂CO₃ ⇄ H⁺ + HCO₃⁻、HCO₃⁻ ⇄ H⁺ + CO₃²⁻。CO₃²⁻を説明するために、まとめて書いています。</p>';
 
 /* 補充問題：原子のまとまりをタップして、電荷を選ぶ(順番はばらばら) */
 var IQ=[["SO₄","硫酸","2"+MN],["NH₄","アンモニウム","+"],["OH","水酸化物",MN],["CO₃","炭酸","2"+MN],["NO₃","硝酸",MN]];
