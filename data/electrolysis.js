@@ -1,0 +1,107 @@
+(function(){
+var BOX="#b4bbc3",INK="#26303b",MUTED="#5d6874",RD="#c2410c",BL="#1f5fa8",MN="\u2212";
+function n(v){return Math.round(v*10)/10}
+function T(x,y,fs,txt,cls,anchor){return '<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+fs+'"'+(cls?' class="'+cls+'"':'')+(anchor?' text-anchor="'+anchor+'"':'')+' style="stroke:none">'+txt+'</text>'}
+function L(x1,y1,x2,y2,k,w){return '<line x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'+n(x2)+'" y2="'+n(y2)+'" stroke="'+k+'" stroke-width="'+(w||1.5)+'"/>'}
+/* 横向きの矢印：x1から出て、x2に矢じり */
+function arr(x1,x2,y,k){var d=x2>x1?-1:1;return L(x1,y,x2,y,k)+'<path d="M'+(x2+d*5)+','+(y-4)+' L'+x2+','+y+' L'+(x2+d*5)+','+(y+4)+'" fill="none" stroke="'+k+'" stroke-width="1.5"/>'}
+function svg(h,label,body,top){return '<div class="fig"'+(top?' style="margin:.2rem 0 1rem"':'')+'><svg viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg></div>'}
+
+/* ---------- 装置：ビーカー、2本の電極、電源。左＝陰極(−につなぐ)、右＝陽極(+につなぐ)
+   o.yb＝ビーカーの底、o.col＝配線と電極に色をつける(+側＝赤、−側＝青) ---------- */
+var XL=75,XR=265;
+function frame(o){
+ var yb=o.yb,yr=yb-25,cL=o.col?BL:MUTED,cR=o.col?RD:MUTED;
+ return '<path d="M15,70 V'+(yb-10)+' Q15,'+yb+' 25,'+yb+' H315 Q325,'+yb+' 325,'+(yb-10)+' V70" fill="none" stroke="'+BOX+'" stroke-width="1.5"/>'+
+  '<rect x="'+(XL-5)+'" y="30" width="10" height="'+(yr-30)+'" fill="#fff" stroke="'+cL+'" stroke-width="1.5"/>'+
+  '<rect x="'+(XR-5)+'" y="30" width="10" height="'+(yr-30)+'" fill="#fff" stroke="'+cR+'" stroke-width="1.5"/>'+
+  L(XL,30,163,30,cL)+L(177,30,XR,30,cR)+L(163,23,163,37,INK,3)+L(177,17,177,43,INK,1.5)+
+  T(163,52,16,MN,'v b','middle')+T(177,52,16,'+','m b','middle')}
+function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','m b','middle')}
+function eminus(){return T(118,18,13,'e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'e⁻','v b','middle')+arr(233,209,24,BL)}
+
+/* ---------- 厳選ポイントの図1：陽極と陰極 ---------- */
+function figEl(){
+ return svg(145,'電気分解の装置の図。ビーカーに電極が2本入っている。電源の+極につないだ右の電極が陽極、電源の'+MN+'極につないだ左の電極が陰極',frame({yb:135,col:true})+lab(),true)}
+
+/* ---------- 厳選ポイントの図2：塩化銅水溶液の電気分解 ---------- */
+function figCu(){
+ var s=frame({yb:215,col:true})+lab()+eminus()+T(170,207,11,'塩化銅水溶液','g','middle')+
+  T(135,145,14,'Cu²⁺','m b','middle')+arr(112,88,140,RD)+
+  T(205,127,14,'Cl⁻','v b','middle')+arr(226,252,122,BL)+
+  T(205,163,14,'Cl⁻','v b','middle')+arr(226,252,158,BL)+
+  T(42,145,14,'Cu','b','middle')+T(298,145,14,'Cl₂','b','middle');
+ return svg(224,'塩化銅水溶液の電気分解の図。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子e⁻は、陽極から電源を通って陰極へ移る。陰極に銅Cu、陽極に塩素Cl₂ができる',s,true)}
+
+/* ---------- 問題・解答の図：塩酸の電気分解 ---------- */
+function bk(id,x,y,w,h,fs){var cx=x+w/2;
+ return '<g class="bl" data-b="'+id+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4"/>'+
+  '<text class="bt" x="'+n(cx)+'" y="'+(y+h-7)+'" font-size="'+fs+'" text-anchor="middle"></text>'+
+  '<text class="bm" x="'+n(cx)+'" y="'+(y-4)+'" font-size="13" text-anchor="middle"></text></g>'}
+function figHCl(blank){
+ var s=frame({yb:215,col:!blank})+T(170,207,11,'塩酸','g','middle')+
+  arr(112,88,140,blank?MUTED:RD)+arr(228,252,140,blank?MUTED:BL),lb;
+ if(blank){
+  s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',115,128,40,24,15)+bk('a4',185,128,40,24,15)+bk('a5',22,128,40,24,15)+bk('a6',278,128,40,24,15);
+  lb='塩酸の電気分解の図。ビーカーに電極が2本入っていて、電源の+極につないだのは右、'+MN+'極につないだのは左。左の電極の名前、右の電極の名前、左へ向かうイオン、右へ向かうイオン、左の電極にできる物質、右の電極にできる物質が、空欄';
+ }else{
+  s+=lab()+T(135,145,14,'H⁺','m b','middle')+T(205,145,14,'Cl⁻','v b','middle')+T(42,145,14,'H₂','b','middle')+T(298,145,14,'Cl₂','b','middle');
+  lb='塩酸の電気分解の図。左の電極は、'+MN+'極につないだ陰極で、陽イオンのH⁺が向かい、水素H₂ができる。右の電極は、+極につないだ陽極で、陰イオンのCl⁻が向かい、塩素Cl₂ができる';
+ }
+ return svg(224,lb,s,!blank?false:true)}
+var ANS={a1:"陰極",a2:"陽極",a3:"H⁺",a4:"Cl⁻",a5:"H₂",a6:"Cl₂"};
+/* 語群：ばらばら。ひっかけは、O₂とOH⁻ */
+var CH=["Cl₂","H⁺","陽極","H₂","OH⁻","Cl⁻","陰極","O₂"];
+
+/* ---------- 式の見せ方(3-2と同じ形) ---------- */
+var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
+function nm(x){return '<span style="font-size:.7rem;color:var(--muted)">('+x+')</span>'}
+function R(t){return '<span class="m">'+t+'</span>'}
+function B(t){return '<span class="v">'+t+'</span>'}
+function eqr(a,last){return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;row-gap:.05rem;font-size:.95rem;margin:0 0 '+(last?'0':'.6rem')+'">'+
+ a.map(function(x){return '<span style="white-space:nowrap">'+x[0]+(x[1]?'<span style="margin-left:.35rem">'+x[1]+'</span>':'')+'</span>'}).join('')+'</div>'}
+function lb(t,top){return '<p class="note" style="font-size:.8rem;margin:'+(top?'.7rem':'0')+' 0 .1rem">'+t+'</p>'}
+var EQ='<div class="formula" style="white-space:normal;padding:.8rem 1rem">'+
+ lb('電気分解：生じた物質を書く')+
+ eqr([["CuCl₂"+nm("塩化銅"),"→"],["Cu"+nm("銅"),"+"],["Cl₂"+nm("塩素")]])+
+ lb('電離：溶けた状態を書く',true)+
+ eqr([["CuCl₂"+nm("塩化銅"),"→"],[R("Cu²⁺")+nm("銅イオン"),"+"],["2"+B("Cl⁻")+nm("塩化物イオン")]],true)+'</div>';
+
+var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
+function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
+var POINT=hdg('陽極と陰極',true)+
+ '<p>電源の<b class="m">+極</b>につないだ電極が<b class="m">陽極</b>、<b class="v">'+MN+'極</b>につないだ電極が<b class="v">陰極</b>です。</p>'+figEl()+
+ hdg('電気分解のようす')+
+ '<p>塩化銅水溶液に電流を流すと、銅と塩素に分解します。</p>'+figCu()+
+ SM+'※ <span class="m">陽イオン</span>は<span class="v">陰極</span>へ、<span class="v">陰イオン</span>は<span class="m">陽極</span>へ引かれます。電子(<span class="v">e⁻</span>)は、陽極から陰極へ移ります。</p>'+
+ hdg('電気分解と電離')+
+ '<p>同じ塩化銅でも、電気分解と電離では、書く式がちがいます。</p>'+EQ;
+
+var ANSHTML=figHCl(false)+SM+'<span class="m">H⁺</span>は<span class="v">陰極</span>へ、<span class="v">Cl⁻</span>は<span class="m">陽極</span>へ引かれて、H₂とCl₂になります。</p>';
+
+/* ---------- 補充問題：式を書く(eq型) ---------- */
+var HOW='<p class="note" style="font-size:.8rem;margin:.2rem 0">点線の枠をタップして、語群から化学式を選びます。左の小さい枠は係数で、タップするたびに 2→3→4→空欄(1) と変わります。係数が1のときは、空欄のままにします。</p>';
+var E=[
+ {k:"(1)",name:"塩酸の電気分解",desc:"塩酸に電流を流すと、水素と塩素に分解する。",L:[["HCl",2]],R:[["H₂",1],["Cl₂",1]],
+  ch:["Cl₂","H⁺","HCl","Cl⁻","H₂","Cl"],
+  s:[["2HCl"+nm("塩化水素"),"→"],["H₂"+nm("水素"),"+"],["Cl₂"+nm("塩素")]]},
+ {k:"(2)",name:"塩酸の電離",desc:"塩化水素が水に溶けて、陽イオンと陰イオンに分かれる。",L:[["HCl",1]],R:[["H⁺",1],["Cl⁻",1]],
+  ch:["Cl⁻","H₂","HCl","Cl₂","H⁺","H"],
+  s:[["HCl"+nm("塩化水素"),"→"],[R("H⁺")+nm("水素イオン"),"+"],[B("Cl⁻")+nm("塩化物イオン")]]},
+ {k:"(3)",name:"水の電気分解",desc:"水に水酸化ナトリウムを溶かして電流を流すと、水素と酸素に分解する。",L:[["H₂O",2]],R:[["H₂",2],["O₂",1]],
+  ch:["O₂","H₂O","OH⁻","H₂","H⁺","O"],
+  s:[["2H₂O"+nm("水"),"→"],["2H₂"+nm("水素"),"+"],["O₂"+nm("酸素")]]}];
+var SOL=E.map(function(e){return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'</p>'+eqr(e.s,true)}).join('');
+
+window.UNIT={
+no:"3-3",title:"電気分解",
+sections:[
+{type:"text",point:true,title:"厳選ポイント",html:POINT},
+{type:"problem",title:"問題",body:'<p>塩酸(塩化水素の水溶液)を電気分解したときのようすです。空欄に入るものを、語群から選びなさい。</p>',
+ parts:[{type:"tree",svg:figHCl(true),answers:ANS,choices:CH}]},
+{type:"answer",html:ANSHTML},
+{type:"problem",title:"補充問題",body:'<p>次の変化を表す式を、化学式で書きなさい。</p>'+HOW,
+ parts:E.map(function(e){return {label:e.k,text:'<b>'+e.name+'</b><br>'+e.desc,type:"eq",L:e.L,R:e.R,choices:e.ch}}),
+ solution:SOL}
+]};
+})();
