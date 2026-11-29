@@ -38,5 +38,6 @@ window.UNITS=[
   {id:"magnetism",grade:2,no:"2-18",title:"電流と磁界"},
   {id:"monatomic-ion",grade:3,no:"3-1",title:"イオン(単原子イオン)"},
   {id:"polyatomic-ion",grade:3,no:"3-2",title:"イオン(多原子イオン)"},
-  {id:"electrolysis",grade:3,no:"3-3",title:"電気分解"}
+  {id:"electrolysis",grade:3,no:"3-3",title:"電気分解"},
+  {id:"acid-alkali",grade:3,no:"3-4",title:"酸とアルカリ"}
 ];
