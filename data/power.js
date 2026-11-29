@@ -27,18 +27,20 @@ function row(fig,txt){return '<div style="display:flex;flex-wrap:wrap;align-item
 /* ---------- 図の共通(この3つの図だけで使う) ---------- */
 var INK="#26303b",RED="#c2410c",BLUE="#1f5fa8",GL="#8a949f",LIGHT="#b7791f";
 function figBox(y0,h,label,body){return '<div class="fig" style="margin:.4rem 0"><svg viewBox="0 '+y0+' 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg></div>'}
-function rays(cx,cy,angles,r0,r1,w){
- return angles.map(function(g){var a=g*Math.PI/180;
-  return '<line x1="'+n(cx+r0*Math.cos(a))+'" y1="'+n(cy+r0*Math.sin(a))+'" x2="'+n(cx+r1*Math.cos(a))+'" y2="'+n(cy+r1*Math.sin(a))+'" stroke="'+LIGHT+'" stroke-width="'+w+'" stroke-linecap="round"/>'}).join('')}
 
-/* ---------- 電力：電球の明るさ比べ(塾長提供のアイコン。左＝光の線つき、右＝線なし) ---------- */
-var IB_ON="data:image/png;base64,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",IB_OFF="data:image/png;base64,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";
+/* ---------- 電力：電球の明るさ比べ(塾長提供のアイコン1つを、左右で使う。光の点：100W＝7個、40W＝5個。下に、100V-○Wと電流の計算) ---------- */
+var IB="data:image/png;base64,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";
+function dots(cx,cy,angles){
+ return angles.map(function(g){var a=g*Math.PI/180;
+  return '<line x1="'+n(cx+40*Math.sin(a))+'" y1="'+n(cy-40*Math.cos(a))+'" x2="'+n(cx+52*Math.sin(a))+'" y2="'+n(cy-52*Math.cos(a))+'" stroke="#4c4c4c" stroke-width="5" stroke-linecap="round"/>'}).join('')}
 function figPower(){
- var s='<image href="'+IB_ON+'" x="40" y="4" width="100" height="100"/>'+
-  '<image href="'+IB_OFF+'" x="200" y="4" width="100" height="100"/>'+
-  T(90,134,18,"100W","m b","middle")+T(90,154,12,"明るい","g","middle")+
-  T(250,134,18,"40W","m b","middle")+T(250,154,12,"暗い","g","middle");
- return figBox(0,162,"電力の図。電球のアイコンが2つ並ぶ。左は100Wの電球で、光の線が出ていて、明るい。右は40Wの電球で、光の線がなく、暗い。電力が大きいほど、明るい",s)}
+ var X=[85,255],W=["100","40"],A=["1","0.4"],G=[[0,45,-45,90,-90,135,-135],[0,45,-45,90,-90]],s='',i;
+ for(i=0;i<2;i++){
+  s+='<image href="'+IB+'" x="'+(X[i]-50)+'" y="26" width="100" height="100"/>'+dots(X[i],57,G[i])+
+   T(X[i],154,16,'100V-<tspan class="m">'+W[i]+'W</tspan>',"b","middle")+
+   T(X[i],176,13,'<tspan class="m">'+W[i]+'W</tspan> ÷ 100V ＝ <tspan class="v b">'+A[i]+'A</tspan>',null,"middle")+
+   T(X[i],196,12,i?"暗い":"明るい","g","middle")}
+ return figBox(0,204,"電球の図。同じ電球のアイコンが2つ並ぶ。左は100V-100Wの電球で、光の点が7個あり、明るい。流れる電流は、100Wを100Vで割って、1A。右は100V-40Wの電球で、光の点が5個あり、暗い。流れる電流は、40Wを100Vで割って、0.4A。電力が大きいほど、明るい",s)}
 
 /* ---------- 熱量(J)：電熱線で水が温まる ---------- */
 function ar(x,y1,y2){return line(x,y1,x,y2,RED,1.5)+'<path d="M'+(x-4)+','+(y2+6)+' L'+x+','+y2+' L'+(x+4)+','+(y2+6)+'" fill="none" stroke="'+RED+'" stroke-width="1.5"/>'}
@@ -90,9 +92,11 @@ function F(h){return '<div class="formula" style="white-space:normal">'+h+'</div
 var POINT=
  hd('オームの法則と電力',true)+
  tri({t:NV,l:NR,r:NA}).replace('width:12rem','width:14rem')+
+ SM+'※ オームの法則は、2-16で学びました。</p>'+
  F('Ω(抵抗) ＝ V(電圧) '+M('<b>÷</b>')+' A(電流)<br>'+M('W(電力)')+' ＝ V(電圧) '+M('<b>×</b>')+' '+V('A(電流)'))+
- '<p>(例) 100V × 12A ＝ <b>1200W</b></p>'+
+ '<p>(例) 100Vの電源に、100Wと40Wの電球をつなぐ。</p>'+
  figPower()+
+ SM+'※ W ＝ V × A より、A ＝ W ÷ V です。</p>'+
  SM+'※ 電力は、1秒あたりに消費される電気エネルギーの量です。</p>'+
  hd('電力量(Wh・J)')+
  F(M('Wh')+' ＝ W × '+V('h')+'<br><span style="color:var(--muted)">↓ 時間を秒に変える</span><br>'+M('J')+' ＝ W × '+V('秒'))+
@@ -131,6 +135,22 @@ var SOL2=
  row(tri({t:NV,l:NR,r:NA,tv:'10V',lv:'20Ω',rv:'0.5A',ans:'r'}),'<p style="margin:.2rem 0">10V ÷ 20Ω ＝ <b>0.5A</b></p>')+
  row(tri({t:NP,l:NV,r:NA,tv:'5W',lv:'10V',rv:'0.5A',ans:'t'}),'<p style="margin:.2rem 0">10V × 0.5A ＝ <b>5W</b></p>');
 
+/* ---------- 参考：電力量と熱量の違い(電力量＝赤、熱量＝青、逃げた分＝灰色) ---------- */
+function figRef(){
+ var FR="#fdefe8",FB="#e3edf8",FG="#e6e9ed",s='';
+ s+=T(4,16,13,"電力量","m b")+T(58,16,11,"電熱線が使った電気エネルギー","g")+
+  '<rect x="4" y="24" width="332" height="34" fill="'+FR+'" stroke="'+RED+'" stroke-width="1.2"/>'+
+  T(4,84,13,"熱量","v b")+T(40,84,11,"水の温度を上げるのに使われたエネルギー","g")+
+  '<rect x="4" y="92" width="262" height="34" fill="'+FB+'" stroke="'+BLUE+'" stroke-width="1.2"/>'+
+  '<rect x="266" y="92" width="70" height="34" fill="'+FG+'" stroke="'+GL+'" stroke-width="1.2" stroke-dasharray="4 3"/>'+
+  TN(301,113,11,"逃げた分","g","middle")+
+  line(336,58,336,92,GL,1)+
+  T(170,152,14,'<tspan class="v">熱量</tspan> ＜ <tspan class="m">電力量</tspan>',"b","middle");
+ return figBox(0,162,"電力量と熱量の図。上の長い棒が電力量で、電熱線が使った電気エネルギー。下の棒は熱量で、水の温度を上げるのに使われたエネルギー。熱量の棒は、電力量の棒より短く、右の灰色の点線の部分が、まわりに逃げた分。熱量は、電力量より小さい",s)}
+var REF='<div style="font-size:.88rem;line-height:1.8">'+
+ figRef()+
+ '<p style="margin:.2rem 0">実際は、熱が容器や空気にも逃げます。そのため、熱量は、電力量より小さくなります。</p></div>';
+
 window.UNIT={
 no:"2-17",title:"電力と電力量",
 sections:[
@@ -152,6 +172,7 @@ sections:[
   {label:"(6) 電流",unit:"A",type:"number",accept:[0.5],tol:0.005},
   {label:"(6) 電力",unit:"W",type:"number",accept:[5],tol:0.05}
  ],
- solution:SOL2}
+ solution:SOL2},
+{type:"text",title:"参考：電力量と熱量の違い",html:REF}
 ]};
 })();
