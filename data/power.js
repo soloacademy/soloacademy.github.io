@@ -93,21 +93,18 @@ function hd(x,first){return '<h3 style="'+HD+(first?';margin-top:.9rem':'')+'">'
 function F(h){return '<div class="formula" style="white-space:normal">'+h+'</div>'}
 
 var POINT=
- hd('電力',true)+
- figPower()+
- F('Ω(抵抗) ＝ V(電圧) <b>÷</b> A(電流)<br><span style="color:var(--muted)">↓ ÷を×に変える</span><br>'+M('W(電力)')+' ＝ V(電圧) <b>×</b> '+V('A(電流)'))+
+ hd('オームの法則と電力',true)+
+ tri({t:NV,l:NR,r:NA}).replace('width:12rem','width:14rem')+
+ F('Ω(抵抗) ＝ V(電圧) '+M('<b>÷</b>')+' A(電流)<br>'+M('W(電力)')+' ＝ V(電圧) '+M('<b>×</b>')+' '+V('A(電流)'))+
  '<p>(例) 100V × 12A ＝ <b>1200W</b></p>'+
  SM+'※ 電力は、1秒あたりに消費される電気エネルギーの量です。</p>'+
- hd('電力量・熱量(J)')+
- figHeat()+
- F(M('J(電力量・熱量)')+' ＝ W(電力) × '+V('秒'))+
- '<p>(例) 20W × 15秒 ＝ <b>300J</b></p>'+
- SM+'※ 時間は、秒に直します。1分 ＝ 60秒</p>'+
- hd('電力量(Wh)')+
- figWh()+
- F(M('Wh(電力量)')+' ＝ W(電力) × '+V('h(時間)'))+
+ hd('電力量(Wh・J)')+
+ F(M('Wh')+' ＝ W × '+V('h')+'<br><span style="color:var(--muted)">↓ 時間を秒に変える</span><br>'+M('J')+' ＝ W × '+V('秒'))+
+ SM+'※ Wh：電力量　W：電力　h：時間　J：電力量・熱量　1h ＝ 3600秒</p>'+
  F('1Wh ＝ 3600J')+
- SM+'※ Jを忘れたら、Whを思い出す。時間を秒に変えたものが、Jです。</p>';
+ figWh()+
+ figHeat()+
+ '<p>(例) 20W × 15秒 ＝ <b>300J</b></p>';
 
 function Q(a){return a.map(function(t,i){return '<p>('+(i+1)+') '+t+'</p>'}).join('')}
 var QBODY=Q([
