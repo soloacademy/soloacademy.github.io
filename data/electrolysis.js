@@ -12,21 +12,24 @@ function svg(h,label,body,top){return '<div class="fig"'+(top?' style="margin:.2
 var XL=75,XR=265;
 function frame(o){
  var yb=o.yb,yr=yb-25,cL=o.col?BL:MUTED,cR=o.col?RD:MUTED;
- return '<path d="M15,70 V'+(yb-10)+' Q15,'+yb+' 25,'+yb+' H315 Q325,'+yb+' 325,'+(yb-10)+' V70" fill="none" stroke="'+BOX+'" stroke-width="1.5"/>'+
-  '<rect x="'+(XL-5)+'" y="30" width="10" height="'+(yr-30)+'" fill="#fff" stroke="'+cL+'" stroke-width="1.5"/>'+
-  '<rect x="'+(XR-5)+'" y="30" width="10" height="'+(yr-30)+'" fill="#fff" stroke="'+cR+'" stroke-width="1.5"/>'+
-  L(XL,30,163,30,cL)+L(177,30,XR,30,cR)+L(163,23,163,37,INK,3)+L(177,17,177,43,INK,1.5)+
+ return '<path d="M15,95 V'+(yb-10)+' Q15,'+yb+' 25,'+yb+' H315 Q325,'+yb+' 325,'+(yb-10)+' V95 Z" fill="#e3edf8" stroke="none"/>'+
+  '<path d="M15,70 V'+(yb-10)+' Q15,'+yb+' 25,'+yb+' H315 Q325,'+yb+' 325,'+(yb-10)+' V70" fill="none" stroke="'+BOX+'" stroke-width="1.5"/>'+
+  '<rect x="'+(XL-5)+'" y="50" width="10" height="'+(yr-50)+'" fill="#fff" stroke="'+cL+'" stroke-width="1.5"/>'+
+  '<rect x="'+(XR-5)+'" y="50" width="10" height="'+(yr-50)+'" fill="#fff" stroke="'+cR+'" stroke-width="1.5"/>'+
+  '<path d="M163,30 H'+XL+' V50" fill="none" stroke="'+cL+'" stroke-width="1.5"/>'+
+  '<path d="M177,30 H'+XR+' V50" fill="none" stroke="'+cR+'" stroke-width="1.5"/>'+
+  (o.sol?T(170,yb-8,11,o.sol,'g','middle'):'')+L(163,23,163,37,INK,3)+L(177,17,177,43,INK,1.5)+
   T(163,52,16,MN,'v b','middle')+T(177,52,16,'+','m b','middle')}
 function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','m b','middle')}
 function eminus(){return T(118,18,13,'e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'e⁻','v b','middle')+arr(233,209,24,BL)}
 
 /* ---------- 厳選ポイントの図1：陽極と陰極 ---------- */
 function figEl(){
- return svg(145,'電気分解の装置の図。ビーカーに電極が2本入っている。電源の+極につないだ右の電極が陽極、電源の'+MN+'極につないだ左の電極が陰極',frame({yb:135,col:true})+lab(),true)}
+ return svg(145,'電気分解の装置の図。塩化銅水溶液の入ったビーカーに、電極が2本入っている。導線は真上から電極につながる。電源の+極につないだ右の電極が陽極、電源の'+MN+'極につないだ左の電極が陰極',frame({yb:135,col:true,sol:'塩化銅水溶液'})+lab(),true)}
 
 /* ---------- 厳選ポイントの図2：塩化銅水溶液の電気分解 ---------- */
 function figCu(){
- var s=frame({yb:215,col:true})+lab()+eminus()+T(170,207,11,'塩化銅水溶液','g','middle')+
+ var s=frame({yb:215,col:true,sol:'塩化銅水溶液'})+lab()+eminus()+
   T(135,145,14,'Cu²⁺','m b','middle')+arr(112,88,140,RD)+
   T(205,127,14,'Cl⁻','v b','middle')+arr(226,252,122,BL)+
   T(205,163,14,'Cl⁻','v b','middle')+arr(226,252,158,BL)+
@@ -39,7 +42,7 @@ function bk(id,x,y,w,h,fs){var cx=x+w/2;
   '<text class="bt" x="'+n(cx)+'" y="'+(y+h-7)+'" font-size="'+fs+'" text-anchor="middle"></text>'+
   '<text class="bm" x="'+n(cx)+'" y="'+(y-4)+'" font-size="13" text-anchor="middle"></text></g>'}
 function figHCl(blank){
- var s=frame({yb:215,col:!blank})+T(170,207,11,'塩酸','g','middle')+
+ var s=frame({yb:215,col:!blank,sol:'塩酸'})+
   arr(112,88,140,blank?MUTED:RD)+arr(228,252,140,blank?MUTED:BL),lb;
  if(blank){
   s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',115,128,40,24,15)+bk('a4',185,128,40,24,15)+bk('a5',22,128,40,24,15)+bk('a6',278,128,40,24,15);
