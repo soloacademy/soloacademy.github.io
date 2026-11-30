@@ -23,18 +23,16 @@ function fig(blank){
   }
  }
  if(!blank){
-  /* 右下の空き(Caの右)：「Ca」→「参考」(縦)→灰色の枠。枠の中に、元素名を、3列×3段で並べる(上から下へ、原子番号の順)。文字は12。列の位置は、文字の幅を測って決めた */
-  var RF=[[["He","ヘリウム"],["Li","リチウム"],["Be","ベリリウム"]],[["B","ホウ素"],["F","フッ素"],["Ne","ネオン"]],[["Si","ケイ素"],["P","リン"],["Ar","アルゴン"]]],
-   CX=[113,200,262],yb=Y0+3*PY,FX=108,FH=64;
-  s+='<rect x="'+FX+'" y="'+yb+'" width="'+n(X0+7*PX+CW-FX)+'" height="'+FH+'" rx="8" fill="none" stroke="'+BOX+'" stroke-width="1.2"/>'+
-   '<text x="96" y="'+(yb+29.5)+'" font-size="12" class="g" text-anchor="middle" style="stroke:none" font-weight="700">参</text>'+
-   '<text x="96" y="'+(yb+43.5)+'" font-size="12" class="g" text-anchor="middle" style="stroke:none" font-weight="700">考</text>';
-  RF.forEach(function(r,ci){r.forEach(function(c,ri){
-   s+='<text x="'+CX[ci]+'" y="'+(yb+19+ri*17)+'" font-size="12" class="g" style="stroke:none"><tspan font-weight="700">'+c[0]+'</tspan> '+c[1]+'</text>'})});
+  /* 右下の空き(Caの右)に、「参考」と、元素名を2行(4個と5個)で並べる。枠はなし。行ごとに、左から詰めて並べる(原子番号の順) */
+  var RF=[[["He","ヘリウム"],["Li","リチウム"],["Be","ベリリウム"],["B","ホウ素"]],[["F","フッ素"],["Ne","ネオン"],["Si","ケイ素"],["P","リン"],["Ar","アルゴン"]]],
+   RX=[[96,158.4,216.9,289.5],[96,141.3,193.5,242.1,278]],RS=10,yb=Y0+3*PY;
+  s+='<text x="96" y="'+(yb+12)+'" font-size="12" class="g" style="stroke:none" font-weight="700">参考</text>';
+  RF.forEach(function(r,ri){r.forEach(function(c,ci){
+   s+='<text x="'+RX[ri][ci]+'" y="'+(yb+30+ri*16)+'" font-size="'+RS+'" class="g" style="stroke:none"><tspan font-weight="700">'+c[0]+'</tspan> '+c[1]+'</text>'})});
  }
  lab=blank?"周期表の図。1行目は、左のはしと右のはしの2マス。2行目と3行目は、8マスずつ。4行目は、左の2マス。各マスの左下に、原子番号1から20が書いてある。元素記号が空欄":
-  "周期表の図。1行目は、左から水素H、右のはしにヘリウムHe。2行目は、左からリチウムLi、ベリリウムBe、ホウ素B、炭素C、窒素N、酸素O、フッ素F、ネオンNe。3行目は、左からナトリウムNa、マグネシウムMg、アルミニウムAl、ケイ素Si、リンP、硫黄S、塩素Cl、アルゴンAr。4行目は、左からカリウムK、カルシウムCa。各マスの左下に、原子番号が書いてある。表の右下の空き(カルシウムの右)に、「参考」と縦に書いて、その右の灰色の枠の中に、元素名として、左の列は上から、He ヘリウム、Li リチウム、Be ベリリウム、真ん中の列は上から、B ホウ素、F フッ素、Ne ネオン、右の列は上から、Si ケイ素、P リン、Ar アルゴンが書いてある";
- return '<div class="fig"><svg viewBox="0 0 340 '+(blank?172:198)+'" role="img" aria-label="'+lab+'">'+s+'</svg></div>'}
+  "周期表の図。1行目は、左から水素H、右のはしにヘリウムHe。2行目は、左からリチウムLi、ベリリウムBe、ホウ素B、炭素C、窒素N、酸素O、フッ素F、ネオンNe。3行目は、左からナトリウムNa、マグネシウムMg、アルミニウムAl、ケイ素Si、リンP、硫黄S、塩素Cl、アルゴンAr。4行目は、左からカリウムK、カルシウムCa。各マスの左下に、原子番号が書いてある。表の右下の空き(カルシウムの右)に、「参考」と書いて、その下に、元素名として、1行目は、He ヘリウム、Li リチウム、Be ベリリウム、B ホウ素、2行目は、F フッ素、Ne ネオン、Si ケイ素、P リン、Ar アルゴンが書いてある";
+ return '<div class="fig"><svg viewBox="0 0 340 '+(blank?172:188)+'" role="img" aria-label="'+lab+'">'+s+'</svg></div>'}
 
 /* 語呂合わせ：元素記号(青)を等間隔に並べ、その下に、対応する語呂(赤)を入れる。10個ずつ2段(Neまでと、Naから) */
 var GO1=[["水兵",["H","He"]],["リーベ",["Li","Be"]],["ぼくの",["B","C","N"]],["お",["O"]],["船",["F","Ne"]]];
