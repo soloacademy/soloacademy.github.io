@@ -24,7 +24,7 @@ function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','
 function eminus(){return T(118,18,13,'2e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'2e⁻','v b','middle')+arr(233,209,24,BL)}
 
 /* ---------- 生じた物質のしるし(灰色)：気体＝小さい泡、固体＝電極にうすくつく。side＝L(陰極側)/R(陽極側) ---------- */
-function bub(side){var P=[[3,182,3],[7,168,2.5],[4,156,3]];
+function bub(side){var P=[[3,130,3],[7,153,2.5],[4,166,3]];
  return P.map(function(q){return '<circle cx="'+(side==="R"?XR+5+q[0]:XL-5-q[0])+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
 function film(){return '<rect x="'+(XL+5)+'" y="152" width="4" height="38" rx="1.5" fill="#9aa5b1"/>'}
 
@@ -53,18 +53,18 @@ function bk(id,x,y,w,h,fs){var cx=x+w/2;
 function brk(x0,xv,y1,y2,k){return '<path d="M'+x0+','+y1+' H'+xv+' V'+y2+' H'+x0+'" fill="none" stroke="'+k+'" stroke-width="1.5"/>'}
 /* 縦の矢印：(x,y1)から(x,y2)へ。矢じりは(x,y2) */
 function varr(x,y1,y2,k){var d=y2>y1?-1:1;return L(x,y1,x,y2,k)+'<path d="M'+(x-4)+','+(y2+d*5)+' L'+x+','+y2+' L'+(x+4)+','+(y2+d*5)+'" fill="none" stroke="'+k+'" stroke-width="1.5"/>'}
-/* 電極の上に重ねる「2e⁻」(白ぶちつき。水面より上に置く) */
+/* 電極の上に重ねる「2e⁻」(白ぶちつき) */
 function EL(x,y){return '<text x="'+x+'" y="'+y+'" font-size="12" class="v b" text-anchor="middle">2e⁻</text>'}
 function figHCl(blank){
- var kh=blank?MUTED:RD,kc=blank?MUTED:BL,hs=blank?108:112,cs=blank?232:228,lb,
+ var kh=blank?MUTED:RD,kc=blank?MUTED:BL,hs=blank?96:100,cs=blank?244:241,lb,
   s=frame({yb:215,col:!blank,sol:'塩酸'})+
-  brk(hs,100,118,164,kh)+arr(100,69,141,kh)+varr(75,96,134,BL)+EL(75,90)+
-  brk(cs,240,118,164,kc)+arr(240,271,141,kc)+varr(265,134,96,BL)+EL(265,90);
+  brk(hs,88,118,164,kh)+arr(88,62,141,kh)+varr(75,120,134,BL)+EL(75,116)+
+  brk(cs,252,118,164,kc)+arr(252,278,141,kc)+varr(265,134,120,BL)+EL(265,116);
  if(blank){
-  s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',108,106,36,24,15)+bk('a4',108,152,36,24,15)+bk('a5',196,106,36,24,15)+bk('a6',196,152,36,24,15)+bk('a7',26,128,40,24,15)+bk('a8',274,128,40,24,15);
+  s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',96,106,36,24,15)+bk('a4',96,152,36,24,15)+bk('a5',208,106,36,24,15)+bk('a6',208,152,36,24,15)+bk('a7',19,128,40,24,15)+bk('a8',281,128,40,24,15);
   lb='塩酸の電気分解の図。ビーカーに電極が2本入っていて、電源の+極につないだのは右、'+MN+'極につないだのは左。左の電極の名前、右の電極の名前、左へ向かうイオン2個、右へ向かうイオン2個、左の電極にできる物質、右の電極にできる物質が、空欄。2個のイオンの矢印は合流して、電極へ向かう。左では、陰極の中を上から電子(2e⁻)の矢印が下向きに、右では、陽極の中を電子(2e⁻)の矢印が上向きに通っていて、合流の矢印は、電極をこえて、左右の空欄につながる';
  }else{
-  s+=lab()+T(126,123,14,'H⁺','m b','middle')+T(126,169,14,'H⁺','m b','middle')+T(214,123,14,'Cl⁻','v b','middle')+T(214,169,14,'Cl⁻','v b','middle')+T(56,145,14,'H₂','b','middle')+T(284,145,14,'Cl₂','b','middle')+bub('L')+bub('R');
+  s+=lab()+T(114,123,14,'H⁺','m b','middle')+T(114,169,14,'H⁺','m b','middle')+T(226,123,14,'Cl⁻','v b','middle')+T(226,169,14,'Cl⁻','v b','middle')+T(50,145,14,'H₂','b','middle')+T(291,145,14,'Cl₂','b','middle')+bub('L')+bub('R');
   lb='塩酸の電気分解の図。左の電極は、'+MN+'極につないだ陰極で、陽イオンのH⁺2個の矢印が合流して陰極へ向かい、陰極の中を上から電子2e⁻の矢印が下向きに通り、合流の矢印は、電極をこえて、水素H₂につながる。右の電極は、+極につないだ陽極で、陰イオンのCl⁻2個の矢印が合流して陽極へ向かい、陽極の中を電子2e⁻の矢印が上向きに通り、合流の矢印は、電極をこえて、塩素Cl₂につながる';
  }
  return svg(224,lb,s,!blank?false:true)}
