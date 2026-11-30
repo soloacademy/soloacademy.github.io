@@ -43,25 +43,27 @@ function ibox(cx,y,w,txt,k,h){
   T(cx,y+h/2+4.5,11,txt,(k==="x"?"":k+" ")+"b","middle")}
 var C=[40,125,212,290],R1=36,R2=60;
 function head(t,i,nm){return T(C[i],16,14,t,"","middle")+T(C[i],28,8.5,"("+nm+")","g","middle")}
-/* 2段ぶんの高さの枠(金属・金属イオン・H₂) */
-function tall(cx,txt,k){var c=k==="m"?RD:BOX;
- return '<rect x="'+(cx-21)+'" y="'+R1+'" width="42" height="44" rx="6" fill="#fff" stroke="'+c+'" stroke-width="1.3"/>'+T(cx,R1+27,11,txt,(k==="x"?"":k+" ")+"b","middle")}
+/* 斜めの矢印(始点→終点。矢じりは終点の向きに合わせる) */
+function diag(x1,y1,x2,y2,k){var a=Math.atan2(y2-y1,x2-x1),
+ p1=[x2-6*Math.cos(a-.5),y2-6*Math.sin(a-.5)],p2=[x2-6*Math.cos(a+.5),y2-6*Math.sin(a+.5)];
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+n(x2)+'" y2="'+n(y2)+'" stroke="'+k+'" stroke-width="1.5"/><path d="M'+n(p1[0])+','+n(p1[1])+' L'+n(x2)+','+n(y2)+' L'+n(p2[0])+','+n(p2[1])+'" fill="none" stroke="'+k+'" stroke-width="1.5"/>'}
 function figSub(o){
- /* o: m=金属 / mn=その名前 / mi=金属イオン / ion=水溶液のイオン / ionn=その名前 / pr=生じた物質 / prn=その名前 / prTall=生じた物質が1つの大きい枠 / lab
-    左の金属は「Cu」「Mg」のまま1つの枠。そこから、右のイオン2個へ、電子(青)を1個ずつ矢印で渡す */
- var s=head(o.m,0,o.mn)+head('2<tspan class="m">'+o.ion+'</tspan>',1,o.ionn)+head('<tspan class="m">'+o.mi+'</tspan>',2,o.min)+head((o.prTall?'':'2')+o.pr,3,o.prn)+
+ /* o: m=金属 / mn=その名前 / mi=金属イオン / ion=水溶液のイオン / ionn=その名前 / pr=生じた物質 / prn=その名前 / prOne=生じた物質が1つ(H₂) / lab
+    枠は、全部同じ大きさで、上揃え。Cu(Mg)の右から、電子(青)の矢印が2本。1本は右へまっすぐ、1本は始点をそろえて、右斜め下へ */
+ var s=head(o.m,0,o.mn)+head('2<tspan class="m">'+o.ion+'</tspan>',1,o.ionn)+head('<tspan class="m">'+o.mi+'</tspan>',2,o.min)+head((o.prOne?'':'2')+o.pr,3,o.prn)+
   T(82,16,14,"+","","middle")+T(168,16,14,"→","","middle")+T(250,16,14,"+","","middle");
- s+=tall(C[0],o.m,"x")+ibox(C[1],R1,42,o.ion,"m")+ibox(C[1],R2,42,o.ion,"m")+
-  T(82,R1+6,10,"e⁻","v b","middle")+arr(65,102,R1+10,BL)+T(82,R2+6,10,"e⁻","v b","middle")+arr(65,102,R2+10,BL)+
-  tall(C[2],o.mi,"m");
- if(o.prTall)s+=tall(C[3],o.pr,"x");
- else s+=ibox(C[3],R1,42,o.pr,"x")+ibox(C[3],R2,42,o.pr,"x");
+ s+=ibox(C[0],R1,42,o.m,"x")+ibox(C[1],R1,42,o.ion,"m")+ibox(C[1],R2,42,o.ion,"m")+
+  arr(65,102,R1+10,BL)+T(84,R1+6,10,"e⁻","v b","middle")+
+  diag(65,R1+10,102,R2+7,BL)+T(76,R2+4,10,"e⁻","v b","middle")+
+  ibox(C[2],R1,42,o.mi,"m");
+ s+=ibox(C[3],R1,42,o.pr,"x");
+ if(!o.prOne)s+=ibox(C[3],R2,42,o.pr,"x");
  return '<div class="fig"><svg viewBox="0 0 340 92" role="img" aria-label="'+o.lab+'">'+s+'</svg></div>'}
 
 var FIGCU=figSub({m:"Cu",mn:"銅",mi:"Cu²⁺",min:"銅イオン",ion:"Ag⁺",ionn:"銀イオン",pr:"Ag",prn:"銀",
- lab:'銅と銀イオンの反応の図。式は、Cu + 2Ag⁺ → Cu²⁺ + 2Ag。左の銅Cuの枠から、電子e⁻が、矢印で、右のAg⁺2個に1個ずつ渡される。反応後は、Cu²⁺が1個と、銀Agが2個になる'});
-var FIGMG=figSub({m:"Mg",mn:"マグネシウム",mi:"Mg²⁺",min:"マグネシウムイオン",ion:"H⁺",ionn:"水素イオン",pr:"H₂",prn:"水素",prTall:true,
- lab:'マグネシウムと水素イオンの反応の図。式は、Mg + 2H⁺ → Mg²⁺ + H₂。左のマグネシウムMgの枠から、電子e⁻が、矢印で、右のH⁺2個に1個ずつ渡される。反応後は、Mg²⁺が1個と、水素H₂が1個になる'});
+ lab:'銅と銀イオンの反応の図。式は、Cu + 2Ag⁺ → Cu²⁺ + 2Ag。左の銅Cuの枠の右から、電子e⁻の矢印が2本出る。1本は右へまっすぐ、1本は右斜め下へ進み、右のAg⁺2個に、1個ずつ渡される。反応後は、Cu²⁺が1個と、銀Agが2個になる'});
+var FIGMG=figSub({m:"Mg",mn:"マグネシウム",mi:"Mg²⁺",min:"マグネシウムイオン",ion:"H⁺",ionn:"水素イオン",pr:"H₂",prn:"水素",prOne:true,
+ lab:'マグネシウムと水素イオンの反応の図。式は、Mg + 2H⁺ → Mg²⁺ + H₂。左のマグネシウムMgの枠の右から、電子e⁻の矢印が2本出る。1本は右へまっすぐ、1本は右斜め下へ進み、右のH⁺2個に、1個ずつ渡される。反応後は、Mg²⁺が1個と、水素H₂が1個になる'});
 
 var POINT=hdg('イオン化傾向',true)+
  '<p>金属が、水溶液の中で、<b class="m">陽イオン</b>になる、なりやすさの順を、<b>イオン化傾向</b>といいます。</p>'+figOrder(false)+
@@ -84,7 +86,8 @@ var COLS=["Zn²⁺","Fe²⁺","Cu²⁺","H⁺","なし"];
 var ROWS=[["Al",[1,1,1,1,0]],["Zn",[0,1,1,1,0]],["Fe",[0,0,1,1,0]],["Cu",[0,0,0,0,1]]];
 function acc(r){return [COLS.filter(function(c,i){return r[i]}).join("")]}
 var PARTS=ROWS.map(function(r){return {label:r[0],type:"multi",choices:COLS,accept:acc(r[1])}});
-var SOLT='<table class="mx"><tr><th></th>'+COLS.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr>'+
+var ORD='<p class="note" style="font-size:.75rem;line-height:1.6;margin:.2rem 0 .6rem">イオン化傾向<br>K　Ca　Na　Mg　Al　Zn　Fe　Ni　Sn　Pb<br>(H₂)　Cu　Hg　Ag　Pt　Au</p>';
+var SOLT=ORD+'<table class="mx"><tr><th></th>'+COLS.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr>'+
  ROWS.map(function(r){return '<tr><td>'+r[0]+'</td>'+r[1].map(function(v){return '<td>'+(v?'<b>○</b>':'')+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
  SM+'※ イオンになりやすい金属が溶けて、イオンになりにくい金属が出てきます。同じ金属のイオンの水溶液では、変化しません。</p>';
 
