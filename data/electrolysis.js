@@ -31,14 +31,14 @@ function film(){return '<rect x="'+(XL+5)+'" y="152" width="4" height="38" rx="1
 /* 折れ線の矢印：(x,y1)から縦に、y2で曲がって、x2へ(矢じりは右か左) */
 function elb(x,y1,y2,x2){var d=x2>x?-1:1;return '<path d="M'+x+','+y1+' V'+y2+' H'+x2+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/><path d="M'+(x2+d*5)+','+(y2-4)+' L'+x2+','+y2+' L'+(x2+d*5)+','+(y2+4)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
 /* 陽極の左側(液の側)の泡 */
-function bubA(){return [[257,152,3],[253,164,2.5],[257,176,3]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
+function bubA(){return [[257,150,3],[256,164,2.5],[257,178,3]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
 /* ---------- 厳選ポイントの図：塩化銅水溶液の電気分解(陽極・陰極も、この図で見せる) ---------- */
 function figCu(){
  var s=frame({yb:215,col:true,sol:'塩化銅水溶液'})+lab()+eminus()+
-  T(98,120,13,'2e⁻','v b','middle')+arr(86,110,130,BL)+T(136,135,14,'Cu²⁺','m b','middle')+elb(136,144,170,116)+film()+T(88,175,14,'Cu','b','start')+
+  T(98,120,13,'2e⁻','v b','middle')+arr(86,110,130,BL)+T(136,135,14,'Cu²⁺','m b','middle')+elb(136,146,170,118)+film()+T(88,175,14,'Cu','b','start')+
   T(205,114,14,'Cl⁻','v b','middle')+T(238,103,12,'e⁻','v b','middle')+arr(226,250,109,BL)+
   T(205,142,14,'Cl⁻','v b','middle')+T(238,131,12,'e⁻','v b','middle')+arr(226,250,137,BL)+
-  elb(205,150,182,222)+T(238,187,14,'Cl₂','b','middle')+bubA()+
+  elb(205,150,170,222)+T(239,175,14,'Cl₂','b','middle')+bubA()+
   T(75,243,11,'電子と結びつく','g','middle')+T(265,243,11,'電子をうばわれる','g','middle')+
   '<text x="75" y="266" font-size="15" text-anchor="middle" style="stroke:none"><tspan class="m">Cu²⁺</tspan> + <tspan class="v">2e⁻</tspan> → Cu</text>'+
   '<text x="265" y="266" font-size="15" text-anchor="middle" style="stroke:none">2<tspan class="v">Cl⁻</tspan> → Cl₂ + <tspan class="v">2e⁻</tspan></text>';
@@ -51,13 +51,13 @@ function bk(id,x,y,w,h,fs){var cx=x+w/2;
   '<text class="bm" x="'+n(cx)+'" y="'+(y-4)+'" font-size="13" text-anchor="middle"></text></g>'}
 function figHCl(blank){
  var s=frame({yb:215,col:!blank,sol:'塩酸'})+
-  arr(112,88,140,blank?MUTED:RD)+arr(228,252,140,blank?MUTED:BL),lb;
+  (blank?arr(112,88,140,MUTED)+arr(228,252,140,MUTED):''),lb;
  if(blank){
   s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',115,128,40,24,15)+bk('a4',185,128,40,24,15)+bk('a5',22,128,40,24,15)+bk('a6',278,128,40,24,15);
   lb='塩酸の電気分解の図。ビーカーに電極が2本入っていて、電源の+極につないだのは右、'+MN+'極につないだのは左。左の電極の名前、右の電極の名前、左へ向かうイオン、右へ向かうイオン、左の電極にできる物質、右の電極にできる物質が、空欄';
  }else{
-  s+=lab()+T(135,145,14,'H⁺','m b','middle')+T(205,145,14,'Cl⁻','v b','middle')+T(42,145,14,'H₂','b','middle')+T(298,145,14,'Cl₂','b','middle')+bub('L')+bub('R');
-  lb='塩酸の電気分解の図。左の電極は、'+MN+'極につないだ陰極で、陽イオンのH⁺が向かい、水素H₂ができる。右の電極は、+極につないだ陽極で、陰イオンのCl⁻が向かい、塩素Cl₂ができる';
+  s+=lab()+T(135,127,14,'H⁺','m b','middle')+arr(112,88,122,RD)+T(135,163,14,'H⁺','m b','middle')+arr(112,88,158,RD)+T(205,127,14,'Cl⁻','v b','middle')+arr(228,252,122,BL)+T(205,163,14,'Cl⁻','v b','middle')+arr(228,252,158,BL)+T(42,145,14,'H₂','b','middle')+T(298,145,14,'Cl₂','b','middle')+bub('L')+bub('R');
+  lb='塩酸の電気分解の図。左の電極は、'+MN+'極につないだ陰極で、陽イオンのH⁺2個が向かい、水素H₂ができる。右の電極は、+極につないだ陽極で、陰イオンのCl⁻2個が向かい、塩素Cl₂ができる';
  }
  return svg(224,lb,s,!blank?false:true)}
 var ANS={a1:"陰極",a2:"陽極",a3:"H⁺",a4:"Cl⁻",a5:"H₂",a6:"Cl₂"};
@@ -87,7 +87,7 @@ var POINT=hdg('電気分解',true)+
  hdg('電気分解と電離')+
  '<p>同じ塩化銅でも、電気分解と電離では、書く式がちがいます。</p>'+EQ;
 
-var ANSHTML=figHCl(false)+SM+'<span class="m">H⁺</span>は<span class="v">陰極</span>へ、<span class="v">Cl⁻</span>は<span class="m">陽極</span>へ引かれて、H₂とCl₂になります。</p>';
+var ANSHTML=figHCl(false)+SM+'2個の<span class="m">H⁺</span>は<span class="v">陰極</span>へ、2個の<span class="v">Cl⁻</span>は<span class="m">陽極</span>へ引かれて、H₂とCl₂になります。</p>';
 
 /* ---------- 補充問題：式を書く(eq型) ---------- */
 var HOW='<p class="note" style="font-size:.8rem;margin:.2rem 0">点線の枠をタップして、語群から化学式を選びます。左の小さい枠は係数で、タップするたびに 2→3→4→空欄(1) と変わります。係数が1のときは、空欄のままにします。</p>';
