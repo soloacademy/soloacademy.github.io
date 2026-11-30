@@ -51,16 +51,16 @@ function bk(id,x,y,w,h,fs){var cx=x+w/2;
   '<text class="bm" x="'+n(cx)+'" y="'+(y-4)+'" font-size="13" text-anchor="middle"></text></g>'}
 function figHCl(blank){
  var s=frame({yb:215,col:!blank,sol:'塩酸'})+
-  (blank?arr(112,88,140,MUTED)+arr(228,252,140,MUTED):''),lb;
+  (blank?arr(112,88,118,MUTED)+arr(112,88,164,MUTED)+arr(228,252,118,MUTED)+arr(228,252,164,MUTED):''),lb;
  if(blank){
-  s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',115,128,40,24,15)+bk('a4',185,128,40,24,15)+bk('a5',22,128,40,24,15)+bk('a6',278,128,40,24,15);
-  lb='塩酸の電気分解の図。ビーカーに電極が2本入っていて、電源の+極につないだのは右、'+MN+'極につないだのは左。左の電極の名前、右の電極の名前、左へ向かうイオン、右へ向かうイオン、左の電極にできる物質、右の電極にできる物質が、空欄';
+  s+=bk('a1',22,40,44,24,15)+bk('a2',274,40,44,24,15)+bk('a3',115,106,40,24,15)+bk('a4',115,152,40,24,15)+bk('a5',185,106,40,24,15)+bk('a6',185,152,40,24,15)+bk('a7',22,128,40,24,15)+bk('a8',278,128,40,24,15);
+  lb='塩酸の電気分解の図。ビーカーに電極が2本入っていて、電源の+極につないだのは右、'+MN+'極につないだのは左。左の電極の名前、右の電極の名前、左へ向かうイオン2個、右へ向かうイオン2個、左の電極にできる物質、右の電極にできる物質が、空欄';
  }else{
-  s+=lab()+T(135,127,14,'H⁺','m b','middle')+arr(112,88,122,RD)+T(135,163,14,'H⁺','m b','middle')+arr(112,88,158,RD)+T(205,127,14,'Cl⁻','v b','middle')+arr(228,252,122,BL)+T(205,163,14,'Cl⁻','v b','middle')+arr(228,252,158,BL)+T(42,145,14,'H₂','b','middle')+T(298,145,14,'Cl₂','b','middle')+bub('L')+bub('R');
+  s+=lab()+T(135,123,14,'H⁺','m b','middle')+arr(112,88,118,RD)+T(135,169,14,'H⁺','m b','middle')+arr(112,88,164,RD)+T(205,123,14,'Cl⁻','v b','middle')+arr(228,252,118,BL)+T(205,169,14,'Cl⁻','v b','middle')+arr(228,252,164,BL)+T(42,145,14,'H₂','b','middle')+T(298,145,14,'Cl₂','b','middle')+bub('L')+bub('R');
   lb='塩酸の電気分解の図。左の電極は、'+MN+'極につないだ陰極で、陽イオンのH⁺2個が向かい、水素H₂ができる。右の電極は、+極につないだ陽極で、陰イオンのCl⁻2個が向かい、塩素Cl₂ができる';
  }
  return svg(224,lb,s,!blank?false:true)}
-var ANS={a1:"陰極",a2:"陽極",a3:"H⁺",a4:"Cl⁻",a5:"H₂",a6:"Cl₂"};
+var ANS={a1:"陰極",a2:"陽極",a3:"H⁺",a4:"H⁺",a5:"Cl⁻",a6:"Cl⁻",a7:"H₂",a8:"Cl₂"};
 /* 語群：ばらばら。ひっかけは、O₂とOH⁻ */
 var CH=["Cl₂","H⁺","陽極","H₂","OH⁻","Cl⁻","陰極","O₂"];
 
@@ -107,8 +107,8 @@ window.UNIT={
 no:"3-3",title:"電気分解",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
-{type:"problem",title:"問題",body:'<p>塩酸(塩化水素の水溶液)を電気分解したときのようすです。空欄に入るものを、語群から選びなさい。</p>',
- parts:[{type:"tree",svg:figHCl(true),answers:ANS,choices:CH}]},
+{type:"problem",title:"問題",body:'<p>塩酸(塩化水素の水溶液)を電気分解したときのようすです。空欄に入るものを、語群から選びなさい。</p><p class="note" style="font-size:.8rem;margin:.2rem 0">語群は、何度でも選べます。</p>',
+ parts:[{type:"tree",svg:figHCl(true),answers:ANS,choices:CH,reuse:true}]},
 {type:"answer",html:ANSHTML},
 {type:"problem",title:"補充問題",body:'<p>次の変化を表す式を、化学式で書きなさい。</p>'+HOW,
  parts:E.map(function(e){return {label:e.k,text:'<b>'+e.name+'</b><br>'+e.desc,type:"eq",L:e.L,R:e.R,choices:e.ch}}),
