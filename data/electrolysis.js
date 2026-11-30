@@ -31,14 +31,14 @@ function film(){return '<rect x="'+(XL+5)+'" y="152" width="4" height="38" rx="1
 /* 折れ線の矢印：(x,y1)から縦に、y2で曲がって、x2へ(矢じりは右か左) */
 function elb(x,y1,y2,x2){var d=x2>x?-1:1;return '<path d="M'+x+','+y1+' V'+y2+' H'+x2+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/><path d="M'+(x2+d*5)+','+(y2-4)+' L'+x2+','+y2+' L'+(x2+d*5)+','+(y2+4)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
 /* 陽極の左側(液の側)の泡 */
-function bubA(){return [[257,126,3],[253,114,2.5],[256,103,3]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
+function bubA(){return [[257,152,3],[253,164,2.5],[257,176,3]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
 /* ---------- 厳選ポイントの図：塩化銅水溶液の電気分解(陽極・陰極も、この図で見せる) ---------- */
 function figCu(){
  var s=frame({yb:215,col:true,sol:'塩化銅水溶液'})+lab()+eminus()+
-  T(98,120,13,'2e⁻','v b','middle')+arr(86,110,130,BL)+T(136,135,14,'Cu²⁺','m b','middle')+elb(136,144,168,92)+film()+T(96,185,14,'Cu','b','start')+
-  T(212,152,14,'Cl⁻','v b','middle')+T(242,138,12,'e⁻','v b','middle')+arr(232,252,147,BL)+
-  T(212,182,14,'Cl⁻','v b','middle')+T(242,168,12,'e⁻','v b','middle')+arr(232,252,177,BL)+
-  elb(190,162,116,214)+T(232,121,14,'Cl₂','b','middle')+bubA()+
+  T(98,120,13,'2e⁻','v b','middle')+arr(86,110,130,BL)+T(136,135,14,'Cu²⁺','m b','middle')+elb(136,144,170,116)+film()+T(88,175,14,'Cu','b','start')+
+  T(205,114,14,'Cl⁻','v b','middle')+T(238,103,12,'e⁻','v b','middle')+arr(226,250,109,BL)+
+  T(205,142,14,'Cl⁻','v b','middle')+T(238,131,12,'e⁻','v b','middle')+arr(226,250,137,BL)+
+  elb(205,150,182,222)+T(238,187,14,'Cl₂','b','middle')+bubA()+
   T(75,243,11,'電子と結びつく','g','middle')+T(265,243,11,'電子をうばわれる','g','middle')+
   '<text x="75" y="266" font-size="15" text-anchor="middle" style="stroke:none"><tspan class="m">Cu²⁺</tspan> + <tspan class="v">2e⁻</tspan> → Cu</text>'+
   '<text x="265" y="266" font-size="15" text-anchor="middle" style="stroke:none">2<tspan class="v">Cl⁻</tspan> → Cl₂ + <tspan class="v">2e⁻</tspan></text>';
