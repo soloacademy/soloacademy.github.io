@@ -34,7 +34,7 @@ function elb(x,y1,y2,x2){var d=x2>x?-1:1;return '<path d="M'+x+','+y1+' V'+y2+' 
 function bubA(){return [[257,150,3],[256,164,2.5],[257,178,3]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
 /* ---------- 厳選ポイントの図：塩化銅水溶液の電気分解(陽極・陰極も、この図で見せる) ---------- */
 function figCu(){
- var s=frame({yb:215,col:true,sol:'塩化銅水溶液'})+lab()+eminus()+
+ var s=frame({yb:215,col:true,sol:'塩化銅水溶液(<tspan class="m">Cu²⁺</tspan>・<tspan class="v">Cl⁻</tspan>・<tspan class="v">Cl⁻</tspan>)'})+lab()+eminus()+
   T(98,120,13,'2e⁻','v b','middle')+arr(86,110,130,BL)+T(136,135,14,'Cu²⁺','m b','middle')+elb(136,146,170,118)+film()+T(88,175,14,'Cu','b','start')+
   T(205,114,14,'Cl⁻','v b','middle')+T(238,103,12,'e⁻','v b','middle')+arr(226,250,109,BL)+
   T(205,142,14,'Cl⁻','v b','middle')+T(238,131,12,'e⁻','v b','middle')+arr(226,250,137,BL)+
@@ -42,7 +42,7 @@ function figCu(){
   T(75,243,11,'電子と結びつく','g','middle')+T(265,243,11,'電子をうばわれる','g','middle')+
   '<text x="75" y="266" font-size="15" text-anchor="middle" style="stroke:none"><tspan class="m">Cu²⁺</tspan> + <tspan class="v">2e⁻</tspan> → Cu</text>'+
   '<text x="265" y="266" font-size="15" text-anchor="middle" style="stroke:none">2<tspan class="v">Cl⁻</tspan> → Cl₂ + <tspan class="v">2e⁻</tspan></text>';
- return svg(276,'塩化銅水溶液の電気分解の図。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子(e⁻)は、陽極から電源を通って陰極へ移る。陰極では、電極から水溶液中に2e⁻が出て、Cu²⁺にぶつかり、矢印で、陰極の表面の銅Cuを指す。陽極では、2個のCl⁻から、e⁻が1個ずつ陽極にうばわれ、矢印で、塩素Cl₂(泡)を指す。図の下に、陰極でCu²⁺が2e⁻と結びついてCuになる式と、陽極で2Cl⁻が2e⁻をうばわれてCl₂になる式が書いてある。電源の+極につないだ右の電極が陽極、'+MN+'極につないだ左の電極が陰極',s,true)}
+ return svg(276,'塩化銅水溶液の電気分解の図。水溶液の名前の横に、中に入っているイオン、Cu²⁺とCl⁻2個が、書いてある。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子(e⁻)は、陽極から電源を通って陰極へ移る。陰極では、電極から水溶液中に2e⁻が出て、Cu²⁺にぶつかり、矢印で、陰極の表面の銅Cuを指す。陽極では、2個のCl⁻から、e⁻が1個ずつ陽極にうばわれ、矢印で、塩素Cl₂(泡)を指す。図の下に、陰極でCu²⁺が2e⁻と結びついてCuになる式と、陽極で2Cl⁻が2e⁻をうばわれてCl₂になる式が書いてある。電源の+極につないだ右の電極が陽極、'+MN+'極につないだ左の電極が陰極',s,true)}
 
 /* ---------- 問題・解答の図：塩酸の電気分解 ---------- */
 function bk(id,x,y,w,h,fs){var cx=x+w/2;
