@@ -40,5 +40,6 @@ window.UNITS=[
   {id:"polyatomic-ion",grade:3,no:"3-2",title:"イオン(多原子イオン)"},
   {id:"electrolysis",grade:3,no:"3-3",title:"電気分解"},
   {id:"acid-alkali",grade:3,no:"3-4",title:"酸とアルカリ"},
-  {id:"ionization-tendency",grade:3,no:"3-5",title:"イオン化傾向"}
+  {id:"ionization-tendency",grade:3,no:"3-5",title:"イオン化傾向"},
+  {id:"daniell-cell",grade:3,no:"3-6",title:"電池(ダニエル電池)"}
 ];
