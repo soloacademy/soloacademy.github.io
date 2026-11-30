@@ -41,31 +41,32 @@ function ibox(cx,y,w,txt,k,h){
  var c=k==="m"?RD:k==="v"?BL:BOX;h=h||20;
  return '<rect x="'+n(cx-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="#fff" stroke="'+c+'" stroke-width="1.3"/>'+
   T(cx,y+h/2+4.5,11,txt,(k==="x"?"":k+" ")+"b","middle")}
-var C=[40,125,212,290],R0=36,R1=60,R2=84;
+var C=[40,125,212,290],R1=36,R2=60;
 function head(t,i,nm){return T(C[i],16,14,t,"","middle")+T(C[i],28,8.5,"("+nm+")","g","middle")}
+/* 2段ぶんの高さの枠(金属・金属イオン・H₂) */
+function tall(cx,txt,k){var c=k==="m"?RD:BOX;
+ return '<rect x="'+(cx-21)+'" y="'+R1+'" width="42" height="44" rx="6" fill="#fff" stroke="'+c+'" stroke-width="1.3"/>'+T(cx,R1+27,11,txt,(k==="x"?"":k+" ")+"b","middle")}
 function figSub(o){
- /* o: m=金属 / mn=金属の名前 / mi=金属イオン / ion=水溶液のイオン / ionn=その名前 / pr=生じた物質 / prn=名前 / prTall=生じた物質が1つの大きい枠 / lab */
+ /* o: m=金属 / mn=その名前 / mi=金属イオン / ion=水溶液のイオン / ionn=その名前 / pr=生じた物質 / prn=その名前 / prTall=生じた物質が1つの大きい枠 / lab
+    左の金属は「Cu」「Mg」のまま1つの枠。そこから、右のイオン2個へ、電子(青)を1個ずつ矢印で渡す */
  var s=head(o.m,0,o.mn)+head('2<tspan class="m">'+o.ion+'</tspan>',1,o.ionn)+head('<tspan class="m">'+o.mi+'</tspan>',2,o.min)+head((o.prTall?'':'2')+o.pr,3,o.prn)+
   T(82,16,14,"+","","middle")+T(168,16,14,"→","","middle")+T(250,16,14,"+","","middle");
- /* 金属の列 */
- s+=ibox(C[0],R0,42,o.mi,"m")+ibox(C[0],R1,34,"e⁻","v")+ibox(C[0],R2,34,"e⁻","v");
- /* 水溶液のイオン×2 と、電子の矢印 */
- s+=ibox(C[1],R1,42,o.ion,"m")+ibox(C[1],R2,42,o.ion,"m")+arr(61,102,R1+10,BL)+arr(61,102,R2+10,BL);
- /* 金属イオン */
- s+=ibox(C[2],R0,42,o.mi,"m");
- /* 生じた物質 */
- if(o.prTall)s+='<rect x="'+(C[3]-21)+'" y="'+R1+'" width="42" height="44" rx="6" fill="#fff" stroke="'+BOX+'" stroke-width="1.3"/>'+T(C[3],R1+27,11,o.pr,"b","middle");
+ s+=tall(C[0],o.m,"x")+ibox(C[1],R1,42,o.ion,"m")+ibox(C[1],R2,42,o.ion,"m")+
+  T(82,R1+6,10,"e⁻","v b","middle")+arr(65,102,R1+10,BL)+T(82,R2+6,10,"e⁻","v b","middle")+arr(65,102,R2+10,BL)+
+  tall(C[2],o.mi,"m");
+ if(o.prTall)s+=tall(C[3],o.pr,"x");
  else s+=ibox(C[3],R1,42,o.pr,"x")+ibox(C[3],R2,42,o.pr,"x");
- return '<div class="fig"><svg viewBox="0 0 340 112" role="img" aria-label="'+o.lab+'">'+s+'</svg></div>'}
+ return '<div class="fig"><svg viewBox="0 0 340 92" role="img" aria-label="'+o.lab+'">'+s+'</svg></div>'}
 
 var FIGCU=figSub({m:"Cu",mn:"銅",mi:"Cu²⁺",min:"銅イオン",ion:"Ag⁺",ionn:"銀イオン",pr:"Ag",prn:"銀",
- lab:'銅と銀イオンの反応の図。式は、Cu + 2Ag⁺ → Cu²⁺ + 2Ag。左の銅Cuの下に、Cu²⁺と電子e⁻2個が縦に並ぶ。電子2個は、矢印で、右のAg⁺2個に1個ずつ渡される。反応後は、Cu²⁺が1個と、銀Agが2個になる'});
+ lab:'銅と銀イオンの反応の図。式は、Cu + 2Ag⁺ → Cu²⁺ + 2Ag。左の銅Cuの枠から、電子e⁻が、矢印で、右のAg⁺2個に1個ずつ渡される。反応後は、Cu²⁺が1個と、銀Agが2個になる'});
 var FIGMG=figSub({m:"Mg",mn:"マグネシウム",mi:"Mg²⁺",min:"マグネシウムイオン",ion:"H⁺",ionn:"水素イオン",pr:"H₂",prn:"水素",prTall:true,
- lab:'マグネシウムと水素イオンの反応の図。式は、Mg + 2H⁺ → Mg²⁺ + H₂。左のマグネシウムMgの下に、Mg²⁺と電子e⁻2個が縦に並ぶ。電子2個は、矢印で、右のH⁺2個に1個ずつ渡される。反応後は、Mg²⁺が1個と、水素H₂が1個になる'});
+ lab:'マグネシウムと水素イオンの反応の図。式は、Mg + 2H⁺ → Mg²⁺ + H₂。左のマグネシウムMgの枠から、電子e⁻が、矢印で、右のH⁺2個に1個ずつ渡される。反応後は、Mg²⁺が1個と、水素H₂が1個になる'});
 
 var POINT=hdg('イオン化傾向',true)+
  '<p>金属が、水溶液の中で、<b class="m">陽イオン</b>になる、なりやすさの順を、<b>イオン化傾向</b>といいます。</p>'+figOrder(false)+
  SM+'※ 下の小さい文字は、語呂合わせです。(H₂)は金属ではありませんが、基準として並べてあります。</p>'+
+ SM+'※ Ni:ニッケル　Sn:スズ　Pb:鉛　Pt:白金(プラチナ)</p>'+
  hdg('金属とイオン')+
  '<p>Cu は Ag より左(イオンになりやすい)ので、硝酸銀水溶液(<span class="m">Ag⁺</span>の水溶液)に銅を入れると、銅が溶けて、銀が出てきます。</p>'+FIGCU+
  SM+'※ Cu は、電子(<span class="v">e⁻</span>)を2個失って <span class="m">Cu²⁺</span> になります。<span class="m">Ag⁺</span> は、電子を1個ずつ受けとって、Ag になります。</p>'+

@@ -18,23 +18,23 @@ function frame(o){
   '<rect x="'+(XR-5)+'" y="50" width="10" height="'+(yr-50)+'" fill="#fff" stroke="'+cR+'" stroke-width="1.5"/>'+
   '<path d="M163,30 H'+XL+' V50" fill="none" stroke="'+cL+'" stroke-width="1.5"/>'+
   '<path d="M177,30 H'+XR+' V50" fill="none" stroke="'+cR+'" stroke-width="1.5"/>'+
-  (o.sol?T(170,yb-8,11,o.sol,'g','middle'):'')+L(163,23,163,37,INK,3)+L(177,17,177,43,INK,1.5)+
-  T(163,52,16,MN,'v b','middle')+T(177,52,16,'+','m b','middle')}
+  (o.sol?T(170,yb-8,11,o.sol,'g','middle'):'')+L(163,23,163,37,INK,1.5)+L(177,17,177,43,INK,1.5)+
+  T(163,13,16,MN,'v b','middle')+T(177,13,16,'+','m b','middle')}
 function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','m b','middle')}
 function eminus(){return T(118,18,13,'2e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'2e⁻','v b','middle')+arr(233,209,24,BL)}
 
 /* ---------- 生じた物質のしるし(灰色)：気体＝小さい泡、固体＝電極にうすくつく。side＝L(陰極側)/R(陽極側) ---------- */
 function bub(side){var P=[[3,180,3],[7,166,2.5],[4,152,3],[9,134,2.5]];
  return P.map(function(q){return '<circle cx="'+(side==="R"?XR+5+q[0]:XL-5-q[0])+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'}).join('')}
-function film(){return '<rect x="'+(XL-9)+'" y="120" width="4" height="70" rx="1.5" fill="#9aa5b1"/>'}
+function film(){return '<rect x="'+(XL+5)+'" y="110" width="4" height="80" rx="1.5" fill="#9aa5b1"/>'}
 
 /* ---------- 厳選ポイントの図：塩化銅水溶液の電気分解(陽極・陰極も、この図で見せる) ---------- */
 function figCu(){
  var s=frame({yb:215,col:true,sol:'塩化銅水溶液'})+lab()+eminus()+
-  T(135,145,14,'Cu²⁺','m b','middle')+arr(112,88,140,RD)+
+  T(135,125,14,'Cu²⁺','m b','middle')+arr(113,90,120,RD)+T(135,157,14,'2e⁻','v b','middle')+arr(90,113,152,BL)+
   T(205,127,14,'Cl⁻','v b','middle')+arr(226,252,122,BL)+
   T(205,163,14,'Cl⁻','v b','middle')+arr(226,252,158,BL)+
-  film()+bub('R')+T(42,145,14,'Cu','b','middle')+T(298,145,14,'Cl₂','b','middle')+
+  film()+bub('R')+T(92,184,14,'Cu','b','start')+T(298,145,14,'Cl₂','b','middle')+
   T(75,243,11,'電子と結びつく','g','middle')+T(265,243,11,'電子をうばわれる','g','middle')+
   '<text x="75" y="266" font-size="15" text-anchor="middle" style="stroke:none"><tspan class="m">Cu²⁺</tspan> + <tspan class="v">2e⁻</tspan> → Cu</text>'+
   '<text x="265" y="266" font-size="15" text-anchor="middle" style="stroke:none">2<tspan class="v">Cl⁻</tspan> → Cl₂ + <tspan class="v">2e⁻</tspan></text>';
