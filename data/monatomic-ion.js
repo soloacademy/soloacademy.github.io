@@ -94,8 +94,8 @@ function figStable(){
 var CC=["+","2+","3+","4±","3−","2−","−","0"],CK=["m","m","m","g","v","v","v","g"];
 var ALT_BELOW=["(7−)","(6−)","(5−)"],ALT_ABOVE={4:"(5+)",5:"(6+)",6:"(7+)"};
 function figCharge(){
- var s='',c,z,p,x,y,cx,Y0=44;
- for(c=0;c<8;c++){var hx=n(X0+c*PX+CW/2),my=c<3?13:(c>3&&c<7)?28.5:20.8,ay=c<3?25:11;
+ var s='',c,z,p,x,y,cx,Y0=34;
+ for(c=0;c<8;c++){var hx=n(X0+c*PX+CW/2),my=c<3?13:28.5,ay=c<3?25:11;
   s+='<text x="'+hx+'" y="'+my+'" font-size="16" class="'+CK[c]+' b" text-anchor="middle">'+CC[c]+'</text>';
   if(ALT_ABOVE[c])s+='<text x="'+hx+'" y="'+ay+'" font-size="10" class="g" text-anchor="middle" style="stroke:none">'+ALT_ABOVE[c]+'</text>';
   if(ALT_BELOW[c])s+='<text x="'+hx+'" y="'+ay+'" font-size="10" class="g" text-anchor="middle" style="stroke:none">'+ALT_BELOW[c]+'</text>'}
@@ -112,7 +112,7 @@ function figCharge(){
   '<text x="'+n(cax)+'" y="'+(229+DY)+'" font-size="12" class="m b" text-anchor="middle">他の金属</text>'+
   '<text x="98" y="'+(222+DY)+'" font-size="9.5" class="g" style="stroke:none">中学理科では，周期表にない金属の電荷は</text>'+
   '<text x="98" y="'+(234+DY)+'" font-size="9.5" class="g" style="stroke:none">「2＋」と考えてかまいません</text>';
- return '<div class="fig"><svg viewBox="0 0 340 258" role="img" aria-label="周期表の図。列の上に、電荷が書いてある。電荷の上か下には、別の電荷になる場合の電荷が、小さい灰色の文字で書いてある(左の3列は、電荷の下に(7−)、(6−)、(5−)。3−、2−、−の列は、電荷の上に(5+)、(6+)、(7+))。1列目は、H、Li、Na、Kで、電荷は+。2列目は、Be、Mg、Caで、2+。3列目は、B、Alで、3+。4列目は、C、Siで、4+か4−。5列目は、N、Pで、3−。6列目は、O、Sで、2−。7列目は、F、Clで、−。8列目は、He、Ne、Arで、0。各マスの左下に、原子番号が書いてある。Kの下に矢印と銀(Ag)、Caの下に矢印と他の金属が書いてあり、他の金属の右に、中学理科では周期表にない金属の電荷は2+と考えてかまいません、と小さく書いてある">'+s+'</svg></div>'}
+ return '<div class="fig"><svg viewBox="0 0 340 248" role="img" aria-label="周期表の図。列の上に、電荷が書いてある。電荷の上か下には、別の電荷になる場合の電荷が、小さい灰色の文字で書いてある(左の3列は、電荷の下に(7−)、(6−)、(5−)。3−、2−、−の列は、電荷の上に(5+)、(6+)、(7+))。1列目は、H、Li、Na、Kで、電荷は+。2列目は、Be、Mg、Caで、2+。3列目は、B、Alで、3+。4列目は、C、Siで、4+か4−。5列目は、N、Pで、3−。6列目は、O、Sで、2−。7列目は、F、Clで、−。8列目は、He、Ne、Arで、0。各マスの左下に、原子番号が書いてある。Kの下に矢印と銀(Ag)、Caの下に矢印と他の金属が書いてあり、他の金属の右に、中学理科では周期表にない金属の電荷は2+と考えてかまいません、と小さく書いてある">'+s+'</svg></div>'}
 
 /* ---------- 図5：イオン一覧(電荷ごとの枠。+＝赤、−＝青、名前＝灰)。blank＝式が空欄(問題用。枠は灰色) ---------- */
 var GRP=[
@@ -129,7 +129,7 @@ function figIonList(blank){
    if(blank)s+='<g class="bl" data-b="i'+id+'"><rect x="'+(x+26)+'" y="'+(y-14.5)+'" width="38" height="20" rx="4"/>'+
     '<text class="bt" x="'+(x+45)+'" y="'+y+'" font-size="13" text-anchor="middle"></text>'+
     '<text class="bm" x="'+(x+13)+'" y="'+y+'" font-size="13" text-anchor="middle"></text></g>'+T(x+o,y,10,r[1]+'イオン','g','start','stroke:none');
-   else s+=T(x+14,y,16,r[0],g.c+' b','start','stroke:none')+T(x+14+o,y,12,'('+r[1]+')','g','start','stroke:none');
+   else s+=T(x+14,y,16,r[0],g.c+' b','start','stroke:none')+T(x+14+o,y,10,'('+r[1]+'イオン)','g','start','stroke:none');
    al.push(r[1]+'イオン'+(blank?'':r[0]))})});
  return '<div class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="イオンの一覧。'+(blank?'名前だけが書いてあり、イオンの式が空欄。':'')+al.join('、')+'">'+s+'</svg></div>'}
 
@@ -172,14 +172,13 @@ var POINT=hdg('原子のつくり',true)+
  '<p>原子は、<b>原子核</b>(陽子と中性子)と、そのまわりの<b>電子</b>からできています。</p>'+figAtom()+
  SM+'※ 原子番号＝陽子の数＝電子の数</p>'+
  hdg('周期表と安定')+figStable()+
- SM+'※ 電子の数は、2個・10個・18個で安定</p>'+
+ SM+'※ 電子の数は、0個・2個・10個・18個で安定</p>'+
  hdg('イオンのなり方')+
- '<p>ほかの原子の多くは、電子を失ったり受けとったりして、右はしの原子と同じ電子の数になります。電気を帯びた原子を<b>イオン</b>といいます。</p>'+
+ '<p>多くの原子は、電子を失ったり受けとったりして、安定な電子の数になります。このとき、電気を帯びた原子を<b>イオン</b>といいます。</p>'+
  figIon()+
- SM+'※ 電子が減ると+、増えると−のイオンになります。H⁺だけは、電子が0個になります。</p>'+
+ SM+'※ 電子が減ると+、増えると−のイオンになります。</p>'+
  hdg('周期表とイオン')+
  '<p>周期表の縦の列ごとに、できるイオンの電荷が決まっています。</p>'+figCharge()+figIonList()+
- SM+'※ 名前は、すべて「〜イオン」です。</p>'+
  SM+'→ イオンがわかれば、化合物の化学式もある程度予想できる。</p>';
 
 var SOL1=wrap(ionSvg(R1,"ans"))+SM+'Naは電子を1個失って1+、Oは電子を2個受けとって2−のイオンになります。</p>';
