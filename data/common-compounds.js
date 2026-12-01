@@ -39,10 +39,10 @@ var CHAIN='<div style="line-height:1.6;margin:.2rem 0 .6rem">'+
  it(NA+H+'CO₃','炭酸水素ナトリウム','1個の'+H+'(+)が、'+NA+'(+)に'+NW('置きかわった'))+AR+
  it('<span class="v">Na₂</span>CO₃','炭酸ナトリウム','さらに残りの'+H+'(+)が、'+NA+'(+)に'+NW('置きかわった'))+'</div>';
 var OTHER='<div style="display:grid;grid-template-columns:1fr;row-gap:.6rem;margin:0 0 1rem;line-height:1.6">'+
- it('H₂SO₄','硫酸','~SO₄(硫酸~)')+it('HNO₃','硝酸','~NO₃(硝酸~)')+it('NaOH','水酸化ナトリウム','~OH(水酸化~)')+'</div>';
+ it('H₂SO₄','硫酸','例 BaSO₄(硫酸バリウム)<br>例 CaSO₄(硫酸カルシウム)')+it('HNO₃','硝酸','例 AgNO₃(硝酸銀)')+it('NaOH','水酸化ナトリウム','例 KOH(水酸化カリウム)')+'</div>';
 
 var POINT=hdg('炭酸',true)+CHAIN+hdg('そのほかの化合物')+OTHER+
- SM+'※ OHのまとまりが2個のときは、( )をつけて Ca(OH)₂ のように書きます。</p>';
+ SM+'※ 原子のまとまり(OH・SO₄など)が<br>2個以上のときは、( )をつけて<br>Ca(OH)₂ のように書きます。</p>';
 
 var ANSW='<p>炭酸の'+H+'が、1個ずつ'+NA+'に置きかわります。</p>'+flow(false);
 
