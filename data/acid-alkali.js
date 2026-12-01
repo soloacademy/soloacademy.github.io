@@ -2,13 +2,14 @@
 var BOX="#b4bbc3",MUTED="#5d6874",RD="#c2410c",BL="#1f5fa8";
 function n(v){return Math.round(v*10)/10}
 function T(x,y,fs,txt,cls,anchor){return '<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+fs+'"'+(cls?' class="'+cls+'"':'')+(anchor?' text-anchor="'+anchor+'"':'')+' style="stroke:none">'+txt+'</text>'}
-function arr(x1,x2,y,k){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+k+'" stroke-width="1.5"/><path d="M'+(x2-5)+','+(y-4)+' L'+x2+','+y+' L'+(x2-5)+','+(y+4)+'" fill="none" stroke="'+k+'" stroke-width="1.5"/>'}
 
 /* ---------- 式の見せ方(3-2・3-3と同じ形) ---------- */
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
-function nm(x){return '<span style="font-size:.7rem;color:var(--muted)">('+x+')</span>'}
+function nm(x){return '<span style="font-size:.75rem;color:var(--muted)">('+x+')</span>'}
 function R(t){return '<span class="m">'+t+'</span>'}
 function B(t){return '<span class="v">'+t+'</span>'}
+function Pc(t){return '<span class="m" style="display:inline-block;line-height:1.45;border:1.5px solid currentColor;border-radius:.5rem;padding:0 .4rem;font-weight:700">'+t+'</span>'}
+function Q(t){return '<span class="v" style="display:inline-block;line-height:1.45;border:1.5px solid currentColor;border-radius:.5rem;padding:0 .4rem;font-weight:700">'+t+'</span>'}
 function eqr(a,last){return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;row-gap:.05rem;font-size:.95rem;margin:0 0 '+(last?'0':'.6rem')+'">'+
  a.map(function(x){return '<span style="white-space:nowrap">'+x[0]+(x[1]?'<span style="margin-left:.35rem">'+x[1]+'</span>':'')+'</span>'}).join('')+'</div>'}
 function lb(t,top){return '<p class="note" style="font-size:.8rem;margin:'+(top?'.7rem':'0')+' 0 .1rem">'+t+'</p>'}
@@ -20,41 +21,42 @@ function box(h){return '<div class="formula" style="white-space:normal;padding:.
 var EQAA=box(
  lb('酸')+
  eqr([["HCl"+nm("塩化水素"),"→"],[R("H⁺")+nm("水素イオン"),"+"],[B("Cl⁻")+nm("塩化物イオン")]])+
- eqr([["H₂SO₄"+nm("硫酸"),"→"],["2"+R("H⁺")+nm("水素イオン"),"+"],[B("SO₄²⁻")+nm("硫酸イオン")]])+
- eqr([["HNO₃"+nm("硝酸"),"→"],[R("H⁺")+nm("水素イオン"),"+"],[B("NO₃⁻")+nm("硝酸イオン")]],true)+
+ eqr([["H₂SO₄"+nm("硫酸"),"→"],["2"+R("H⁺")+nm("水素イオン"),"+"],[Q("SO₄²⁻")+nm("硫酸イオン")]])+
+ eqr([["HNO₃"+nm("硝酸"),"→"],[R("H⁺")+nm("水素イオン"),"+"],[Q("NO₃⁻")+nm("硝酸イオン")]],true)+
  lb('アルカリ',true)+
- eqr([["NaOH"+nm("水酸化ナトリウム"),"→"],[R("Na⁺")+nm("ナトリウムイオン"),"+"],[B("OH⁻")+nm("水酸化物イオン")]])+
- eqr([["Ba(OH)₂"+nm("水酸化バリウム"),"→"],[R("Ba²⁺")+nm("バリウムイオン"),"+"],["2"+B("OH⁻")+nm("水酸化物イオン")]])+
- eqr([["Ca(OH)₂"+nm("水酸化カルシウム"),"→"],[R("Ca²⁺")+nm("カルシウムイオン"),"+"],["2"+B("OH⁻")+nm("水酸化物イオン")]])+
- eqr([["NH₃"+nm("アンモニア"),"+"],["H₂O","→"],[R("NH₄⁺")+nm("アンモニウムイオン"),"+"],[B("OH⁻")+nm("水酸化物イオン")]],true));
+ eqr([["NaOH"+nm("水酸化ナトリウム"),"→"],[R("Na⁺")+nm("ナトリウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]])+
+ eqr([["Ba(OH)₂"+nm("水酸化バリウム"),"→"],[R("Ba²⁺")+nm("バリウムイオン"),"+"],["2"+Q("OH⁻")+nm("水酸化物イオン")]])+
+ eqr([["Ca(OH)₂"+nm("水酸化カルシウム"),"→"],[R("Ca²⁺")+nm("カルシウムイオン"),"+"],["2"+Q("OH⁻")+nm("水酸化物イオン")]])+
+ eqr([["NH₃"+nm("アンモニア"),"+"],["H₂O","→"],[Pc("NH₄⁺")+nm("アンモニウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]],true));
 
 /* ---------- 塩：酸の陰イオン(青)＋アルカリの陽イオン(赤)→塩(黒) ---------- */
 var EQSALT=box(
  lb('水に溶けやすい塩(電離している)')+
  eqr([[B("Cl⁻"),"+"],[R("Na⁺"),"→"],["NaCl"+nm("塩化ナトリウム")]])+
  lb('水に溶けにくい塩(沈殿ができる)',true)+
- eqr([[B("SO₄²⁻"),"+"],[R("Ba²⁺"),"→"],["BaSO₄"+nm("硫酸バリウム")]],true));
+ eqr([[Q("SO₄²⁻"),"+"],[R("Ba²⁺"),"→"],["BaSO₄"+nm("硫酸バリウム")]],true));
 
 /* ---------- 中和 ---------- */
-var EQNEUT=box(eqr([[R("H⁺")+nm("水素イオン"),"+"],[B("OH⁻")+nm("水酸化物イオン"),"→"],["H₂O"+nm("水")]],true));
+var EQNEUT=box(eqr([[R("H⁺")+nm("水素イオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン"),"→"],["H₂O"+nm("水")]],true));
 /* 図：化学反応式の各項の下に、イオンと分子を縦に並べる(小さい四角)。H⁺とOH⁻→水、SO₄²⁻とCa²⁺→塩 */
 function ibox(cx,y,w,txt,k){
  var c=k==="m"?RD:k==="v"?BL:BOX;
- return '<rect x="'+n(cx-w/2)+'" y="'+y+'" width="'+w+'" height="20" rx="6" fill="#fff" stroke="'+c+'" stroke-width="1.3"/>'+
-  T(cx,y+14.5,11,txt,(k==="x"?"":k+" ")+"b","middle")}
+ return '<rect x="'+n(cx-w/2)+'" y="'+y+'" width="'+w+'" height="22" rx="6" fill="#fff" stroke="'+c+'" stroke-width="1.3"/>'+
+  T(cx,y+16,12,txt,(k==="x"?"":k+" ")+"b","middle")}
 function figNeut(){
- var C=[38,119,208,285],ys=[36,60,84],
+ var C=[38,119,208,285],ys=[36,62,88],
   H=[["H₂SO₄","硫酸"],["Ba(OH)₂","水酸化バリウム"],["2H₂O","水"],["BaSO₄","硫酸バリウム"]],
   OP=[[68,"+"],[174,"→"],[238,"+"]],
   G=[[["H⁺","m"],["H⁺","m"],["SO₄²⁻","v"]],[["OH⁻","v"],["OH⁻","v"],["Ba²⁺","m"]],[["H₂O","x"],["H₂O","x"],null],[null,null,["BaSO₄","x"]]],
+  W={"SO₄²⁻":48,"BaSO₄":58,"Ba²⁺":44},
   s='';
- H.forEach(function(h,i){s+=T(C[i],16,14,h[0],"","middle")+T(C[i],28,8.5,"("+h[1]+")","g","middle")});
+ H.forEach(function(h,i){s+=T(C[i],16,14,h[0],"","middle")+T(C[i],30,12,"("+h[1]+")","g","middle")});
  OP.forEach(function(o){s+=T(o[0],16,14,o[1],"","middle")});
- G.forEach(function(col,i){col.forEach(function(q,j){if(q)s+=ibox(C[i],ys[j],q[0]==="BaSO₄"?52:42,q[0],q[1])})});
+ G.forEach(function(col,i){col.forEach(function(q,j){if(q)s+=ibox(C[i],ys[j],W[q[0]]||40,q[0],q[1])})});
  /* 水2個を「｝」でまとめて「中和」、硫酸バリウムの横に「塩」 */
- s+='<path d="M233,36 Q239,36 239,44 L239,50 Q239,58 244,58 Q239,58 239,66 L239,72 Q239,80 233,80" fill="none" stroke="'+MUTED+'" stroke-width="1.5"/>'+
-  T(250,63,12,"中和","b")+T(318,98.5,12,"塩","b");
- return '<div class="fig"><svg viewBox="0 0 340 112" role="img" aria-label="硫酸と水酸化バリウムの中和の化学反応式 H₂SO₄ + Ba(OH)₂ → 2H₂O + BaSO₄ の、各化学式の下に、イオンや分子を縦に並べた図。硫酸の下は、H⁺、H⁺、SO₄²⁻。水酸化バリウムの下は、OH⁻、OH⁻、Ba²⁺。水2個の下は、H₂O、H₂O。硫酸バリウムの下は、BaSO₄。H⁺とOH⁻の組は水に、SO₄²⁻とBa²⁺の組は塩になる。水2個の右に、カッコと、中和という文字があり、硫酸バリウムの右に、塩と書いてある">'+s+'</svg></div>'}
+ s+='<path d="M233,36 Q239,36 239,44 L239,52 Q239,60 244,60 Q239,60 239,68 L239,76 Q239,84 233,84" fill="none" stroke="'+MUTED+'" stroke-width="1.5"/>'+
+  T(250,65,12,"中和","b")+T(320,104,12,"塩","b");
+ return '<div class="fig"><svg viewBox="0 0 340 120" role="img" aria-label="硫酸と水酸化バリウムの中和の化学反応式 H₂SO₄ + Ba(OH)₂ → 2H₂O + BaSO₄ の、各化学式の下に、イオンや分子を縦に並べた図。硫酸の下は、H⁺、H⁺、SO₄²⁻。水酸化バリウムの下は、OH⁻、OH⁻、Ba²⁺。水2個の下は、H₂O、H₂O。硫酸バリウムの下は、BaSO₄。H⁺とOH⁻の組は水に、SO₄²⁻とBa²⁺の組は塩になる。水2個の右に、カッコと、中和という文字があり、硫酸バリウムの右に、塩と書いてある">'+s+'</svg></div>'}
 
 var POINT=hdg('酸とアルカリ',true)+
  '<p>水に溶けて電離し、<b class="m">H⁺</b>を出す物質を<b>酸</b>、<b class="v">OH⁻</b>を出す物質を<b>アルカリ</b>といいます。</p>'+EQAA+
@@ -92,27 +94,28 @@ var E2=[
 function parts(a){return a.map(function(e){return {label:e.k,text:'<b>'+e.name+'</b>',type:"eq",L:e.L,R:e.R,choices:e.ch}})}
 function sol(a){return a.map(function(e){return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'</p>'+eqr(e.s,true)}).join('')}
 
-/* ---------- 参考：中和でのイオンの数の変化(左右2つのグラフ)。+＝赤、−＝青。x＝加えた量(中性が1)、y＝イオンの数(最初の数が1) ---------- */
+/* ---------- イオンの数の変化(上下2つのグラフ)。+＝赤、−＝青。x＝加えた量(中性が1)、y＝イオンの数(最初の数が1) ---------- */
 var GA=[["H⁺","m",[[0,1],[1,0],[1.5,0]]],["Cl⁻","v",[[0,1],[1.5,1]]],["Na⁺","m",[[0,0],[1.5,1.5]]],["OH⁻","v",[[0,0],[1,0],[1.5,0.5]]]];
 var GB=[["OH⁻","v",[[0,1],[1,0],[1.5,0]]],["Na⁺","m",[[0,1],[1.5,1]]],["Cl⁻","v",[[0,0],[1.5,1.5]]],["H⁺","m",[[0,0],[1,0],[1.5,0.5]]]];
-function gpanel(x0,t1,t2,G){
- function px(x){return x0+24+x*104/1.5}
- function py(y){return 118-y*56}
- var s=T(x0+4,11,10,t1,"g")+T(x0+4,23,10,t2,"g")+
-  '<line x1="'+px(1)+'" y1="34" x2="'+px(1)+'" y2="118" stroke="'+BOX+'" stroke-width="1.2" stroke-dasharray="3 3"/>'+
-  '<line x1="'+(x0+24)+'" y1="30" x2="'+(x0+24)+'" y2="118" stroke="'+MUTED+'" stroke-width="1.2"/>'+
-  '<line x1="'+(x0+24)+'" y1="118" x2="'+(x0+130)+'" y2="118" stroke="'+MUTED+'" stroke-width="1.2"/>'+
-  '<text transform="translate('+(x0+16)+',76) rotate(-90)" font-size="9" class="g" text-anchor="middle" style="stroke:none">イオンの数</text>'+
-  T(px(1),131,9,"中性","g","middle")+T(x0+77,144,9,"加えた量","g","middle");
+function gpanel(y0,t,G){
+ var X0=40,XW=240,BASE=y0+138;
+ function px(x){return X0+x*XW/1.5}
+ function py(y){return BASE-y*60}
+ var s=T(4,y0+14,12,t,"g")+
+  '<line x1="'+px(1)+'" y1="'+(y0+30)+'" x2="'+px(1)+'" y2="'+BASE+'" stroke="'+BOX+'" stroke-width="1.2" stroke-dasharray="3 3"/>'+
+  '<line x1="'+X0+'" y1="'+(y0+26)+'" x2="'+X0+'" y2="'+BASE+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+
+  '<line x1="'+X0+'" y1="'+BASE+'" x2="'+(X0+XW+6)+'" y2="'+BASE+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+
+  '<text transform="translate(16,'+(BASE-48)+') rotate(-90)" font-size="12" class="g" text-anchor="middle" style="stroke:none">イオンの数</text>'+
+  T(px(1),BASE+16,12,"中性","g","middle")+T(X0+XW/2-30,BASE+32,12,"加えた量","g","middle");
  G.forEach(function(g){
   var c=g[1]==="m"?RD:BL,pts=g[2].map(function(q){return n(px(q[0]))+","+n(py(q[1]))}).join(" "),e=g[2][g[2].length-1];
   s+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+
-   T(px(e[0])+4,py(e[1])+4,12,g[0],g[1]+" b")});
+   T(px(e[0])+8,py(e[1])+5,13,g[0],g[1]+" b")});
  return s}
 function figIons(){
- return '<div class="fig"><svg viewBox="0 0 340 150" role="img" aria-label="中和でのイオンの数の変化のグラフ2つ。横軸は加えた量で、中性は点線。左は、塩酸に水酸化ナトリウム水溶液を加えたとき。H⁺は減って、中性で0になる。Cl⁻は変わらない。Na⁺は0から増え続ける。OH⁻は、中性までは0で、そのあと増える。右は、水酸化ナトリウム水溶液に塩酸を加えたとき。OH⁻は減って、中性で0になる。Na⁺は変わらない。Cl⁻は0から増え続ける。H⁺は、中性までは0で、そのあと増える">'+
-  gpanel(0,"塩酸に","水酸化ナトリウム水溶液を加える",GA)+gpanel(176,"水酸化ナトリウム水溶液に","塩酸を加える",GB)+'</svg></div>'}
-var REF='<p>酸とアルカリを混ぜたときの、イオンの数の変化です。</p>'+figIons()+
+ return '<div class="fig"><svg viewBox="0 0 340 360" role="img" aria-label="中和でのイオンの数の変化のグラフ2つ。上と下に並んでいる。横軸は加えた量で、中性は点線。上は、塩酸に水酸化ナトリウム水溶液を加えたとき。H⁺は減って、中性で0になる。Cl⁻は変わらない。Na⁺は0から増え続ける。OH⁻は、中性までは0で、そのあと増える。下は、水酸化ナトリウム水溶液に塩酸を加えたとき。OH⁻は減って、中性で0になる。Na⁺は変わらない。Cl⁻は0から増え続ける。H⁺は、中性までは0で、そのあと増える">'+
+  gpanel(0,"塩酸に水酸化ナトリウム水溶液を加える",GA)+gpanel(182,"水酸化ナトリウム水溶液に塩酸を加える",GB)+'</svg></div>'}
+var REF=figIons()+
  SM+'※ Na⁺とCl⁻は反応しないので、水溶液の中にそのまま残ります。</p>';
 
 window.UNIT={
@@ -122,6 +125,6 @@ sections:[
 {type:"problem",title:"問題",body:'<p>次の中和の化学反応式を書きなさい。</p>'+HOW,parts:parts(E1)},
 {type:"answer",html:sol(E1)},
 {type:"problem",title:"補充問題",body:'<p>次の中和の化学反応式を書きなさい。</p>'+HOW,parts:parts(E2),solution:sol(E2)},
-{type:"text",title:"参考",html:REF}
+{type:"text",title:"イオンの数の変化",html:REF}
 ]};
 })();
