@@ -8,8 +8,8 @@ var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 function nm(x){return '<span style="font-size:.75rem;color:var(--muted)">('+x+')</span>'}
 function R(t){return '<span class="m">'+t+'</span>'}
 function B(t){return '<span class="v">'+t+'</span>'}
-function Pc(t){return '<span class="m" style="display:inline-block;line-height:1.45;border:1.5px solid currentColor;border-radius:.5rem;padding:0 .4rem;font-weight:700">'+t+'</span>'}
-function Q(t){return '<span class="v" style="display:inline-block;line-height:1.45;border:1.5px solid currentColor;border-radius:.5rem;padding:0 .4rem;font-weight:700">'+t+'</span>'}
+function Pc(t){return '<span class="m">'+t+'</span>'}
+function Q(t){return '<span class="v">'+t+'</span>'}
 function eqr(a,last){return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;row-gap:.05rem;font-size:.95rem;margin:0 0 '+(last?'0':'.6rem')+'">'+
  a.map(function(x){return '<span style="white-space:nowrap">'+x[0]+(x[1]?'<span style="margin-left:.35rem">'+x[1]+'</span>':'')+'</span>'}).join('')+'</div>'}
 function lb(t,top){return '<p class="note" style="font-size:.8rem;margin:'+(top?'.7rem':'0')+' 0 .1rem">'+t+'</p>'}
