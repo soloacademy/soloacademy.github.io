@@ -18,7 +18,7 @@ function frame(o){
   '<rect x="'+(XR-5)+'" y="50" width="10" height="'+(yr-50)+'" fill="#fff" stroke="'+cR+'" stroke-width="1.5"/>'+
   '<path d="M163,30 H'+XL+' V50" fill="none" stroke="'+cL+'" stroke-width="1.5"/>'+
   '<path d="M177,30 H'+XR+' V50" fill="none" stroke="'+cR+'" stroke-width="1.5"/>'+
-  (o.sol?T(170,yb-8,11,o.sol,'g','middle'):'')+L(163,23,163,37,INK,1.5)+L(177,17,177,43,INK,1.5)+
+  (o.sol?T(170,yb-8,12,o.sol,'g','middle'):'')+L(163,23,163,37,INK,1.5)+L(177,17,177,43,INK,1.5)+
   T(163,13,16,MN,'v b','middle')+T(177,13,16,'+','m b','middle')}
 function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','m b','middle')}
 function eminus(){return T(118,18,13,'2e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'2e⁻','v b','middle')+arr(233,209,24,BL)}
@@ -39,7 +39,7 @@ function figCu(){
   T(205,114,14,'Cl⁻','v b','middle')+T(238,103,12,'e⁻','v b','middle')+arr(226,250,109,BL)+
   T(205,142,14,'Cl⁻','v b','middle')+T(238,131,12,'e⁻','v b','middle')+arr(226,250,137,BL)+
   elb(205,150,170,222)+T(239,175,14,'Cl₂','b','middle')+bubA()+
-  T(75,243,11,'電子と結びつく','g','middle')+T(265,243,11,'電子をうばわれる','g','middle')+
+  T(75,243,12,'電子と結びつく','g','middle')+T(265,243,12,'電子をうばわれる','g','middle')+
   '<text x="75" y="266" font-size="15" text-anchor="middle" style="stroke:none"><tspan class="m">Cu²⁺</tspan> + <tspan class="v">2e⁻</tspan> → Cu</text>'+
   '<text x="265" y="266" font-size="15" text-anchor="middle" style="stroke:none">2<tspan class="v">Cl⁻</tspan> → Cl₂ + <tspan class="v">2e⁻</tspan></text>';
  return svg(276,'塩化銅水溶液の電気分解の図。水溶液の名前の横に、中に入っているイオン、Cu²⁺とCl⁻2個が、書いてある。陽イオンのCu²⁺は陰極へ、陰イオンのCl⁻2個は陽極へ向かう。電子(e⁻)は、陽極から電源を通って陰極へ移る。陰極では、電極から水溶液中に2e⁻が出て、Cu²⁺にぶつかり、矢印で、陰極の表面の銅Cuを指す。陽極では、2個のCl⁻から、e⁻が1個ずつ陽極にうばわれ、矢印で、塩素Cl₂(泡)を指す。図の下に、陰極でCu²⁺が2e⁻と結びついてCuになる式と、陽極で2Cl⁻が2e⁻をうばわれてCl₂になる式が書いてある。電源の+極につないだ右の電極が陽極、'+MN+'極につないだ左の電極が陰極',s,true)}
@@ -74,7 +74,7 @@ var CH=["Cl₂","H⁺","陽極","H₂","OH⁻","Cl⁻","陰極","O₂"];
 
 /* ---------- 式の見せ方(3-2と同じ形) ---------- */
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
-function nm(x){return '<span style="font-size:.7rem;color:var(--muted)">('+x+')</span>'}
+function nm(x){return '<span style="font-size:.75rem;color:var(--muted)">('+x+')</span>'}
 function R(t){return '<span class="m">'+t+'</span>'}
 function B(t){return '<span class="v">'+t+'</span>'}
 function eqr(a,last){return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;row-gap:.05rem;font-size:.95rem;margin:0 0 '+(last?'0':'.6rem')+'">'+
@@ -91,11 +91,11 @@ function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'"
 var POINT=hdg('電気分解',true)+
  '<p>電源の<b class="m">+極</b>につないだ電極が<b class="m">陽極</b>、<b class="v">'+MN+'極</b>につないだ電極が<b class="v">陰極</b>です。</p>'+
  '<p>塩化銅水溶液に電流を流すと、銅と塩素に分解します。</p>'+figCu()+
- SM+'※ <span class="m">陽イオン</span>は<span class="v">陰極</span>へ、<span class="v">陰イオン</span>は<span class="m">陽極</span>へ引かれます。電子(<span class="v">e⁻</span>)は、陽極から陰極へ移ります。</p>'+
+ SM+'※ <span class="m">陽イオン</span>は<span class="v">陰極</span>へ、<span class="v">陰イオン</span>は<span class="m">陽極</span>へ引かれます。<br>電子(<span class="v">e⁻</span>)は、陽極から陰極へ移ります。</p>'+
  hdg('電気分解と電離')+
  '<p>同じ塩化銅でも、電気分解と電離では、書く式がちがいます。</p>'+EQ;
 
-var ANSHTML=figHCl(false)+SM+'2個の<span class="m">H⁺</span>は<span class="v">陰極</span>へ、2個の<span class="v">Cl⁻</span>は<span class="m">陽極</span>へ引かれて、H₂とCl₂になります。</p>';
+var ANSHTML=figHCl(false)+SM+'※ 2個の<span class="m">H⁺</span>は<span class="v">陰極</span>へ、2個の<span class="v">Cl⁻</span>は<span class="m">陽極</span>へ引かれて、H₂とCl₂になります。</p>';
 
 /* ---------- 補充問題：式を書く(eq型) ---------- */
 var HOW='<p class="note" style="font-size:.8rem;margin:.2rem 0">点線の枠をタップして、語群から化学式を選びます。左の小さい枠は係数で、タップするたびに 2→3→4→空欄(1) と変わります。係数が1のときは、空欄のままにします。</p>';
