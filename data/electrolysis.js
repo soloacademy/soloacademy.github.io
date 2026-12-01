@@ -16,10 +16,10 @@ function frame(o){
   '<path d="M15,70 V'+(yb-10)+' Q15,'+yb+' 25,'+yb+' H315 Q325,'+yb+' 325,'+(yb-10)+' V70" fill="none" stroke="'+BOX+'" stroke-width="1.5"/>'+
   '<rect x="'+(XL-5)+'" y="50" width="10" height="'+(yr-50)+'" fill="#fff" stroke="'+cL+'" stroke-width="1.5"/>'+
   '<rect x="'+(XR-5)+'" y="50" width="10" height="'+(yr-50)+'" fill="#fff" stroke="'+cR+'" stroke-width="1.5"/>'+
-  '<path d="M163,30 H'+XL+' V50" fill="none" stroke="'+cL+'" stroke-width="1.5"/>'+
-  '<path d="M177,30 H'+XR+' V50" fill="none" stroke="'+cR+'" stroke-width="1.5"/>'+
-  (o.sol?T(170,yb-8,12,o.sol,'g','middle'):'')+L(163,23,163,37,INK,1.5)+L(177,17,177,43,INK,1.5)+
-  T(163,13,16,MN,'v b','middle')+T(177,13,16,'+','m b','middle')}
+  '<path d="M166,30 H'+XL+' V50" fill="none" stroke="'+cL+'" stroke-width="1.5"/>'+
+  '<path d="M174,30 H'+XR+' V50" fill="none" stroke="'+cR+'" stroke-width="1.5"/>'+
+  (o.sol?T(170,yb-8,12,o.sol,'g','middle'):'')+L(166,23,166,37,INK,1.5)+L(174,17,174,43,INK,1.5)+
+  T(160,13,16,MN,'v b','middle')+T(180,13,16,'+','m b','middle')}
 function lab(){return T(44,57,15,'陰極','v b','middle')+T(296,57,15,'陽極','m b','middle')}
 function eminus(){return T(118,18,13,'2e⁻','v b','middle')+arr(132,104,24,BL)+T(221,18,13,'2e⁻','v b','middle')+arr(233,209,24,BL)}
 
@@ -91,7 +91,7 @@ function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'"
 var POINT=hdg('電気分解',true)+
  '<p>電源の<b class="m">+極</b>につないだ電極が<b class="m">陽極</b>、<b class="v">'+MN+'極</b>につないだ電極が<b class="v">陰極</b>です。</p>'+
  '<p>塩化銅水溶液に電流を流すと、銅と塩素に分解します。</p>'+figCu()+
- SM+'※ <span class="m">陽イオン</span>は<span class="v">陰極</span>へ、<span class="v">陰イオン</span>は<span class="m">陽極</span>へ引かれます。<br>電子(<span class="v">e⁻</span>)は、陽極から陰極へ移ります。</p>'+
+ SM+'※ <span class="m">陽イオン</span>は<span class="v">陰極</span>へ、<span class="v">陰イオン</span>は<span class="m">陽極</span>へ引かれます。</p>'+
  hdg('電気分解と電離')+
  '<p>同じ塩化銅でも、電気分解と電離では、書く式がちがいます。</p>'+EQ;
 
