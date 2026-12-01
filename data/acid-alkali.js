@@ -110,11 +110,12 @@ function figBeaker(){
    '<path d="M'+n(ox)+',24 V140 Q'+n(ox)+',150 '+n(ox+10)+',150 H'+n(ox+70)+' Q'+n(ox+80)+',150 '+n(ox+80)+',140 V24" fill="none" stroke="'+BOX+'" stroke-width="1.5"/>'+
    T(ox+40,16,13,k+"回目","b","middle");
   for(i=0;i<hN;i++)s+=ibox(cx[i],38,34,"H⁺","m");
+  for(i=hN;i<2&&i<hN+Math.min(2,k);i++)s+=ibox(cx[i],38,34,"H₂O","x");
   for(i=0;i<2;i++)s+=ibox(cx[i],65,34,"Cl⁻","v");
   for(i=0;i<nN;i++)s+=ibox(cx[i===2?0:i],i===2?119:92,34,"Na⁺","m");
   if(oN)s+=ibox(cx[1],119,34,"OH⁻","v");
   if(k===2)s+=T(ox+40,170,13,"中性","b","middle");
-  al.push(k+"回目"+(k===2?"(中性)":"")+"は、H⁺"+hN+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
+  al.push(k+"回目"+(k===2?"(中性)":"")+"は、H⁺"+hN+"個、H₂O"+Math.min(2,k)+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
  return '<div class="fig"><svg viewBox="0 0 340 176" role="img" aria-label="塩酸にH⁺とCl⁻が2個ずつ入ったビーカーに、Na⁺とOH⁻を1個ずつ加えていく図。'+al.join('。')+'">'+s+'</svg></div>'}
 var SOLG=figG(true)+figBeaker()+SM+'※ 加えた'+B('OH⁻')+'は、'+R('H⁺')+'と結びついて水になります。</p>';
 function gq(lab,k,ans){return {label:'<b class="'+k+'">'+lab[0]+'</b>',type:"choice",choices:["ア","イ","ウ","エ"],accept:[ans]}}
