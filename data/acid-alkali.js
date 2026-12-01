@@ -101,8 +101,22 @@ function figG(named){
  GL.forEach(function(g,i){s+=gp((i%2)*176,Math.floor(i/2)*118,g,named);al.push(g[0]+(named?"は、"+g[1]+"。":"は、")+g[4])});
  return '<div class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="塩酸に水酸化ナトリウム水溶液を加えたときの、イオンの数の変化を表すグラフ4つ。横軸は加えた量、縦軸はイオンの数。点線は中性。'+al.join('。')+'">'+s+'</svg></div>'}
 var QG='<p>塩酸に水酸化ナトリウム水溶液を加えていきます。次のイオンの数の変化を表すグラフを、ア〜エから選びなさい。</p>'+figG(false)+SM+'※ 横は加えた量、縦はイオンの数です。点線は中性です。</p>';
-var SOLG=figG(true)+SM+'※ '+R('H⁺')+'は、加えた'+B('OH⁻')+'と結びついて水になるので、中性で0になります。</p>'+
- SM+'※ '+B('Cl⁻')+'は反応しないので、変わりません。</p>';
+/* ---------- 解答の図：ビーカーに、H⁺とCl⁻を2個ずつ。Na⁺とOH⁻を1個ずつ加えていく(0〜3回目。2回目が中性)。場所は固定：H⁺(1段目)、Cl⁻(2段目)、Na⁺(3段目と4段目の左)、OH⁻(4段目の右) ---------- */
+function figBeaker(){
+ var s='',al=[],k,i;
+ for(k=0;k<4;k++){
+  var ox=3+k*84.5,hN=Math.max(0,2-k),nN=k,oN=k===3?1:0,cx=[ox+21,ox+59];
+  s+='<path d="M'+n(ox)+',32 V140 Q'+n(ox)+',150 '+n(ox+10)+',150 H'+n(ox+70)+' Q'+n(ox+80)+',150 '+n(ox+80)+',140 V32 Z" fill="#e3edf8" stroke="none"/>'+
+   '<path d="M'+n(ox)+',24 V140 Q'+n(ox)+',150 '+n(ox+10)+',150 H'+n(ox+70)+' Q'+n(ox+80)+',150 '+n(ox+80)+',140 V24" fill="none" stroke="'+BOX+'" stroke-width="1.5"/>'+
+   T(ox+40,16,13,k+"回目","b","middle");
+  for(i=0;i<hN;i++)s+=ibox(cx[i],38,34,"H⁺","m");
+  for(i=0;i<2;i++)s+=ibox(cx[i],65,34,"Cl⁻","v");
+  for(i=0;i<nN;i++)s+=ibox(cx[i===2?0:i],i===2?119:92,34,"Na⁺","m");
+  if(oN)s+=ibox(cx[1],119,34,"OH⁻","v");
+  if(k===2)s+=T(ox+40,170,13,"中性","b","middle");
+  al.push(k+"回目"+(k===2?"(中性)":"")+"は、H⁺"+hN+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
+ return '<div class="fig"><svg viewBox="0 0 340 176" role="img" aria-label="塩酸にH⁺とCl⁻が2個ずつ入ったビーカーに、Na⁺とOH⁻を1個ずつ加えていく図。'+al.join('。')+'">'+s+'</svg></div>'}
+var SOLG=figG(true)+figBeaker()+SM+'※ 加えた'+B('OH⁻')+'は、'+R('H⁺')+'と結びついて水になります。</p>';
 function gq(lab,k,ans){return {label:'<b class="'+k+'">'+lab[0]+'</b>',type:"choice",choices:["ア","イ","ウ","エ"],accept:[ans]}}
 
 window.UNIT={
