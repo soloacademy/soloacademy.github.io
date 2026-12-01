@@ -30,18 +30,22 @@ var H='<span class="m">H</span>',NA='<span class="v">Na</span>';
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var NW=function(t){return '<span style="white-space:nowrap">'+t+'</span>'};
 function nm(x){return '<span style="font-size:.7rem;margin-left:.15rem">('+x+')</span>'}
-function it(f,name,desc){return '<div><b style="font-size:.95rem">'+f+'</b>'+nm(name)+'<br><span style="font-size:.8rem;color:var(--muted)">'+desc+'</span></div>'}
-var AR='<div style="color:var(--muted);line-height:1.4">↓</div>';
+function it(f,name,desc){return '<div><b style="font-size:.95rem">'+f+'</b>'+nm(name)+(desc?'<br><span style="font-size:.8rem;color:var(--muted)">'+desc+'</span>':'')+'</div>'}
+function ar(d){return '<div style="display:grid;grid-template-columns:auto 1fr;column-gap:.4rem;align-items:baseline;line-height:1.5;color:var(--muted)"><span>↓</span><span style="font-size:.8rem">'+d+'</span></div>'}
+function rw(f,name,rule){return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.9rem"><span style="white-space:nowrap"><b style="font-size:.95rem">'+f+'</b>'+nm(name)+'</span><span style="white-space:nowrap;font-size:.8rem;color:var(--muted)">'+rule+'</span></div>'}
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 var CHAIN='<div style="line-height:1.6;margin:.2rem 0 .6rem">'+
- it('<span class="m">H₂</span>CO₃','炭酸','水(H₂O)に二酸化炭素(CO₂)が'+NW('溶けたもの'))+AR+
- it(NA+H+'CO₃','炭酸水素ナトリウム','1個の'+H+'(+)が、'+NA+'(+)に'+NW('置きかわった'))+AR+
- it('<span class="v">Na₂</span>CO₃','炭酸ナトリウム','さらに残りの'+H+'(+)が、'+NA+'(+)に'+NW('置きかわった'))+'</div>';
+ '<div style="font-size:.8rem;color:var(--muted)">水(H₂O)に二酸化炭素(CO₂)が'+NW('溶けたもの')+'</div>'+ar('')+
+ it('<span class="m">H₂</span>CO₃','炭酸')+
+ ar('1個の'+H+'(+)が、'+NA+'(+)に'+NW('置きかわると'))+
+ it(NA+H+'CO₃','炭酸水素ナトリウム')+
+ ar('さらに残りの'+H+'(+)が、'+NA+'(+)に'+NW('置きかわると'))+
+ it('<span class="v">Na₂</span>CO₃','炭酸ナトリウム')+'</div>';
 var OTHER='<div style="display:grid;grid-template-columns:1fr;row-gap:.6rem;margin:0 0 1rem;line-height:1.6">'+
- it('H₂SO₄','硫酸','例 BaSO₄(硫酸バリウム)<br>例 CaSO₄(硫酸カルシウム)')+it('HNO₃','硝酸','例 AgNO₃(硝酸銀)')+it('NaOH','水酸化ナトリウム','例 KOH(水酸化カリウム)')+'</div>';
+ rw('H₂SO₄','硫酸','〇〇SO₄(硫酸〇〇)')+rw('HNO₃','硝酸','〇〇NO₃(硝酸〇〇)')+rw('NaOH','水酸化ナトリウム','〇〇OH(水酸化〇〇)')+'</div>';
 
-var POINT=hdg('炭酸',true)+CHAIN+hdg('そのほかの化合物')+OTHER+
+var POINT=hdg('炭酸由来の化合物',true)+CHAIN+hdg('そのほかの化合物')+OTHER+
  SM+'※ 原子のまとまり(OH・SO₄など)が<br>2個以上のときは、( )をつけて<br>Ca(OH)₂ のように書きます。</p>';
 
 var ANSW='<p>炭酸の'+H+'が、1個ずつ'+NA+'に置きかわります。</p>'+flow(false);
