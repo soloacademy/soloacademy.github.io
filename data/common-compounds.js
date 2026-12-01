@@ -39,11 +39,15 @@ var CHAIN='<div style="'+GRID+'row-gap:.1rem;line-height:1.5;margin:.2rem 0 .6re
  rf('<span class="m">H₂</span>CO₃','炭酸','水(H₂O)に二酸化炭素(CO₂)が'+NW('溶けたもの'))+AR+
  rf(NA+H+'CO₃','炭酸水素ナトリウム','1個の'+H+'(+)が、'+NA+'(+)に'+NW('置きかわった'))+AR+
  rf('<span class="v">Na₂</span>CO₃','炭酸ナトリウム','さらに残りの'+H+'(+)が、'+NA+'(+)に'+NW('置きかわった'))+'</div>';
-var OTHER='<div style="'+GRID+'margin:.5rem 0 1rem">'+
- rf('H₂SO₄','硫酸','~SO₄(硫酸~)')+rf('HNO₃','硝酸','~NO₃(硝酸~)')+rf('NaOH','水酸化ナトリウム','~OH(水酸化~)')+'</div>';
+function bl(t){return '<span class="v">'+t+'</span>'}
+function ot(f,name){return '<div><b style="font-size:.95rem">'+f+'</b>'+nm(name)+'</div>'}
+var OTHER='<div style="display:grid;grid-template-columns:1fr;row-gap:.6rem;margin:.5rem 0 1rem;line-height:1.6">'+
+ ot('H₂'+bl('SO₄'),'<span class="v">硫酸</span>')+
+ ot('H'+bl('NO₃'),'<span class="v">硝酸</span>')+
+ ot('Na'+bl('OH'),'<span class="v">水酸化</span>ナトリウム')+'</div>';
 
 var POINT=hdg('炭酸由来の化合物',true)+CHAIN+hdg('その他の化合物')+OTHER+
- SM+'※ 原子のまとまり(OH・SO₄など)が<br>2個以上のときは、( )をつけて<br>Ca(OH)₂ のように書きます。</p>';
+ SM+'※ 原子のまとまりが2個以上のときは、<br>( )をつけて Ca(OH)₂ のように書きます。</p>';
 
 var ANSW='<p>炭酸の'+H+'が、1個ずつ'+NA+'に置きかわります。</p>'+flow(false);
 
