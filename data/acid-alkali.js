@@ -88,19 +88,19 @@ var GL=[["ア","Na⁺","k",[[0,0],[3,3]],"0から増え続ける"],
  ["ウ","Cl⁻","k",[[0,2],[3,2]],"変わらない"],
  ["エ","H⁺","m",[[0,2],[2,0],[3,0]],"減って、中性で0になる"]];
 function gp(ox,oy,g,named){
- var X0=ox+24,XW=120,BASE=oy+100,c=named?(g[2]==="m"?RD:g[2]==="v"?BL:"#26303b"):"#26303b";
+ var X0=ox+34,XW=120,BASE=oy+100,c=named?(g[2]==="m"?RD:g[2]==="v"?BL:"#26303b"):"#26303b";
  function px(x){return X0+x*XW/3}
  function py(y){return BASE-y*27}
- return T(ox+4,oy+14,14,g[0],"b")+T(X0-8,py(2)+4.5,13,"2","g","end")+'<line x1="'+(X0-4)+'" y1="'+py(2)+'" x2="'+X0+'" y2="'+py(2)+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+T(px(2),BASE+17,13,"2回目","g","middle")+(named?T(ox+24,oy+14,14,g[1],g[2]+" b"):"")+
+ return T(ox+4,oy+14,14,g[0],"b")+(named?T(X0-8,py(2)+4.5,13,"2個","g","end")+'<line x1="'+(X0-4)+'" y1="'+py(2)+'" x2="'+X0+'" y2="'+py(2)+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+T(px(2),BASE+17,13,"2回目","g","middle"):"")+(named?T(ox+24,oy+14,14,g[1],g[2]+" b"):"")+
   '<line x1="'+n(px(2))+'" y1="'+(oy+20)+'" x2="'+n(px(2))+'" y2="'+BASE+'" stroke="'+BOX+'" stroke-width="1.2" stroke-dasharray="3 3"/>'+
   '<line x1="'+X0+'" y1="'+(oy+18)+'" x2="'+X0+'" y2="'+BASE+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+
   '<line x1="'+X0+'" y1="'+BASE+'" x2="'+(X0+XW+6)+'" y2="'+BASE+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+
   '<polyline points="'+g[3].map(function(q){return n(px(q[0]))+","+n(py(q[1]))}).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'}
 function figG(named){
  var s='',al=[];
- GL.forEach(function(g,i){s+=gp((i%2)*176,Math.floor(i/2)*130,g,named);al.push(g[0]+(named?"は、"+g[1]+"。":"は、")+g[4])});
- return '<div class="fig"><svg viewBox="0 0 340 252" role="img" aria-label="塩酸に水酸化ナトリウム水溶液を加えたときの、イオンの数の変化を表すグラフ4つ。横軸は加えた回数、縦軸はイオンの数。縦軸の目盛は2、横軸の目盛は2回目で、点線は中性。'+al.join('。')+'">'+s+'</svg></div>'}
-var QG='<p>塩酸に水酸化ナトリウム水溶液を同じ量ずつ加えていきます。次のイオンの数の変化を表すグラフを、ア〜エから選びなさい。</p>'+figG(false)+SM+'※ 横は加えた回数、縦はイオンの数です。点線は中性です。</p>';
+ GL.forEach(function(g,i){s+=gp((i%2)*176,Math.floor(i/2)*(named?130:118),g,named);al.push(g[0]+(named?"は、"+g[1]+"。":"は、")+g[4])});
+ return '<div class="fig"><svg viewBox="0 0 340 '+(named?252:222)+'" role="img" aria-label="塩酸に水酸化ナトリウム水溶液を加えたときの、イオンの数の変化を表すグラフ4つ。横軸は加えた'+(named?"回数":"量")+'、縦軸はイオンの数。'+(named?"縦軸の目盛は2個、横軸の目盛は2回目で、":"")+'点線は中性。'+al.join('。')+'">'+s+'</svg></div>'}
+var QG='<p>塩酸に水酸化ナトリウム水溶液を加えていきます。次のイオンの数の変化を表すグラフを、ア〜エから選びなさい。</p>'+figG(false)+SM+'※ 横は加えた量、縦はイオンの数です。点線は中性です。</p>';
 /* ---------- 解答の図：ビーカーに、H⁺とCl⁻を2個ずつ。Na⁺とOH⁻を1個ずつ加えていく(0〜3回目。2回目が中性)。場所は固定：H⁺(1段目)、Cl⁻(2段目)、Na⁺(3段目と4段目の左)、OH⁻(4段目の右) ---------- */
 function ib(cx,y,txt,k){var c=k==="m"?RD:k==="v"?BL:k==="w"?"url(#hw2)":BOX;
  return '<rect x="'+n(cx-26)+'" y="'+y+'" width="52" height="24" rx="7" fill="#fff" stroke="'+c+'" stroke-width="1.4"/>'+T(cx,y+17.5,14,txt,(k==="x"||k==="w"?"":k+" ")+"b","middle")}
