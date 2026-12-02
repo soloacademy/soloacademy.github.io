@@ -20,12 +20,12 @@ function box(h){return '<div class="formula" style="white-space:normal;padding:.
 /* ---------- 酸とアルカリ：電離の式7つ ---------- */
 var EQAA=box(
  lb('酸')+
- eqr([["HCl"+nm("塩化水素"),"→"],[R("H⁺")+nm("水素イオン"),"+"],[B("Cl⁻")+nm("塩化物イオン")]])+
- eqr([["H₂SO₄"+nm("硫酸"),"→"],["2"+R("H⁺")+nm("水素イオン"),"+"],[Q("SO₄²⁻")+nm("硫酸イオン")]])+
- eqr([["HNO₃"+nm("硝酸"),"→"],[R("H⁺")+nm("水素イオン"),"+"],[Q("NO₃⁻")+nm("硝酸イオン")]],true)+
+ eqr([["HCl"+nm("塩化水素"),"→"],[R("H⁺")+nm("水素イオン"),"+"],["Cl⁻"+nm("塩化物イオン")]])+
+ eqr([["H₂SO₄"+nm("硫酸"),"→"],["2"+R("H⁺")+nm("水素イオン"),"+"],["SO₄²⁻"+nm("硫酸イオン")]])+
+ eqr([["HNO₃"+nm("硝酸"),"→"],[R("H⁺")+nm("水素イオン"),"+"],["NO₃⁻"+nm("硝酸イオン")]],true)+
  lb('アルカリ',true)+
- eqr([["NaOH"+nm("水酸化ナトリウム"),"→"],[R("Na⁺")+nm("ナトリウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]])+
- eqr([["NH₃"+nm("アンモニア"),"+"],["H₂O","→"],[Pc("NH₄⁺")+nm("アンモニウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]],true));
+ eqr([["NaOH"+nm("水酸化ナトリウム"),"→"],["Na⁺"+nm("ナトリウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]])+
+ eqr([["NH₃"+nm("アンモニア"),"+"],["H₂O","→"],["NH₄⁺"+nm("アンモニウムイオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン")]],true));
 
 /* ---------- 塩：酸の陰イオン(青)＋アルカリの陽イオン(赤)→塩(黒) ---------- */
 var EQSALT=box(
@@ -83,12 +83,12 @@ function parts(a){return a.map(function(e){return {label:e.k,text:'<b>'+e.name+'
 function sol(a){return a.map(function(e){return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'</p>'+eqr(e.s,true)}).join('')}
 
 /* ---------- イオンの数の変化：塩酸に水酸化ナトリウム水溶液を加える。グラフ4つ(ア〜エ)を2列2段。x＝加えた量(中性が1)、y＝イオンの数(最初のH⁺が1) ---------- */
-var GL=[["ア","Na⁺","m",[[0,0],[1.5,1.5]],"0から増え続ける"],
+var GL=[["ア","Na⁺","k",[[0,0],[1.5,1.5]],"0から増え続ける"],
  ["イ","OH⁻","v",[[0,0],[1,0],[1.5,0.5]],"中性まで0で、そのあと増える"],
- ["ウ","Cl⁻","v",[[0,1],[1.5,1]],"変わらない"],
+ ["ウ","Cl⁻","k",[[0,1],[1.5,1]],"変わらない"],
  ["エ","H⁺","m",[[0,1],[1,0],[1.5,0]],"減って、中性で0になる"]];
 function gp(ox,oy,g,named){
- var X0=ox+24,XW=120,BASE=oy+100,c=named?(g[2]==="m"?RD:BL):"#26303b";
+ var X0=ox+24,XW=120,BASE=oy+100,c=named?(g[2]==="m"?RD:g[2]==="v"?BL:"#26303b"):"#26303b";
  function px(x){return X0+x*XW/1.5}
  function py(y){return BASE-y*54}
  return T(ox+4,oy+14,14,g[0],"b")+(named?T(ox+24,oy+14,14,g[1],g[2]+" b"):"")+
@@ -102,23 +102,23 @@ function figG(named){
  return '<div class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="塩酸に水酸化ナトリウム水溶液を加えたときの、イオンの数の変化を表すグラフ4つ。横軸は加えた量、縦軸はイオンの数。点線は中性。'+al.join('。')+'">'+s+'</svg></div>'}
 var QG='<p>塩酸に水酸化ナトリウム水溶液を加えていきます。次のイオンの数の変化を表すグラフを、ア〜エから選びなさい。</p>'+figG(false)+SM+'※ 横は加えた量、縦はイオンの数です。点線は中性です。</p>';
 /* ---------- 解答の図：ビーカーに、H⁺とCl⁻を2個ずつ。Na⁺とOH⁻を1個ずつ加えていく(0〜3回目。2回目が中性)。場所は固定：H⁺(1段目)、Cl⁻(2段目)、Na⁺(3段目と4段目の左)、OH⁻(4段目の右) ---------- */
-function ib(cx,y,txt,k){var c=k==="m"?RD:k==="v"?BL:BOX;
- return '<rect x="'+n(cx-26)+'" y="'+y+'" width="52" height="24" rx="7" fill="#fff" stroke="'+c+'" stroke-width="1.4"/>'+T(cx,y+17.5,14,txt,(k==="x"?"":k+" ")+"b","middle")}
+function ib(cx,y,txt,k){var c=k==="m"?RD:k==="v"?BL:k==="w"?"url(#hw2)":BOX;
+ return '<rect x="'+n(cx-26)+'" y="'+y+'" width="52" height="24" rx="7" fill="#fff" stroke="'+c+'" stroke-width="1.4"/>'+T(cx,y+17.5,14,txt,(k==="x"||k==="w"?"":k+" ")+"b","middle")}
 function harr(x1,x2,y){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#26303b" stroke-width="2"/><path d="M'+(x2-8)+','+(y-6)+' L'+x2+','+y+' L'+(x2-8)+','+(y+6)+'" fill="none" stroke="#26303b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'}
 function figBeaker(){
- var s='',al=[],k,i,OY=206;
+ var s='<defs><linearGradient id="hw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="'+RD+'"/><stop offset="0.5" stop-color="'+BL+'"/></linearGradient></defs>',al=[],k,i,OY=206,WC=["#fdf5c8","#fdf5c8","#dff2db","#dce9f8"],TT=["(酸性)","(酸性)","(中性)","(アルカリ性)"];
  for(k=0;k<4;k++){
   var ox=k%2?206:6,oy=k<2?0:OY,hN=Math.max(0,2-k),nN=k,oN=k===3?1:0,wN=Math.min(2,k),cx=[ox+34,ox+94];
   function ry(r){return oy+38+r*30}
-  s+='<path d="M'+ox+','+(oy+32)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+32)+' Z" fill="#e3edf8" stroke="none"/>'+
+  s+='<path d="M'+ox+','+(oy+32)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+32)+' Z" fill="'+WC[k]+'" stroke="none"/>'+
    '<path d="M'+ox+','+(oy+24)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+24)+'" fill="none" stroke="'+BOX+'" stroke-width="1.8"/>'+
-   T(ox+64,oy+16,14,k+"回目"+(k===2?"(中性)":""),"b","middle");
+   T(ox+64,oy+16,14,k+"回目"+TT[k],"b","middle");
   for(i=0;i<hN;i++)s+=ib(cx[i],ry(0),"H⁺","m");
-  for(i=hN;i<hN+wN&&i<2;i++)s+=ib(cx[i],ry(0),"H₂O","x");
-  for(i=0;i<2;i++)s+=ib(cx[i],ry(1),"Cl⁻","v");
-  for(i=0;i<nN;i++)s+=ib(cx[i===2?0:i],ry(i===2?3:2),"Na⁺","m");
+  for(i=hN;i<hN+wN&&i<2;i++)s+=ib(cx[i],ry(0),"H₂O","w");
+  for(i=0;i<2;i++)s+=ib(cx[i],ry(1),"Cl⁻","x");
+  for(i=0;i<nN;i++)s+=ib(cx[i===2?0:i],ry(i===2?3:2),"Na⁺","x");
   if(oN)s+=ib(cx[1],ry(3),"OH⁻","v");
-  al.push(k+"回目"+(k===2?"(中性)":"")+"は、H⁺"+hN+"個、H₂O"+wN+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
+  al.push(k+"回目"+TT[k]+"は、H⁺"+hN+"個、H₂O"+wN+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
  /* 矢印：NaOH水溶液を加える。0→1、2→3は横の矢印、1→2は下に折れる矢印 */
  s+=harr(144,196,96)+T(170,88,14,"NaOH","g","middle")+
   harr(144,196,OY+96)+T(170,OY+88,14,"NaOH","g","middle")+
@@ -126,8 +126,8 @@ function figBeaker(){
   '<path d="M62,'+(OY-12)+' L70,'+(OY-4)+' L78,'+(OY-12)+'" fill="none" stroke="#26303b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
   T(170,182,14,"NaOH","g","middle");
  return '<div class="fig"><svg viewBox="0 0 340 '+(OY+170)+'" role="img" aria-label="塩酸にH⁺とCl⁻が2個ずつ入ったビーカーに、NaOHを加えて、Na⁺とOH⁻を1個ずつ加えていく図。0回目、1回目、2回目、3回目の順に、矢印でつながっている。'+al.join('。')+'">'+s+'</svg></div>'}
-var SOLG=figG(true)+figBeaker()+SM+'※ 加えた'+B('OH⁻')+'は、'+R('H⁺')+'と結びついて水になります。</p>';
-function gq(lab,k,ans){return {label:'<b class="'+k+'">'+lab[0]+'</b>',type:"choice",choices:["ア","イ","ウ","エ"],accept:[ans]}}
+var SOLG=figG(true)+figBeaker()+SM+'※ 赤と青の枠の H₂O は、'+R('H⁺')+'と'+B('OH⁻')+'が結びついてできた水です。</p>';
+function gq(lab,k,ans){return {label:'<b'+(k?' class="'+k+'"':'')+'>'+lab[0]+'</b>',type:"choice",choices:["ア","イ","ウ","エ"],accept:[ans]}}
 
 window.UNIT={
 no:"3-4",title:"酸とアルカリ",
@@ -136,7 +136,7 @@ sections:[
 {type:"problem",title:"問題",body:'<p>次の中和の化学反応式を書きなさい。</p>'+HOW,parts:parts(E1)},
 {type:"answer",html:sol(E1)},
 {type:"problem",title:"補充問題",body:QG,
- parts:[gq(["Cl⁻","塩化物イオン"],"v","ウ"),gq(["Na⁺","ナトリウムイオン"],"m","ア"),gq(["H⁺","水素イオン"],"m","エ"),gq(["OH⁻","水酸化物イオン"],"v","イ")],
+ parts:[gq(["Cl⁻","塩化物イオン"],"","ウ"),gq(["Na⁺","ナトリウムイオン"],"","ア"),gq(["H⁺","水素イオン"],"m","エ"),gq(["OH⁻","水酸化物イオン"],"v","イ")],
  solution:SOLG}
 ]};
 })();
