@@ -30,9 +30,9 @@ var EQAA=box(
 /* ---------- 塩：酸の陰イオン(青)＋アルカリの陽イオン(赤)→塩(黒) ---------- */
 var EQSALT=box(
  lb('水に溶けやすい塩(電離している)')+
- eqr([[B("Cl⁻"),"+"],[R("Na⁺"),"→"],["NaCl"+nm("塩化ナトリウム")]])+
+ eqr([["Cl⁻","+"],["Na⁺","→"],["NaCl"+nm("塩化ナトリウム")]])+
  lb('水に溶けにくい塩(沈殿ができる)',true)+
- eqr([[Q("SO₄²⁻"),"+"],[R("Ba²⁺"),"→"],["BaSO₄"+nm("硫酸バリウム")]],true));
+ eqr([["SO₄²⁻","+"],["Ba²⁺","→"],["BaSO₄"+nm("硫酸バリウム")]],true));
 
 /* ---------- 中和 ---------- */
 var EQNEUT=box(eqr([[R("H⁺")+nm("水素イオン"),"+"],[Q("OH⁻")+nm("水酸化物イオン"),"→"],["H₂O"+nm("水")]],true));
@@ -45,7 +45,7 @@ function figNeut(){
  var C=[38,119,208,285],ys=[36,62,88],
   H=[["H₂SO₄","硫酸"],["Ba(OH)₂","水酸化バリウム"],["2H₂O","水"],["BaSO₄","硫酸バリウム"]],
   OP=[[68,"+"],[174,"→"],[238,"+"]],
-  G=[[["H⁺","m"],["H⁺","m"],["SO₄²⁻","v"]],[["OH⁻","v"],["OH⁻","v"],["Ba²⁺","m"]],[["H₂O","x"],["H₂O","x"],null],[null,null,["BaSO₄","x"]]],
+  G=[[["H⁺","m"],["H⁺","m"],["SO₄²⁻","x"]],[["OH⁻","v"],["OH⁻","v"],["Ba²⁺","x"]],[["H₂O","x"],["H₂O","x"],null],[null,null,["BaSO₄","x"]]],
   W={"SO₄²⁻":48,"BaSO₄":58,"Ba²⁺":44},
   s='';
  H.forEach(function(h,i){s+=T(C[i],16,14,h[0],"","middle")+T(C[i],30,12,"("+h[1]+")","g","middle")});
@@ -63,7 +63,7 @@ var POINT=hdg('酸とアルカリ',true)+
  hdg('中和')+
  '<p>酸の<b class="m">H⁺</b>と、アルカリの<b class="v">OH⁻</b>が結びついて、水ができる反応を、<b>中和</b>といいます。</p>'+EQNEUT+
  hdg('塩')+
- '<p>酸の<span class="v">陰イオン</span>と、アルカリの<span class="m">陽イオン</span>が結びついてできる物質を、<b>塩</b>といいます。</p>'+EQSALT+
+ '<p>酸の陰イオンと、アルカリの陽イオンが結びついてできる物質を、<b><ruby>塩<rt style="font-size:.75rem">えん</rt></ruby></b>といいます。</p>'+EQSALT+
  figNeut();
 
 /* ---------- 問題・補充問題 ---------- */
@@ -106,11 +106,11 @@ function ib(cx,y,txt,k){var c=k==="m"?RD:k==="v"?BL:k==="w"?"url(#hw2)":BOX;
  return '<rect x="'+n(cx-26)+'" y="'+y+'" width="52" height="24" rx="7" fill="#fff" stroke="'+c+'" stroke-width="1.4"/>'+T(cx,y+17.5,14,txt,(k==="x"||k==="w"?"":k+" ")+"b","middle")}
 function harr(x1,x2,y){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#26303b" stroke-width="2"/><path d="M'+(x2-8)+','+(y-6)+' L'+x2+','+y+' L'+(x2-8)+','+(y+6)+'" fill="none" stroke="#26303b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'}
 function figBeaker(){
- var s='<defs><linearGradient id="hw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="'+RD+'"/><stop offset="0.5" stop-color="'+BL+'"/></linearGradient></defs>',al=[],k,i,OY=206,WC=["#fdf5c8","#fdf5c8","#dff2db","#dce9f8"],TT=["(酸性)","(酸性)","(中性)","(アルカリ性)"];
+ var s='<defs><linearGradient id="hw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="'+RD+'"/><stop offset="0.5" stop-color="'+BL+'"/></linearGradient></defs>',al=[],k,i,OY=206,TT=["(酸性)","(酸性)","(中性)","(アルカリ性)"];
  for(k=0;k<4;k++){
   var ox=k%2?206:6,oy=k<2?0:OY,hN=Math.max(0,2-k),nN=k,oN=k===3?1:0,wN=Math.min(2,k),cx=[ox+34,ox+94];
   function ry(r){return oy+38+r*30}
-  s+='<path d="M'+ox+','+(oy+32)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+32)+' Z" fill="'+WC[k]+'" stroke="none"/>'+
+  s+='<path d="M'+ox+','+(oy+32)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+32)+' Z" fill="#e3edf8" stroke="none"/>'+
    '<path d="M'+ox+','+(oy+24)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+24)+'" fill="none" stroke="'+BOX+'" stroke-width="1.8"/>'+
    T(ox+64,oy+16,14,k+"回目"+TT[k],"b","middle");
   for(i=0;i<hN;i++)s+=ib(cx[i],ry(0),"H⁺","m");
@@ -120,13 +120,13 @@ function figBeaker(){
   if(oN)s+=ib(cx[1],ry(3),"OH⁻","v");
   al.push(k+"回目"+TT[k]+"は、H⁺"+hN+"個、H₂O"+wN+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
  /* 矢印：NaOH水溶液を加える。0→1、2→3は横の矢印、1→2は下に折れる矢印 */
- s+=harr(144,196,96)+T(170,88,14,"NaOH","g","middle")+
-  harr(144,196,OY+96)+T(170,OY+88,14,"NaOH","g","middle")+
+ s+=harr(144,196,96)+T(170,88,14,'Na<tspan class="v">OH</tspan>',"g","middle")+
+  harr(144,196,OY+96)+T(170,OY+88,14,'Na<tspan class="v">OH</tspan>',"g","middle")+
   '<path d="M270,168 V188 H70 V'+(OY-4)+'" fill="none" stroke="#26303b" stroke-width="2" stroke-linejoin="round"/>'+
   '<path d="M62,'+(OY-12)+' L70,'+(OY-4)+' L78,'+(OY-12)+'" fill="none" stroke="#26303b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
-  T(170,182,14,"NaOH","g","middle");
+  T(170,182,14,'Na<tspan class="v">OH</tspan>',"g","middle");
  return '<div class="fig"><svg viewBox="0 0 340 '+(OY+170)+'" role="img" aria-label="塩酸にH⁺とCl⁻が2個ずつ入ったビーカーに、NaOHを加えて、Na⁺とOH⁻を1個ずつ加えていく図。0回目、1回目、2回目、3回目の順に、矢印でつながっている。'+al.join('。')+'">'+s+'</svg></div>'}
-var SOLG=figG(true)+figBeaker()+SM+'※ 赤と青の枠の H₂O は、'+R('H⁺')+'と'+B('OH⁻')+'が結びついてできた水です。</p>';
+var SOLG=figBeaker()+SM+'※ 赤と青の枠の H₂O は、'+R('H⁺')+'と'+B('OH⁻')+'が結びついてできた水です。</p>'+figG(true);
 function gq(lab,k,ans){return {label:'<b'+(k?' class="'+k+'"':'')+'>'+lab[0]+'</b>',type:"choice",choices:["ア","イ","ウ","エ"],accept:[ans]}}
 
 window.UNIT={
