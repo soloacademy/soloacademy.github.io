@@ -83,42 +83,42 @@ function parts(a){return a.map(function(e){return {label:e.k,text:'<b>'+e.name+'
 function sol(a){return a.map(function(e){return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'</p>'+eqr(e.s,true)}).join('')}
 
 /* ---------- イオンの数の変化：塩酸に水酸化ナトリウム水溶液を加える。グラフ4つ(ア〜エ)を2列2段。x＝加えた量(中性が1)、y＝イオンの数(最初のH⁺が1) ---------- */
-var GL=[["ア","Na⁺","k",[[0,0],[1.5,1.5]],"0から増え続ける"],
- ["イ","OH⁻","v",[[0,0],[1,0],[1.5,0.5]],"中性まで0で、そのあと増える"],
- ["ウ","Cl⁻","k",[[0,1],[1.5,1]],"変わらない"],
- ["エ","H⁺","m",[[0,1],[1,0],[1.5,0]],"減って、中性で0になる"]];
+var GL=[["ア","Na⁺","k",[[0,0],[3,3]],"0から増え続ける"],
+ ["イ","OH⁻","v",[[0,0],[2,0],[3,1]],"中性まで0で、そのあと増える"],
+ ["ウ","Cl⁻","k",[[0,2],[3,2]],"変わらない"],
+ ["エ","H⁺","m",[[0,2],[2,0],[3,0]],"減って、中性で0になる"]];
 function gp(ox,oy,g,named){
  var X0=ox+24,XW=120,BASE=oy+100,c=named?(g[2]==="m"?RD:g[2]==="v"?BL:"#26303b"):"#26303b";
- function px(x){return X0+x*XW/1.5}
- function py(y){return BASE-y*54}
- return T(ox+4,oy+14,14,g[0],"b")+(named?T(ox+24,oy+14,14,g[1],g[2]+" b"):"")+
-  '<line x1="'+n(px(1))+'" y1="'+(oy+20)+'" x2="'+n(px(1))+'" y2="'+BASE+'" stroke="'+BOX+'" stroke-width="1.2" stroke-dasharray="3 3"/>'+
+ function px(x){return X0+x*XW/3}
+ function py(y){return BASE-y*27}
+ return T(ox+4,oy+14,14,g[0],"b")+T(X0-8,py(2)+4.5,13,"2","g","end")+'<line x1="'+(X0-4)+'" y1="'+py(2)+'" x2="'+X0+'" y2="'+py(2)+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+T(px(2),BASE+17,13,"2回目","g","middle")+(named?T(ox+24,oy+14,14,g[1],g[2]+" b"):"")+
+  '<line x1="'+n(px(2))+'" y1="'+(oy+20)+'" x2="'+n(px(2))+'" y2="'+BASE+'" stroke="'+BOX+'" stroke-width="1.2" stroke-dasharray="3 3"/>'+
   '<line x1="'+X0+'" y1="'+(oy+18)+'" x2="'+X0+'" y2="'+BASE+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+
   '<line x1="'+X0+'" y1="'+BASE+'" x2="'+(X0+XW+6)+'" y2="'+BASE+'" stroke="'+MUTED+'" stroke-width="1.2"/>'+
   '<polyline points="'+g[3].map(function(q){return n(px(q[0]))+","+n(py(q[1]))}).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'}
 function figG(named){
  var s='',al=[];
- GL.forEach(function(g,i){s+=gp((i%2)*176,Math.floor(i/2)*118,g,named);al.push(g[0]+(named?"は、"+g[1]+"。":"は、")+g[4])});
- return '<div class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="塩酸に水酸化ナトリウム水溶液を加えたときの、イオンの数の変化を表すグラフ4つ。横軸は加えた量、縦軸はイオンの数。点線は中性。'+al.join('。')+'">'+s+'</svg></div>'}
-var QG='<p>塩酸に水酸化ナトリウム水溶液を加えていきます。次のイオンの数の変化を表すグラフを、ア〜エから選びなさい。</p>'+figG(false)+SM+'※ 横は加えた量、縦はイオンの数です。点線は中性です。</p>';
+ GL.forEach(function(g,i){s+=gp((i%2)*176,Math.floor(i/2)*130,g,named);al.push(g[0]+(named?"は、"+g[1]+"。":"は、")+g[4])});
+ return '<div class="fig"><svg viewBox="0 0 340 252" role="img" aria-label="塩酸に水酸化ナトリウム水溶液を加えたときの、イオンの数の変化を表すグラフ4つ。横軸は加えた回数、縦軸はイオンの数。縦軸の目盛は2、横軸の目盛は2回目で、点線は中性。'+al.join('。')+'">'+s+'</svg></div>'}
+var QG='<p>塩酸に水酸化ナトリウム水溶液を同じ量ずつ加えていきます。次のイオンの数の変化を表すグラフを、ア〜エから選びなさい。</p>'+figG(false)+SM+'※ 横は加えた回数、縦はイオンの数です。点線は中性です。</p>';
 /* ---------- 解答の図：ビーカーに、H⁺とCl⁻を2個ずつ。Na⁺とOH⁻を1個ずつ加えていく(0〜3回目。2回目が中性)。場所は固定：H⁺(1段目)、Cl⁻(2段目)、Na⁺(3段目と4段目の左)、OH⁻(4段目の右) ---------- */
 function ib(cx,y,txt,k){var c=k==="m"?RD:k==="v"?BL:k==="w"?"url(#hw2)":BOX;
  return '<rect x="'+n(cx-26)+'" y="'+y+'" width="52" height="24" rx="7" fill="#fff" stroke="'+c+'" stroke-width="1.4"/>'+T(cx,y+17.5,14,txt,(k==="x"||k==="w"?"":k+" ")+"b","middle")}
 function harr(x1,x2,y){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#26303b" stroke-width="2"/><path d="M'+(x2-8)+','+(y-6)+' L'+x2+','+y+' L'+(x2-8)+','+(y+6)+'" fill="none" stroke="#26303b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'}
 function figBeaker(){
- var s='<defs><linearGradient id="hw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="'+RD+'"/><stop offset="0.5" stop-color="'+BL+'"/></linearGradient></defs>',al=[],k,i,OY=206,TT=["(酸性)","(酸性)","(中性)","(アルカリ性)"];
+ var s='<defs><linearGradient id="hw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="'+RD+'"/><stop offset="0.5" stop-color="'+BL+'"/></linearGradient></defs>',al=[],k,i,OY=206,WC=["#fdf5c8","#fdf5c8","#dff2db","#dce9f8"],TT=["(酸性)","(酸性)","(中性)","(アルカリ性)"],NMK=["最初","1回目","2回目","3回目"];
  for(k=0;k<4;k++){
   var ox=k%2?206:6,oy=k<2?0:OY,hN=Math.max(0,2-k),nN=k,oN=k===3?1:0,wN=Math.min(2,k),cx=[ox+34,ox+94];
   function ry(r){return oy+38+r*30}
-  s+='<path d="M'+ox+','+(oy+32)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+32)+' Z" fill="#e3edf8" stroke="none"/>'+
+  s+='<path d="M'+ox+','+(oy+32)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+32)+' Z" fill="'+WC[k]+'" stroke="none"/>'+
    '<path d="M'+ox+','+(oy+24)+' V'+(oy+148)+' Q'+ox+','+(oy+162)+' '+(ox+14)+','+(oy+162)+' H'+(ox+114)+' Q'+(ox+128)+','+(oy+162)+' '+(ox+128)+','+(oy+148)+' V'+(oy+24)+'" fill="none" stroke="'+BOX+'" stroke-width="1.8"/>'+
-   T(ox+64,oy+16,14,k+"回目"+TT[k],"b","middle");
+   T(ox+64,oy+16,14,NMK[k]+TT[k],"b","middle");
   for(i=0;i<hN;i++)s+=ib(cx[i],ry(0),"H⁺","m");
   for(i=hN;i<hN+wN&&i<2;i++)s+=ib(cx[i],ry(0),"H₂O","w");
   for(i=0;i<2;i++)s+=ib(cx[i],ry(1),"Cl⁻","x");
   for(i=0;i<nN;i++)s+=ib(cx[i===2?0:i],ry(i===2?3:2),"Na⁺","x");
   if(oN)s+=ib(cx[1],ry(3),"OH⁻","v");
-  al.push(k+"回目"+TT[k]+"は、H⁺"+hN+"個、H₂O"+wN+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
+  al.push(NMK[k]+TT[k]+"は、H⁺"+hN+"個、H₂O"+wN+"個、Cl⁻2個、Na⁺"+nN+"個、OH⁻"+oN+"個")}
  /* 矢印：NaOH水溶液を加える。0→1、2→3は横の矢印、1→2は下に折れる矢印 */
  s+=harr(144,196,96)+T(170,88,14,'Na<tspan class="v">OH</tspan>',"g","middle")+
   harr(144,196,OY+96)+T(170,OY+88,14,'Na<tspan class="v">OH</tspan>',"g","middle")+
