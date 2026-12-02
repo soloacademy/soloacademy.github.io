@@ -28,22 +28,23 @@ var T1='<div style="display:grid;grid-template-columns:max-content max-content m
  '<span style="'+HC+'">名前</span><span style="'+HC+'">元素記号</span><span style="'+HC+'">化学式</span>'+
  r3('水素','<b>H</b>','<b>H<span class="m">₂</span></b>')+
  r3('亜鉛','<b>Zn</b>','<b>Zn</b>')+'</div>';
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 var POINT=hdg('単体の化学式',true)+
- '<p>単体は、1種類の元素でできている物質です。</p>'+T1+
- '<p>単体の化学式では、非金属は分子をつくるので、<span class="m">2</span>がつきます。金属は、元素記号のままです。</p>'+
- fig(false)+SM+'※ 炭素(C)と硫黄(S)は非金属ですが、中学理科では単体で分子をつくらないと考えてかまいません。</p>'+
+ '<p>'+nw('単体は、')+nw('1種類の元素で')+nw('できている物質です。')+'</p>'+T1+
+ '<p>'+nw('単体の化学式では、')+nw('非金属は分子をつくるので、')+nw('<span class="m">2</span>がつきます。')+nw('金属は、')+nw('元素記号のままです。')+'</p>'+
+ fig(false)+SM+'※ '+nw('炭素(C)と硫黄(S)は')+nw('非金属ですが、')+nw('中学理科では、')+nw('単体で分子をつくらないと')+nw('考えてかまいません。')+'</p>'+
  hdg('金属の性質')+
- '<p>金属には、金属光沢、電気伝導性、熱伝導性、展性、延性があります。</p>';
+ '<p>'+nw('金属には、')+nw('金属光沢、')+nw('電気伝導性、')+nw('熱伝導性、')+nw('展性、')+nw('延性があります。')+'</p>';
 var ANS={};FM.forEach(function(a,g){a.forEach(function(f,i){ANS["k"+(g*6+i)]=f})});
 var CH=["Cu","H₂","Na","Cl₂","Zn","C","Mg","O₂","Ag","Al","N₂","K","Fe","S","Ca","Au","Ba","Hg"];
 window.UNIT={
 no:"2-1",title:"元素記号と化学式(単体)",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
-{type:"problem",title:"問題",body:'<p>次の単体の化学式を、下の語群から選んで、表の空欄に入れなさい。</p>',
+{type:"problem",title:"問題",body:'<p>'+nw('次の単体の化学式を、')+nw('下の語群から選んで、')+nw('表の空欄に')+nw('入れなさい。')+'</p>',
  parts:[{type:"tree",svg:fig(true),answers:ANS,choices:CH}]}
 ]};
 })();
