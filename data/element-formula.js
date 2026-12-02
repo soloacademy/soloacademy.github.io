@@ -44,7 +44,7 @@ window.UNIT={
 no:"2-1",title:"元素記号と化学式(単体)",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
-{type:"problem",title:"問題",body:'<p>'+nw('次の単体の化学式を、')+nw('下の語群から選んで、')+nw('表の空欄に')+nw('入れなさい。')+'</p>',
+{type:"problem",title:"問題",body:'<p>'+nw('次の単体の化学式を、')+nw('下の語群から選んで、')+nw('表の空欄に入れなさい。')+'</p>',
  parts:[{type:"tree",svg:fig(true),answers:ANS,choices:CH}]}
 ]};
 })();

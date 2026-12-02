@@ -44,14 +44,15 @@ var R2=[
 /* ---------- 厳選ポイント：名前の読み方(罫線なしの3行) ---------- */
 function rd(a,el,b){return '<div><b style="font-size:.95rem">'+PRE(a)+POST(b)+'</b><br><span style="font-size:.8rem;color:var(--muted)">'+PRE(el)+'が化合('+PRE(a)+')した'+POST(b)+'</span></div>'}
 var RD='<div class="rd" style="display:grid;grid-template-columns:1fr;row-gap:.6rem;margin:0 0 1rem;line-height:1.6">'+rd('酸化','酸素','銅')+rd('塩化','塩素','ナトリウム')+rd('硫化','硫黄','鉄')+'</div>';
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
-var POINT=hdg('化合物の名前',true)+'<p>化合物は、2種類以上の元素が結びついてできた物質です。</p>'+RD+
+var POINT=hdg('化合物の名前',true)+'<p>'+nw('化合物は、')+nw('2種類以上の元素が')+nw('結びついてできた')+nw('物質です。')+'</p>'+RD+
  hdg('化学式の書き方')+'<p>化学式は、<b>うしろ</b>から書きます。</p>'+figOrder()+
- SM+'※ 化学式に「2」がつく化合物は、<br>あとの単元で学びます。</p>';
+ SM+'※ '+nw('化学式に「2」がつく')+nw('化合物は、')+nw('あとの単元で学びます。')+'</p>';
 
-var QBODY='<p>次の化合物の化学式を、<span style="white-space:nowrap">選択肢から</span><span style="white-space:nowrap">選びなさい。</span></p>';
+var QBODY='<p>'+nw('次の化合物の化学式を、')+nw('選択肢から選びなさい。')+'</p>';
 var TIGHT='<style>.pick .pk-bt{gap:.4rem}.pick button.choice{padding:.1rem .55rem;min-width:2.6rem}</style>';
 var ANS=ansRows(R1);
 var SOL2=ansRows(R2);
