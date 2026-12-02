@@ -38,6 +38,7 @@ window.UNITS=[
   {id:"magnetism",grade:2,no:"2-18",title:"電流と磁界"},
   {id:"pressure",grade:2,no:"2-19",title:"圧力"},
   {id:"humidity",grade:2,no:"2-20",title:"湿度と露点"},
+  {id:"high-low",grade:2,no:"2-21",title:"高気圧と低気圧"},
   {id:"monatomic-ion",grade:3,no:"3-1",title:"イオン(単原子イオン)"},
   {id:"polyatomic-ion",grade:3,no:"3-2",title:"イオン(多原子イオン)"},
   {id:"electrolysis",grade:3,no:"3-3",title:"電気分解"},
