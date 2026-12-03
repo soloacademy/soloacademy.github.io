@@ -1,6 +1,8 @@
 (function(){
 var BOX="#b4bbc3";
 function n(v){return Math.round(v*10)/10}
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
+function nws(a){return a.map(nw).join(' ')}
 var E=["H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca"];
 /* マスの位置(行,列)：1行目はH(左)とHe(右はし)、2行目と3行目は8個、4行目はKとCa */
 function pos(z){if(z===1)return[0,0];if(z===2)return[0,7];if(z<=10)return[1,z-3];if(z<=18)return[2,z-11];return[3,z-19]}
@@ -47,8 +49,8 @@ var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 
 var POINT=hdg('周期表',true)+
- '<p>周期表は、元素を<b>原子番号</b>の小さい順に並べた表です。マスの左下の小さい数字が、原子番号です。</p>'+fig(false)+
- SM+'※ 縦の列は、性質が似ています。<br>この配置のまま覚えます。</p>'+
+ '<p>'+nws(['周期表は、','元素を','<b>原子番号</b>の','小さい順に','並べた表です。'])+' '+nws(['マスの左下の','小さい数字が、','原子番号です。'])+'</p>'+fig(false)+
+ SM+'※ '+nws(['縦の列は、','性質が似ています。'])+'<br>'+nws(['この配置のまま','覚えます。'])+'</p>'+
  hdg('覚え方')+GOHTML;
 
 var ANS={};E.forEach(function(f,i){ANS["e"+(i+1)]=f});
@@ -59,7 +61,7 @@ window.UNIT={
 no:"2-3",title:"周期表",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
-{type:"problem",title:"問題",body:'<p>原子番号1〜20の元素記号を、下の語群から選んで、周期表の空欄に入れなさい。</p>',
+{type:"problem",title:"問題",body:'<p>'+nws(['原子番号1〜20の','元素記号を、','下の語群から','選んで、','周期表の空欄に','入れなさい。'])+'</p>',
  parts:[{type:"tree",svg:fig(true),answers:ANS,choices:CH}]}
 ]};
 })();
