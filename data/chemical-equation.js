@@ -24,13 +24,13 @@ function col(t){var single=atomsOf(t[0]).length===1;
 function op(t){return '<span style="margin:0 .4rem">'+t+'</span>'}
 /* 式1行：mark＝①②③、L・R＝[化学式,係数]の並び、note＝係数を変えた理由(右に小さく)。
    「+」「→」は、すぐ前の化学式にくっつける。幅がたりないときは、化学式の間で折り返す */
-function items(L,R){var all=L.map(function(t,i){return [t,i<L.length-1?'+':'→']}).concat(R.map(function(t,i){return [t,i<R.length-1?'+':'']}));
- return all.map(function(x){return '<span style="display:inline-flex;align-items:flex-start">'+col(x[0])+(x[1]?op(x[1]):'')+'</span>'}).join('')}
-function eqLine(mark,L,R,note,top){
+function items(L,R,brk,ind){var all=L.map(function(t,i){return [t,i<L.length-1?'+':'→']}).concat(R.map(function(t,i){return [t,i<R.length-1?'+':'']}));
+ return all.map(function(x,i){return '<span style="display:inline-flex;align-items:flex-start">'+col(x[0])+(x[1]?op(x[1]):'')+'</span>'+(brk&&i===L.length-1?'<span style="flex:0 0 100%;height:0"></span>'+(ind?'<span style="flex:none;width:1.4rem"></span>':''):'')}).join('')}
+function eqLine(mark,L,R,note,top,brk){
  return '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:.6rem'+(top?';margin-top:.8rem':'')+'">'+
   '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:.4rem">'+
   (mark?'<span style="flex:none;width:1.4rem;font-size:.8rem;line-height:32px;'+MU+'">'+mark+'</span>':'')+
-  items(L,R)+'</div>'+
+  items(L,R,brk,!!mark)+'</div>'+
   '</div>'}
 
 /* ---------- 問題4問(分解)と補充4問(化合) ----------
@@ -53,7 +53,7 @@ var E1=[
  {k:"(4)",name:"炭酸水素ナトリウムの熱分解",desc:"炭酸水素ナトリウムを加熱すると、炭酸ナトリウムと二酸化炭素と水に分解する。",
   steps:[{L:[T("NaHCO₃")],R:[T("Na₂CO₃"),T("CO₂"),T("H₂O")]},
          {L:[T("NaHCO₃",2)],R:[T("Na₂CO₃"),T("CO₂"),T("H₂O")],n:"ナトリウム"}],
-  choices:["H₂CO₃","CO₂","NaOH","NaHCO₃","H₂O","Na₂CO₃"],at:"Na 2個＝2個、H 2個＝2個、C 2個＝2個、O 6個＝6個"}];
+  brk:true,choices:["H₂CO₃","CO₂","NaOH","NaHCO₃","H₂O","Na₂CO₃"],at:"Na 2個＝2個、H 2個＝2個、C 2個＝2個、O 6個＝6個"}];
 var E2=[
  {k:"(1)",name:"鉄が硫黄と結びつく化学変化",desc:"鉄と硫黄を混ぜて加熱すると、硫化鉄ができる。",
   steps:[{L:[T("Fe"),T("S")],R:[T("FeS")]}],
@@ -77,7 +77,7 @@ var MK=["①","②","③"];
 function ans(list){
  return list.map(function(e){
    return '<p style="margin:.9rem 0 .15rem">'+e.k+' '+e.name+'</p>'+
-    e.steps.map(function(s,i){return eqLine(e.steps.length>1?MK[i]:"",s.L,s.R,s.n,i>0)}).join('')}).join('')}
+    e.steps.map(function(s,i){return eqLine(e.steps.length>1?MK[i]:"",s.L,s.R,s.n,i>0,e.brk)}).join('')}).join('')}
 function parts(a){return a.map(function(e){var z=e.steps[e.steps.length-1];
  return {label:e.k,text:'<b>'+e.name+'</b><br>'+e.desc,type:"eq",
   L:z.L.map(function(t){return [t[0],t[1]]}),R:z.R.map(function(t){return [t[0],t[1]]}),choices:e.choices}})}
@@ -88,6 +88,8 @@ function box(s,top){return '<div class="formula" style="white-space:normal">'+eq
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var POINT=hdg('化学反応式',true)+
  '<p>'+nw('化学変化を、')+nw('化学式を使って')+nw('表した式を、')+nw('<b>化学反応式</b>といいます。')+'</p>'+
+ hdg('分解と化合')+
+ '<p>'+nw('1種類の物質が、')+nw('2種類以上の物質に')+nw('分かれる変化を、')+nw('<b>分解</b>といいます。')+'<br>'+nw('2種類以上の物質が')+nw('結びついて、')+nw('別の物質ができる変化を、')+nw('<b>化合</b>といいます。')+'</p>'+
  hdg('書き方')+
  '<p>'+nw('酸化銀を加熱すると、')+nw('銀と酸素に')+nw('分解します。')+'</p>'+
  '<p>① '+nw('反応前の物質を左、')+nw('反応後の物質を右に、')+nw('化学式で書き、')+nw('「→」で結びます。')+'</p>'+box(P[0])+
