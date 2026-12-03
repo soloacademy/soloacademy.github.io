@@ -29,8 +29,8 @@ function figCharge(){
  s+=up(kx)+up(cax)+
   '<text x="'+n(kx)+'" y="'+(229+DY)+'" font-size="12" class="m b" text-anchor="middle">Ag</text>'+
   '<text x="'+n(cax)+'" y="'+(229+DY)+'" font-size="12" class="m b" text-anchor="middle">他の金属</text>'+
-  '<text x="98" y="'+(222+DY)+'" font-size="9.5" class="g" style="stroke:none">中学理科では、周期表にない金属の電荷は</text>'+
-  '<text x="98" y="'+(234+DY)+'" font-size="9.5" class="g" style="stroke:none">「2+」と考えてかまいません</text>';
+  '<text x="98" y="'+(222+DY)+'" font-size="10" class="g" style="stroke:none">中学理科では、周期表にない金属の電荷は</text>'+
+  '<text x="98" y="'+(234+DY)+'" font-size="10" class="g" style="stroke:none">「2+」と考えてかまいません</text>';
  return '<div class="fig"><svg viewBox="0 0 340 258" role="img" aria-label="周期表の図。列の上に、電荷が書いてある。電荷の上か下には、別の電荷になる場合の電荷が、小さい灰色の文字で書いてある(左の3列は、電荷の下に(7−)、(6−)、(5−)。3−、2−、−の列は、電荷の上に(5+)、(6+)、(7+))。1列目は、H、Li、Na、Kで、電荷は+。2列目は、Be、Mg、Caで、2+。3列目は、B、Alで、3+。4列目は、C、Siで、4+か4−。5列目は、N、Pで、3−。6列目は、O、Sで、2−。7列目は、F、Clで、−。8列目は、He、Ne、Arで、0。各マスの左下に、原子番号が書いてある。Kの下に矢印と銀(Ag)、Caの下に矢印と他の金属が書いてあり、他の金属の右に、中学理科では周期表にない金属の電荷は2+と考えてかまいません、と小さく書いてある">'+s+'</svg></div>'}
 
 function line(x1,y1,x2,y2,k,w){return '<line x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'+n(x2)+'" y2="'+n(y2)+'" stroke="'+k+'" stroke-width="'+(w||1)+'"/>'}
@@ -106,15 +106,16 @@ function figEx(L,o){
  var H=last+(o.above?(o.stack?92:78):60)+(L[L.length-1].x?18:0);
  return '<div class="fig"><svg viewBox="0 0 340 '+H+'" role="img" aria-label="化合物の化学式の作り方。'+al.join('。')+'。化学式の各元素記号から、左右に開く短い斜めの線が、下の小さい文字につながっている">'+s+'</svg></div>'}
 
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
-var ONE=SM+'※ 個数が1のときは、「1」は書きません。</p>';
+var ONE=SM+'※ '+nw('個数が1のときは、')+nw('「1」は書きません。')+'</p>';
 
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
-var POINT=hdg('電荷',true)+'<p>周期表の縦の列ごとに、電荷が決まっています。</p>'+figCharge()+
+var POINT=hdg('電荷',true)+'<p>'+nw('周期表の縦の列ごとに、')+nw('電荷が')+nw('決まっています。')+'</p>'+figCharge()+
  hdg('化学式の作り方')+
- '<p>化合物は、電荷の合計が0になるように、元素の個数が決まります。</p>'+figEx(EX,{x0:70,LF:12,G:14})+
- SM+'※ ①は、合計が0ではありません。②は、<span class="m">×2</span> にして、合計が0になります。</p>';
+ '<p>'+nw('化合物は、')+nw('電荷の合計が0になるように、')+nw('元素の個数が')+nw('決まります。')+'</p>'+figEx(EX,{x0:70,LF:12,G:14})+
+ SM+'※ '+nw('①は、')+nw('合計が0ではありません。')+nw('②は、')+nw('<span class="m">×2</span> にして、')+nw('合計が0になります。')+'</p>';
 
 var QBODY='<p>次の化合物の化学式になるように、<span style="white-space:nowrap">元素記号をタップして、</span><span style="white-space:nowrap">個数を選びなさい。</span></p>';
 
