@@ -29,7 +29,7 @@ function flow(blank){
 var H='<span class="m">H</span>',NA='<span class="v">Na</span>';
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var NW=function(t){return '<span style="white-space:nowrap">'+t+'</span>'};
-function nm(x){return '<span style="font-size:.7rem;margin-left:.15rem">('+x+')</span>'}
+function nm(x){return '<span style="font-size:.75rem;margin-left:.15rem">('+x+')</span>'}
 var GRID='display:grid;grid-template-columns:max-content 1fr;column-gap:.6rem;row-gap:.5rem;align-items:baseline;';
 function rf(f,name,rule){return '<span><b style="font-size:.95rem">'+f+'</b>'+nm(name)+'</span><span style="font-size:.8rem">◀ '+rule+'</span>'}
 var AR='<span style="color:var(--muted)">↓</span><span></span>';
@@ -47,9 +47,9 @@ var OTHER='<div style="display:grid;grid-template-columns:1fr;row-gap:.6rem;marg
  ot('Na'+bl('OH'),'<span class="v">水酸化</span>ナトリウム')+'</div>';
 
 var POINT=hdg('炭酸由来の化合物',true)+CHAIN+hdg('その他の化合物')+OTHER+
- SM+'※ 原子のまとまりが2個以上のときは、<br>( )をつけて Ca(OH)₂ のように書きます。</p>';
+ SM+'※ '+NW('原子のまとまりが2個以上のときは、')+NW('( )をつけて')+NW('Ca(OH)₂ のように')+NW('書きます。')+'</p>';
 
-var ANSW='<p>炭酸の'+H+'が、1個ずつ'+NA+'に置きかわります。</p>'+flow(false);
+var ANSW='<p>'+NW('炭酸の'+H+'が、')+NW('1個ずつ')+NW(NA+'に置きかわります。')+'</p>'+flow(false);
 
 var CH3=["NaOH","H₂CO₃","CO₂","Na₂CO₃","H₂SO₄","NaHCO₃"];
 /* 補充問題：名前を見て、元素ごとの原子の数を選ぶ(count型。2-4と同じ形)。els＝元素記号(化学式に出てくる順)、accept＝個数を、els の順につないだもの */
@@ -70,7 +70,7 @@ window.UNIT={
 no:"2-5",title:"化学式(よく出てくる化合物)",
 sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
-{type:"problem",title:"問題",body:'<p>炭酸の化学式が、'+NW('変わっていく流れです。')+''+NW('空欄に入る化学式を、')+''+NW('下の語群から')+''+NW('選びなさい。')+'</p>',
+{type:"problem",title:"問題",body:'<p>炭酸の化学式が、'+NW('変わっていく流れです。')+''+NW('空欄に入る化学式を、')+''+NW('下の語群から選びなさい。')+'</p>',
  parts:[{type:"tree",svg:flow(true),answers:{c1:FLAT[0],c2:FLAT[1],c3:FLAT[2]},choices:CH3}]},
 {type:"answer",html:ANSW},
 {type:"problem",title:"補充問題",cols:3,body:'<p>次の化合物の化学式になるように、<span style="white-space:nowrap">タップして、</span><span style="white-space:nowrap">個数を選びなさい。</span></p>',
