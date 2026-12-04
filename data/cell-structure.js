@@ -47,9 +47,6 @@ var FIGS=fig({vac:1,mem:1,chl:1,cyt:1},LAB+"。細胞質は、核以外の部分
 
 /* ---------- 文章 ---------- */
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
-var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
-function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
-function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
 /* 図の下に、小さく：核・細胞壁、そして細胞質の中のつくり(右に、かっこと「細胞質」) */
 var RS='font-size:.8rem;line-height:1.7;color:var(--muted)';
 var ROLE='<div style="margin:.5rem 0 1.7rem;'+RS+'">核：酢酸オルセイン液などの染色液に染まる<br>細胞壁：細胞を保護する。体を支える'+
@@ -68,12 +65,8 @@ function body(){
  h+=row(H,true);R.forEach(function(r){h+=row(r,false)});
  return '<div style="display:grid;grid-template-columns:max-content 1.4rem max-content 1.4rem max-content 1.4rem max-content;column-gap:0;row-gap:.4rem;align-items:baseline;justify-content:start;margin:.1rem 0 .8rem">'+h+'</div>'}
 
-var POINT=hdg('細胞のつくり',true)+
- '<p>'+nw('細胞のつくりを、')+nw('動物と植物で比べます。')+'</p>'+FIGP+
- '<p style="margin-bottom:.1rem">'+nw('細胞のうち、')+nw('核と細胞壁以外の部分を、')+nw('<b>細胞質</b>といいます。')+'</p>'+ROLE+
- hdg('からだのつくり')+
- '<p>'+nw('多くの細胞でできた生物を、')+nw('<b>多細胞生物</b>といいます。')+'</p>'+
- '<p style="margin-bottom:.1rem">'+nw('からだは、')+nw('次の順に、')+nw('集まってできています。')+'</p>'+body();
+var POINT='<p>細胞のつくりを、動物と植物で<span style="white-space:nowrap">比べます。</span></p>'+FIGP+ROLE+
+ '<p style="margin-bottom:.1rem">多細胞生物のからだは、次の順に、集まってできています。</p>'+body();
 
 var CH1=["共通","植物だけ"],CH2=["ふくまれる","ふくまれない"];
 var NM=["液胞","核","細胞壁","細胞膜","葉緑体"];
@@ -81,11 +74,10 @@ var A1=["植物だけ","共通","植物だけ","共通","植物だけ"];
 var A2=["ふくまれる","ふくまれない","ふくまれない","ふくまれる","ふくまれる"];
 function mk(ch,ans){return NM.map(function(t,i){return {label:t,type:"choice",choices:ch,accept:[ans[i]]}})}
 
-var QBODY='<p>'+nw('次のつくりは、')+nw('動物と植物の細胞に')+nw('<b>共通</b>か、')+nw('植物の細胞<b>だけ</b>にあるか。')+nw('丸をタップして選びなさい。')+'</p>';
-var ANS=FIGQ+'<p>'+nw('共通のつくりは、')+nw('<b>核</b>と<b>細胞膜</b>です。')+'</p>';
-var SBODY='<p>'+nw('細胞のうち、')+nw('核と細胞壁以外の部分を、')+nw('<b>細胞質</b>といいます。')+'</p>'+
- '<p>'+nw('次のつくりは、')+nw('細胞質に')+nw('<b>ふくまれる</b>か、')+nw('<b>ふくまれない</b>か。')+nw('丸をタップして選びなさい。')+'</p>';
-var SOL2=FIGS+'<p>'+nw('核と細胞壁以外が、')+nw('細胞質です。')+'<br>'+nw('<b>液胞</b>、<b>細胞膜</b>、<b>葉緑体</b>がふくまれます。')+'</p>';
+var QBODY='<p>次のつくりは、動物と植物の細胞に<b>共通</b>か、植物の細胞<b>だけ</b>にあるか。丸をタップして選びなさい。</p>';
+var ANS=FIGQ+'<p>共通のつくりは、<b>核</b>と<b>細胞膜</b>です。</p>';
+var SBODY='<p>次のつくりは、細胞質に<b>ふくまれる</b>か、<b>ふくまれない</b>か。丸をタップして選びなさい。</p>';
+var SOL2=FIGS+'<p>細胞質は、核以外の部分です(細胞壁は、細胞質にふくみません)。<b>液胞</b>、<b>細胞膜</b>、<b>葉緑体</b>が、ふくまれます。</p>';
 
 window.UNIT={
 no:"2-9",title:"細胞のつくり",
