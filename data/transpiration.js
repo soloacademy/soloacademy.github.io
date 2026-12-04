@@ -45,8 +45,8 @@ function figTable(){
         {t:["葉の裏に","ワセリン"],c:{top:"open",bot:"block"},on:[1,0,1],h:90},
         {t:["","葉を切る"],c:{cut:true},on:[0,0,1],h:90}],
   CX=[196,252,308],H=["表","裏","茎"],K=.85,FX=108,s='',y=46,cy;
- s+='<circle cx="200" cy="9" r="4.5" fill="'+BLUE+'"/>'+T(209,13,11,"気孔が開いている所","g")+line(176,20,328,20,RULE,1)+
-  arr(24.5,33,40.5,33)+T(46.5,37,11,"蒸散","g")+'<line x1="81.5" y1="33" x2="95.5" y2="33" stroke="'+GRAY+'" stroke-width="4.5" stroke-linecap="round"/>'+T(103.5,37,11,"ワセリン","g");
+ s+='<circle cx="200" cy="9" r="4.5" fill="'+BLUE+'"/>'+T(209,13,12,"気孔が開いている所","g")+line(176,20,328,20,RULE,1)+
+  arr(24.5,33,40.5,33)+T(46.5,37,12,"蒸散","g")+'<line x1="81.5" y1="33" x2="95.5" y2="33" stroke="'+GRAY+'" stroke-width="4.5" stroke-linecap="round"/>'+T(103.5,37,12,"ワセリン","g");
  H.forEach(function(h,i){s+=T(CX[i],37,14,h,"b","middle")});
  s+=line(4,y,336,y,RULE,1);
  R.forEach(function(r){cy=y+r.h/2;
@@ -77,29 +77,33 @@ var V=function(t){return '<span class="v">'+t+'</span>'};
 var SMN='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var NW='<span style="white-space:nowrap">';
 
-var POINT='<p>蒸散は、植物の体の水が、水蒸気になって、気孔から出ていくことです。<span style="white-space:nowrap">ワセリンをぬった面の気孔は、</span><span style="white-space:nowrap">ふさがれます。</span></p>'+
+var POINT='<p>'+NW+'蒸散は、</span>'+NW+'植物の体の水が、</span>'+NW+'水蒸気になって、</span>'+NW+'気孔から出ていくことです。</span><br>'+NW+'ワセリンをぬった</span>'+NW+'面の気孔は、ふさがれます。</span></p>'+
  figTable()+
  '<div class="formula" style="white-space:normal">'+NW+'減った水の量 ＝</span> '+NW+V('開いている気孔')+'からの</span>'+NW+'蒸散量の合計</span></div>';
 
 function tbl(a,b,c){
- return '<table style="margin:.8rem 0"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>'+
-  '<tr><td>実験前</td><td>100mL</td><td>100mL</td><td>100mL</td></tr>'+
-  '<tr><td>4時間後</td><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td></tr></table>'}
+ var C='text-align:center;padding:.25rem .9rem;';
+ function r(h,x){return '<tr><td style="'+C+'">'+h+'</td>'+x.map(function(v){return '<td style="'+C+'">'+v+'</td>'}).join('')+'</tr>'}
+ return '<table style="margin:.8rem 0;line-height:1.5"><tr><th style="'+C+'"></th><th style="'+C+'">A</th><th style="'+C+'">B</th><th style="'+C+'">C</th></tr>'+
+  r('実験前',['100mL','100mL','100mL'])+r('4時間後',[a,b,c])+'</table>'}
+var INTRO='<p>'+NW+'葉のついた同じ植物の</span>'+NW+'枝3本(A〜C)を用意し、</span>'+NW+'それぞれ処理をして、</span>'+NW+'4時間後の水の量を調べた。</span><br>'+NW+'枝は水の入った容器にさし、</span>'+NW+'水面には油を浮かべて、</span>'+NW+'蒸発を防いでいる。</span></p>';
+/* 解答の(1)(2)(3)：番号の列と中身の列(全角スペースでそろえない) */
+function ql(k,h){return '<div style="display:grid;grid-template-columns:2.4rem 1fr;margin:.7rem 0"><span>'+k+'</span><span>'+h+'</span></div>'}
 
-var QBODY='<p>葉のついた同じ植物の枝3本(A〜C)を用意し、それぞれ処理をして、4時間後の水の量を調べた。</p>'+figABC(false)+tbl('91mL','96mL','99mL');
+var QBODY=INTRO+figABC(false)+tbl('91mL','96mL','99mL');
 
-var ANS='<p>開いている所(青)から、水蒸気が出ます。</p>'+figABC(true,["9mL","4mL","1mL"])+
- '<p>(1) A：<b>裏と茎</b><br>　　B：<b>表と茎</b><br>　　C：<b>茎だけ</b></p>'+
- '<p>(2) A：100 − 91 ＝ <b>9mL</b><br>　　B：100 − 96 ＝ <b>4mL</b><br>　　C：100 − 99 ＝ <b>1mL</b></p>'+
- '<p>(3) 茎：Cは、茎だけが開いている。<b>1mL</b><br>　　裏：Aは、裏と茎。9 − 1 ＝ <b>8mL</b><br>　　表：Bは、表と茎。4 − 1 ＝ <b>3mL</b></p>';
+var ANS='<p>'+NW+'開いている所(青)から、</span>'+NW+'水蒸気が出ます。</span></p>'+figABC(true,["9mL","4mL","1mL"])+
+ ql('(1)',NW+'図の「気孔」の行のとおりです。</span>')+
+ ql('(2)','A：100 − 91 ＝ <b>9mL</b><br>B：100 − 96 ＝ <b>4mL</b><br>C：100 − 99 ＝ <b>1mL</b>')+
+ ql('(3)','茎：Cは、茎だけ。<b>1mL</b><br>裏：Aは、裏と茎。9 − 1 ＝ <b>8mL</b><br>表：Bは、表と茎。4 − 1 ＝ <b>3mL</b>');
 
-var SBODY='<p>葉のついた同じ植物の枝3本(A〜C)を用意し、それぞれ処理をして、4時間後の水の量を調べた。</p>'+figABC(false)+tbl('93mL','95mL','99mL')+
- '<p>葉の表と裏の気孔の数の比(表：裏)を、最も簡単な整数比で求めなさい。</p>'+
- SMN+'※ 気孔の数の比は、蒸散量の比と同じと考えます。</p>';
+var SBODY=INTRO+figABC(false)+tbl('93mL','95mL','99mL')+
+ '<p>'+NW+'葉の表と裏の気孔の数の比(表：裏)を、</span>'+NW+'最も簡単な整数比で</span>'+NW+'求めなさい。</span></p>'+
+ SMN+'※ '+NW+'気孔の数の比は、</span>'+NW+'蒸散量の比と同じと考えます。</span></p>';
 
-var SOL2='<p>開いている所(青)から、水蒸気が出ます。</p>'+figABC(true,["7mL","5mL","1mL"])+
+var SOL2='<p>'+NW+'開いている所(青)から、</span>'+NW+'水蒸気が出ます。</span></p>'+figABC(true,["7mL","5mL","1mL"])+
  '<p>A：100 − 93 ＝ 7mL<br>B：100 − 95 ＝ 5mL<br>C：100 − 99 ＝ 1mL</p>'+
- '<p>茎：Cは、茎だけが開いている。<b>1mL</b><br>裏：Aは、裏と茎。7 − 1 ＝ <b>6mL</b><br>表：Bは、表と茎。5 − 1 ＝ <b>4mL</b></p>'+
+ '<p>茎：Cは、茎だけ。<b>1mL</b><br>裏：Aは、裏と茎。7 − 1 ＝ <b>6mL</b><br>表：Bは、表と茎。5 − 1 ＝ <b>4mL</b></p>'+
  '<p>表：裏 ＝ 4：6 ＝ <b>2：3</b></p>';
 
 var OP=["表","裏","茎"];
@@ -110,13 +114,13 @@ sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
 {type:"problem",title:"問題",body:QBODY,
  parts:[
-  {head:"(1) 気孔が開いている所を、すべて選びなさい。",label:"A",type:"multi",choices:OP,accept:["裏茎"]},
+  {head:'(1) '+NW+'気孔が開いている所を、</span>'+NW+'すべて選びなさい。</span>',label:"A",type:"multi",choices:OP,accept:["裏茎"]},
   {label:"B",type:"multi",choices:OP,accept:["表茎"]},
   {label:"C",type:"multi",choices:OP,accept:["茎"]},
-  {head:"(2) 4時間で減った水の量は、それぞれ何mLか。",label:"A",grp:1,type:"number",accept:[9],tol:0.05},
+  {head:'(2) '+NW+'4時間で減った水の量は、</span>'+NW+'それぞれ何mLか。</span>',label:"A",grp:1,type:"number",accept:[9],tol:0.05},
   {label:"B",grp:1,type:"number",accept:[4],tol:0.05},
   {label:"C",grp:1,unit:"mL",type:"number",accept:[1],tol:0.05},
-  {head:"(3) 葉の表、葉の裏、茎の蒸散量は、それぞれ何mLか。",label:"表",grp:2,type:"number",accept:[3],tol:0.05},
+  {head:'(3) '+NW+'葉の表、葉の裏、</span>'+NW+'茎の蒸散量は、</span>'+NW+'それぞれ何mLか。</span>',label:"表",grp:2,type:"number",accept:[3],tol:0.05},
   {label:"裏",grp:2,type:"number",accept:[8],tol:0.05},
   {label:"茎",grp:2,unit:"mL",type:"number",accept:[1],tol:0.05}
  ]},

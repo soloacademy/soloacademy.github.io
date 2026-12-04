@@ -58,7 +58,7 @@ function figBand(){
 /* ---------- 文章 ---------- */
 var M=function(t){return '<span class="m">'+t+'</span>'},V=function(t){return '<span class="v">'+t+'</span>'};
 function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
-function j(){return Array.prototype.slice.call(arguments).map(nw).join(' ')}
+function j(){return Array.prototype.slice.call(arguments).map(nw).join('')}
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var MK=function(t){return '<span style="color:var(--muted);font-size:.8rem;margin-right:.3rem">'+t+'</span>'};
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
@@ -84,9 +84,9 @@ var ANS=figGraph(true)+
 var SBODY='<p>'+j('銅と酸素は、','質量比 4：1 で','結びつく。')+'<br>'+j('銅12.0gを加熱したところ、','途中で加熱を','やめたため、','全体の質量が','14.0gになった。')+'<br>'+j('このとき、','まだ酸素と','結びついて','いない銅は','何gか。')+'</p>';
 
 var SOL2=figBand()+
- '<p>'+MK('①')+nw('結びついた酸素：')+' '+nw('14.0 '+MN+' 12.0 ＝ <b>2.0g</b>')+'</p>'+
+ '<p>'+MK('①')+nw('結びついた酸素：')+nw('14.0 '+MN+' 12.0 ＝ <b>2.0g</b>')+'</p>'+
  '<p>'+MK('②')+j('反応した銅は、',V('酸素')+'の4倍です。')+'<br>'+nw('2.0 × 4 ＝ <b>8.0g</b>')+'</p>'+
- '<p>'+MK('③')+nw('反応していない銅：')+' '+nw('12.0 '+MN+' 8.0 ＝ <b>4.0g</b>')+'</p>';
+ '<p>'+MK('③')+nw('反応していない銅：')+nw('12.0 '+MN+' 8.0 ＝ <b>4.0g</b>')+'</p>';
 
 window.UNIT={
 no:"2-8",title:"質量保存の法則(気体が結びつく反応)",

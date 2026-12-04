@@ -1,8 +1,10 @@
 (function(){
 var MN="\u2212";
-var INK="#26303b",RED="#c2410c",GRAY="#b4bbc3",LIQ="#cfe0f3",STONE="#9aa5b1";
+var INK="#26303b",RED="#c2410c",GRAY="#b4bbc3",LIQ="#e3edf8";
 function n(v){return Math.round(v*10)/10}
 function T(x,y,size,txt,cls,anchor){return '<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+size+'"'+(anchor?' text-anchor="'+anchor+'"':'')+(cls?' class="'+cls+'"':'')+'>'+txt+'</text>'}
+/* 色つきの面の上の文字：まわりの白いふちを消す */
+function TN(x,y,size,txt,cls,anchor){return '<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+size+'" style="stroke:none"'+(anchor?' text-anchor="'+anchor+'"':'')+(cls?' class="'+cls+'"':'')+'>'+txt+'</text>'}
 function line(x1,y1,x2,y2,k,w){return '<line x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'+n(x2)+'" y2="'+n(y2)+'" stroke="'+k+'" stroke-width="'+(w||1)+'"/>'}
 function svg(h,label,body){return '<div class="fig"><svg viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg></div>'}
 function right(x1,x2,y){return line(x1,y,x2,y,INK,1.5)+'<path d="M'+n(x2-6)+','+n(y-5)+' L'+n(x2)+','+n(y)+' L'+n(x2-6)+','+n(y+5)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
@@ -12,16 +14,16 @@ function flask(cx,y0,o){
  var W=60,H=64,x=cx-W/2,s='',i;
  s+='<rect x="'+n(x)+'" y="'+(y0+34)+'" width="'+W+'" height="'+(H-34)+'" fill="'+LIQ+'"/>'+
   '<path d="M'+n(x)+','+y0+' V'+(y0+H)+' H'+n(x+W)+' V'+y0+'" fill="none" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>'+
-  T(cx,y0+45,12,"塩酸",null,"middle");
+  TN(cx,y0+45,12,"塩酸",null,"middle");
  if(o.stone)[[-15,-4],[0,-4],[14,-4],[-7,-9]].forEach(function(p){
-  s+='<ellipse cx="'+n(cx+p[0])+'" cy="'+(y0+H+p[1])+'" rx="6" ry="3.5" fill="'+STONE+'" stroke="'+INK+'" stroke-width="1"/>'});
+  s+='<ellipse cx="'+n(cx+p[0])+'" cy="'+(y0+H+p[1])+'" rx="6" ry="3.5" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="1"/>'});
  if(o.lid)s+='<rect x="'+n(x-3)+'" y="'+(y0-6)+'" width="'+(W+6)+'" height="6" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="1.2"/>';
  if(o.open)s+='<rect x="'+n(cx-9.6)+'" y="'+(y0-6)+'" width="'+(W+6)+'" height="6" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="1.2"/>';
  if(o.gas==="in")s+=T(cx,y0+22,12,"CO₂","m b","middle");
  if(o.gas==="out")s+=up(cx-24,y0-4,y0-24)+up(cx-15,y0-4,y0-24)+T(cx-30,y0-10,12,"CO₂","m b","end");
  return s}
 
-/* 厳選ポイントの図：ふたを閉めたときと、開けたとき(数字なし)。左に、石灰石と塩酸の名前 */
+/* 厳選ポイントの図：ふたを閉めたときと、開けたとき(数字なし)。左に、石灰石の名前 */
 function figPoint(){
  var y0=60,s=T(110,20,13,"ふたを閉める","b","middle")+T(264,20,13,"ふたを開ける","b","middle")+
   flask(110,y0,{lid:true,stone:true,gas:"in"})+flask(250,y0,{open:true,gas:"out"})+
@@ -40,7 +42,7 @@ function figQ(show){
 
 /* 表 */
 function tbl(rows){
- return '<style>.tb7 th,.tb7 td{padding:.3rem .45rem;font-size:.85rem;line-height:1.5}</style><div style="overflow-x:auto"><table class="tb7" style="margin:.6rem 0">'+rows.map(function(r){
+ return '<style>.tb7 th,.tb7 td{padding:.3rem .35rem;font-size:.85rem;line-height:1.5}</style><div style="overflow-x:auto"><table class="tb7" style="margin:.6rem 0">'+rows.map(function(r){
   return '<tr>'+r.map(function(c,j){return (j?'<td>':'<th>')+c+(j?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</table></div>'}
 var R1=["石灰石<br>の質量(g)","1.0","2.0","3.0","4.0"],R2=["反応後の容器<br>全体の質量(g)","100.6","101.2","101.8","102.8"];
 function M(t){return '<span class="m">'+t+'</span>'}
@@ -63,16 +65,18 @@ var QBODY='<p>'+nw('密閉した容器に、')+nw('うすい塩酸と石灰石�
  SM+'※ '+nw('図の灰色の粒は、')+nw('石灰石です。')+'</p>';
 
 var ANS=figQ(true)+
- '<p>(1) '+nw('密閉していると、')+nw('質量は変わらず、<b>500g</b>')+'</p>'+
- '<p>(2) 500g '+MN+' 495g ＝ <b>5g</b></p>'+
+ '<p>'+nw('(1) 密閉していると、')+nw('質量は変わらず、<b>500g</b>')+'</p>'+
+ '<p>'+nw('(2) 500g '+MN+' 495g ＝ <b>5g</b>')+'</p>'+
  SM+'※ '+nw('減った質量が、')+nw('逃げた気体の質量です。')+'</p>';
 
-var SBODY='<p>'+nw('うすい塩酸を入れた')+nw('容器全体の質量は、')+nw('100.0gだった。')+nw('この容器に、')+nw('質量を変えた石灰石を')+nw('それぞれ加えて、')+nw('完全に反応させた。')+nw('次の表は、')+nw('反応後の容器全体の質量を')+nw('はかった結果である。')+'</p>'+tbl([R1,R2]);
+var SBODY='<p>'+nw('うすい塩酸を入れた')+nw('容器全体の質量は、')+nw('100.0gだった。')+nw('この容器に、')+nw('質量を変えた石灰石を')+nw('それぞれ加えて、')+nw('完全に反応させた。')+nw('次の表は、')+nw('反応後の容器全体の質量を')+nw('はかった結果である。')+'</p>'+tbl([R1,R2])+
+ SM+'※ '+nw('過不足なく反応するとは、')+nw('どちらも残らずに')+nw('反応することです。')+'</p>';
 
 var SOL2='<p>'+nw('発生した二酸化炭素の質量は、')+nw('(100.0g ＋ 石灰石) '+MN+' 反応後の質量で')+nw('求めて、')+nw('表に書き込みます。')+'</p>'+tbl([R1,R2,R3])+
- '<p>(1) 101.0 '+MN+' 100.6 ＝ <b>0.4g</b></p>'+
- '<p>(2) '+nw('二酸化炭素は、')+nw('石灰石が3.0gのとき、')+nw('1.2gになり、')+nw('それ以上は増えない。')+' <b>3.0g</b></p>'+
- '<p>(3) 4.0g '+MN+' 3.0g ＝ <b>1.0g</b></p>';
+ '<p>'+nw('(1) 100.0 ＋ 1.0 '+MN+' 100.6 ＝ <b>0.4g</b>')+'</p>'+
+ '<p>(2) '+nw('二酸化炭素が')+nw('1.2gで増えなくなる')+nw('石灰石の質量は、')+nw('<b>3.0g</b>です。')+'</p>'+
+ '<p>'+nw('(3) 4.0g '+MN+' 3.0g ＝ <b>1.0g</b>')+'</p>'+
+ SM+'※ '+nw('3.0gより多い分は、')+nw('反応せずに残ります。')+'</p>';
 
 window.UNIT={
 no:"2-7",title:"質量保存の法則(気体が発生する反応)",
