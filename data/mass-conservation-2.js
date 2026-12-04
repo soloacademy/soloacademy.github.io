@@ -38,7 +38,7 @@ function figGraph(show){
   T(X(40)+8,Y(45)+4,13,"増えた10g","v b");
  for(v=0;v<=50;v+=10)s+=T(X(v),oy+16,12,v,(show&&v===40)?"m b":"g","middle");
  for(v=10;v<=60;v+=10)s+=T(ox-6,Y(v)+4,12,v,(show&&v===40)?"m b":(show&&v===50)?"b":"g","end");
- s+=T(4,16,12,"酸化銅の質量[g]","b")+T(336,244,12,"加熱した銅の質量[g]","b","end");
+ s+=T(4,16,12,"酸化銅の質量(g)","b")+T(336,244,12,"加熱した銅の質量(g)","b","end");
  return svg(250,show?"加熱した銅の質量と、できた酸化銅の質量のグラフ。原点を通る右上がりの直線。銅が40gのとき、酸化銅は50gで、増えた10gが、結びついた酸素の質量":"加熱した銅の質量と、できた酸化銅の質量のグラフ。原点を通る右上がりの直線。横軸は加熱した銅の質量で0から50g、縦軸は酸化銅の質量で0から60g",s)}
 
 /* ---------- 補充の解答の図：加熱前の12.0gと、加熱後の14.0gの中身(1g＝18) ---------- */
@@ -56,25 +56,30 @@ function figBand(){
 
 /* ---------- 文章 ---------- */
 var M=function(t){return '<span class="m">'+t+'</span>'},V=function(t){return '<span class="v">'+t+'</span>'};
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
+function j(){return Array.prototype.slice.call(arguments).map(nw).join(' ')}
+var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
+var MK=function(t){return '<span style="color:var(--muted);font-size:.8rem;margin-right:.3rem">'+t+'</span>'};
 
-var POINT='<p>酸素を含む空気中で銅を加熱すると、'+M('銅')+'に'+V('酸素')+'が結びついて、酸化銅ができます。結びついた'+V('酸素')+'の分だけ、質量が増えます。</p>'+figPoint()+
+var POINT='<p>'+j('酸素を含む空気中で、','銅を加熱すると、',M('銅')+'に'+V('酸素')+'が','結びついて、','酸化銅が','できます。')+'<br>'+j('結びついた'+V('酸素')+'の分だけ、','質量が増えます。')+'</p>'+figPoint()+
  '<div class="formula">増えた質量 ＝ '+V('結びついた酸素の質量')+'</div>'+
- '<p>化学反応式で表すと、次のとおりです。</p>'+
- '<div class="formula">2'+M('Cu')+' ＋ '+V('O₂')+' → 2'+M('Cu')+V('O')+'</div>';
+ '<p>'+j('化学反応式で','表すと、','次のとおりです。')+'</p>'+
+ '<div class="formula">2'+M('Cu')+' + '+V('O₂')+' → 2'+M('Cu')+V('O')+'</div>';
 
-var QBODY='<p>銅の粉末を十分に加熱し、できた酸化銅の質量を調べた。次のグラフは、その結果を表したものである。</p>'+figGraph(false);
+var QBODY='<style>.pick button.choice{white-space:nowrap}</style>'+
+ '<p>'+j('銅の粉末を','十分に加熱し、','できた酸化銅の','質量を調べた。','次のグラフは、','その結果を','表したものである。')+'</p>'+figGraph(false);
 
 var ANS=figGraph(true)+
- '<p>(1) 酸化銅50g − 銅40g ＝ <b class="v">10g</b><br><span class="note">増えた10gが、結びついた酸素の質量です。</span></p>'+
+ '<p>(1) 酸化銅50g − 銅40g ＝ <b class="v">10g</b></p>'+
+ SM+'※ '+j('増えた10gが、','結びついた','酸素の質量です。')+'</p>'+
  '<p>(2) '+M('銅')+'：'+V('酸素')+' ＝ '+M('40g')+'：'+V('10g')+' ＝ <b>4：1</b></p>';
 
-var SBODY='<p>銅12.0gを加熱したところ、途中で加熱をやめたため、全体の質量が14.0gになった。このとき、まだ酸素と結びついていない銅は何gか。</p>'+
- '<p class="note">問題の(2)の答えを使って、考えなさい。</p>';
+var SBODY='<p>'+j('銅と酸素は、','質量比 4：1 で','結びつく。')+'<br>'+j('銅12.0gを加熱したところ、','途中で加熱を','やめたため、','全体の質量が','14.0gになった。')+'<br>'+j('このとき、','まだ酸素と','結びついて','いない銅は','何gか。')+'</p>';
 
 var SOL2=figBand()+
- '<p>① 結びついた酸素：14.0 − 12.0 ＝ '+V('<b>2.0g</b>')+'</p>'+
- '<p>② 反応した銅：'+M('銅')+'：'+V('酸素')+' ＝ 4：1 ＝ '+M('□')+'g：'+V('2.0g')+'<br>□ ＝ 2.0 × 4 ＝ '+M('<b>8.0g</b>')+'</p>'+
- '<p>③ 反応していない銅：12.0 − 8.0 ＝ <b>4.0g</b></p>';
+ '<p>'+MK('①')+nw('結びついた酸素：')+' '+nw('14.0 − 12.0 ＝ '+V('<b>2.0g</b>'))+'</p>'+
+ '<p>'+MK('②')+j('反応した銅は、',V('酸素')+'の4倍です。')+'<br>'+nw('2.0 × 4 ＝ '+M('<b>8.0g</b>'))+'</p>'+
+ '<p>'+MK('③')+nw('反応していない銅：')+' '+nw('12.0 − 8.0 ＝ <b>4.0g</b>')+'</p>';
 
 window.UNIT={
 no:"2-8",title:"質量保存の法則(気体が結びつく反応)",
@@ -83,7 +88,7 @@ sections:[
 {type:"problem",title:"問題",body:QBODY,
  parts:[
   {label:"(1) 銅40gに結びついた酸素の質量",unit:"g",type:"number",accept:[10],tol:0.5},
-  {label:"(2)",text:"銅と酸素の質量比を、最も簡単な整数比で答えなさい。",type:"pick",choices:["1：4","4：1","5：4","8：2"],accept:["4：1"]}
+  {label:"(2)",text:j("銅と酸素の質量比を、","最も簡単な","整数比で","答えなさい。"),type:"pick",choices:["1：4","4：1","5：4","8：2"],accept:["4：1"]}
  ]},
 {type:"answer",html:ANS},
 {type:"problem",title:"補充問題",body:SBODY,
