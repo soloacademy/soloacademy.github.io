@@ -37,7 +37,7 @@ function plant(bl){
  [[65,CR],[68.5,CB],[71.5,CB],[75,CR]].forEach(function(v){s+='<path d="M'+v[0]+',238 V103" fill="none" stroke="'+v[1]+'" stroke-width="1.6" stroke-linecap="round"/>'});
  s+=vessels(62,122,9,71,68.5,65,bl)+vessels(78,108,138,38,71.5,75,bl);
  /* 拡大する場所(点線の丸)と、拡大の丸へのつなぎ */
- [[112,66,150,56],[70,196,150,202],[110,300,150,334]].forEach(function(c){
+ [[112,66,150,62],[70,196,150,232],[110,300,150,360]].forEach(function(c){
   s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="10" fill="none" stroke="'+MUTED+'" stroke-width="1" stroke-dasharray="3 3"/>'+
    line(c[0]+10,c[1]+(c[3]-c[1])*.08,c[2],c[3],MUTED,1,true)});
  return s}
@@ -73,18 +73,18 @@ function inset3(){
 
 /* ---------- 名前の欄(右)と、葉脈(左)。拡大の丸は、0.8倍にして、左へ寄せる。名前の下に、はたらきを小さく書く(空欄の図には書かない) ---------- */
 var BW=56,X0=236,PT=15,SK=.8,CXN=190;
-function S(x,y,cy){return [CXN+SK*(x-CX),cy+SK*(y-cy)]}
-function inset(cy,body){return '<g transform="translate('+CXN+','+cy+') scale('+SK+') translate('+(-CX)+','+(-cy)+')">'+body+'</g>'}
+function S(x,y,c0,c1){return [CXN+SK*(x-CX),c1+SK*(y-c0)]}
+function inset(c0,c1,body){return '<g transform="translate('+CXN+','+c1+') scale('+SK+') translate('+(-CX)+','+(-c0)+')">'+body+'</g>'}
 function Vt(t){return '<tspan class="v">'+t+'</tspan>'}
 function Mt(t){return '<tspan class="m">'+t+'</tspan>'}
 /* id、名前、名前の中心のy、はたらき(1行ずつ)、線の先 */
 var LB=[
- {id:"a1",nm:"気孔",y:16,d:["気体の出入り口","葉の裏側に多い"],tg:[S(207,54,56)]},
- {id:"a7",nm:"孔辺細胞",y:68,bw:64,d:["気孔を囲む細胞","開閉して気孔の","大きさを変える"],tg:[S(219,76,56),S(191,82,56)]},
- {id:"a3",nm:"維管束",y:136,d:["道管と師管の束","内側が"+Vt("道管"),"外側が"+Mt("師管")],tg:[S(212,172,202)]},
- {id:"a5",nm:"師管",y:202,c:"m",d:["葉でつくられた","栄養の通り道"],tg:[S(238,185,202)]},
- {id:"a4",nm:"道管",y:256,c:"v",d:["根から吸い上げた","水や養分の通り道"],tg:[S(207,226,202)]},
- {id:"a6",nm:"根毛",y:310,d:["根の先の細い毛","表面積を広げて","吸収効率を上げる"],tg:[S(233,331,334)]},
+ {id:"a1",nm:"気孔",y:15,d:["気体の出入り口","葉の裏側に多い"],tg:[S(207,54,56,62)]},
+ {id:"a7",nm:"孔辺細胞",y:77,bw:64,d:["気孔を囲む細胞","開閉して気孔の","大きさを変える"],tg:[S(219,76,56,62),S(191,82,56,62)]},
+ {id:"a3",nm:"維管束",y:154,d:["道管と師管の束","内側が"+Vt("道管"),"外側が"+Mt("師管")],tg:[S(212,172,202,232)]},
+ {id:"a5",nm:"師管",y:231,c:"m",d:["葉でつくられた","栄養の通り道"],tg:[S(238,185,202,232)]},
+ {id:"a4",nm:"道管",y:293,c:"v",d:["根から吸い上げた","水や養分の通り道"],tg:[S(207,226,202,232)]},
+ {id:"a6",nm:"根毛",y:355,d:["根の先の細い毛","表面積を広げて","吸収効率を上げる"],tg:[S(233,331,334,360)]},
  {id:"a2",nm:"葉脈",left:true,y:13,d:["葉の中の維管束","上側が"+Vt("道管"),"下側が"+Mt("師管")],tg:[[34.7,95.7]]}];
 function labels(blank){
  return LB.map(function(b){
@@ -103,7 +103,7 @@ function fig(blank){
   "下は根の先の拡大で、細い毛が出ている。",
   lab=blank?base+"気孔、孔辺細胞、葉脈、維管束、道管、師管、根毛の名前が空欄":
   base+"各部分の名前の下に、はたらきが小さく書いてある。気孔は気体の出入り口で、葉の裏側に多い。孔辺細胞は気孔を囲む細胞で、開閉して気孔の大きさを変える。葉脈は葉の中の維管束で、上側が道管、下側が師管。維管束は道管と師管の束で、内側が道管、外側が師管。師管は葉でつくられた栄養の通り道。道管は根から吸い上げた水や養分の通り道。根毛は根の先の細い毛で、表面積を広げて吸収効率を上げる";
- return '<div class="fig"><svg viewBox="0 0 340 392" role="img" aria-label="'+lab+'">'+plant(blank)+inset(56,inset1())+inset(202,inset2(blank))+inset(334,inset3())+labels(blank)+'</svg></div>'}
+ return '<div class="fig"><svg viewBox="0 0 340 416" role="img" aria-label="'+lab+'">'+plant(blank)+inset(56,62,inset1())+inset(202,232,inset2(blank))+inset(334,360,inset3())+labels(blank)+'</svg></div>'}
 
 /* ---------- 文章 ---------- */
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
