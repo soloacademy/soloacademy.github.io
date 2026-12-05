@@ -37,7 +37,7 @@ function plant(bl){
  [[65,CR],[68.5,CB],[71.5,CB],[75,CR]].forEach(function(v){s+='<path d="M'+v[0]+',238 V103" fill="none" stroke="'+v[1]+'" stroke-width="1.6" stroke-linecap="round"/>'});
  s+=vessels(62,122,9,71,68.5,65,bl)+vessels(78,108,138,38,71.5,75,bl);
  /* 拡大する場所(点線の丸)と、拡大の丸へのつなぎ */
- [[112,66,155,56],[70,196,155,202],[110,300,155,334]].forEach(function(c){
+ [[112,66,150,56],[70,196,150,202],[110,300,150,334]].forEach(function(c){
   s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="10" fill="none" stroke="'+MUTED+'" stroke-width="1" stroke-dasharray="3 3"/>'+
    line(c[0]+10,c[1]+(c[3]-c[1])*.08,c[2],c[3],MUTED,1,true)});
  return s}
@@ -71,51 +71,45 @@ function inset3(){
   s+=line(195,y,195-len,y-4,INK,1,false,true)+line(215,y,215+len,y-4,INK,1,false,true)}
  return '<g transform="translate(0,19)">'+s+'</g>'}
 
-/* ---------- 名前の欄(右)と、葉脈(左) ---------- */
-var BW=56;
-/* id、名前、欄の左はし、線(出る点x,y、先x,y) */
+/* ---------- 名前の欄(右)と、葉脈(左)。拡大の丸は、0.8倍にして、左へ寄せる。名前の下に、はたらきを小さく書く(空欄の図には書かない) ---------- */
+var BW=56,X0=236,PT=15,SK=.8,CXN=190;
+function S(x,y,cy){return [CXN+SK*(x-CX),cy+SK*(y-cy)]}
+function inset(cy,body){return '<g transform="translate('+CXN+','+cy+') scale('+SK+') translate('+(-CX)+','+(-cy)+')">'+body+'</g>'}
+function Vt(t){return '<tspan class="v">'+t+'</tspan>'}
+function Mt(t){return '<tspan class="m">'+t+'</tspan>'}
+/* id、名前、名前の中心のy、はたらき(1行ずつ)、線の先 */
 var LB=[
- {id:"a1",nm:"気孔",x:259,y:16,tx:263,ls:[[259,16,207,54]]},
- {id:"a7",nm:"孔辺細胞",x:259,y:80,bw:64,fs:12,tx:263,ls:[[259,80,219,76],[259,80,191,82]]},
- {id:"a2",nm:"葉脈",x:4,y:14,tx:4,ls:[[32,26,34.7,95.7]]},
- {id:"a3",nm:"維管束",x:259,y:162,tx:263,ls:[[259,162,212,172]]},
- {id:"a5",nm:"師管",x:259,y:204,tx:263,ls:[[259,204,238,185]],c:"m"},
- {id:"a4",nm:"道管",x:259,y:246,tx:263,ls:[[259,246,207,226]],c:"v"},
- {id:"a6",nm:"根毛",x:259,y:326,tx:263,ls:[[259,326,233,331]]}];
+ {id:"a1",nm:"気孔",y:16,d:["気体の出入り口","葉の裏側に多い"],tg:[S(207,54,56)]},
+ {id:"a7",nm:"孔辺細胞",y:68,bw:64,d:["気孔を囲む細胞","開閉して気孔の","大きさを変える"],tg:[S(219,76,56),S(191,82,56)]},
+ {id:"a3",nm:"維管束",y:136,d:["道管と師管の束","内側が"+Vt("道管"),"外側が"+Mt("師管")],tg:[S(212,172,202)]},
+ {id:"a5",nm:"師管",y:202,c:"m",d:["葉でつくられた","栄養の通り道"],tg:[S(238,185,202)]},
+ {id:"a4",nm:"道管",y:256,c:"v",d:["根から吸い上げた","水や養分の通り道"],tg:[S(207,226,202)]},
+ {id:"a6",nm:"根毛",y:310,d:["根の先の細い毛","表面積を広げて","吸収効率を上げる"],tg:[S(233,331,334)]},
+ {id:"a2",nm:"葉脈",left:true,y:13,d:["葉の中の維管束","上側が"+Vt("道管"),"下側が"+Mt("師管")],tg:[[34.7,95.7]]}];
 function labels(blank){
  return LB.map(function(b){
-  var w=b.bw||BW,fs=b.fs||13,cx=b.x+w/2,ty=b.y+4.7,s=b.ls.map(function(l){return ld(l[0],l[1],l[2],l[3])}).join('');
-  if(blank)return s+'<g class="bl" data-b="'+b.id+'"><rect x="'+b.x+'" y="'+(b.y-12)+'" width="'+w+'" height="24" rx="4"/>'+
-   '<text class="bt" x="'+cx+'" y="'+n(ty)+'" font-size="'+fs+'" text-anchor="middle"></text>'+
-   '<text class="bm" x="'+(b.x+w+3)+'" y="'+n(ty)+'" font-size="13"></text></g>';
-  return s+T(b.tx,ty,13,b.nm,(b.c?b.c+" ":"")+"b")}).join('')}
+  var x=b.left?4:X0,w=b.bw||BW,cx=x+w/2,ty=b.y+4.7,sx,sy,s;
+  if(b.left){sx=32;sy=blank?b.y+12:ty+16+PT*(b.d.length-1)+5}else{sx=X0-5;sy=b.y}
+  s=b.tg.map(function(t){return ld(sx,sy,t[0],t[1])}).join('');
+  if(blank)return s+'<g class="bl" data-b="'+b.id+'"><rect x="'+x+'" y="'+(b.y-12)+'" width="'+w+'" height="24" rx="4"/>'+
+   '<text class="bt" x="'+cx+'" y="'+n(ty)+'" font-size="13" text-anchor="middle"></text>'+
+   '<text class="bm" x="'+(x+w+3)+'" y="'+n(ty)+'" font-size="13"></text></g>';
+  return s+T(x,ty,13,b.nm,(b.c?b.c+" ":"")+"b")+b.d.map(function(t,i){return T(x,ty+16+PT*i,12,t,"g")}).join('')}).join('')}
 
 function fig(blank){
  var base="植物のからだの図。左に、葉、茎、根のある植物。"+
   (blank?"茎の中は、左右の両側に、線が通る。葉に入ると、線は葉の上側と下側につながる。":"茎の中は、左右の両側に、内側が青、外側が赤の線が通る。葉に入ると、青い線は葉の上側、赤い線は葉の下側につながる。")+
-  "右に、拡大した丸が3つ、縦に並ぶ。上は葉の裏の拡大で、2つの細胞が輪のようにならび、真ん中にすき間がある。真ん中は茎の断面の拡大で、6つの維管束が輪のように並び"+(blank?"、":"、それぞれの外側が赤、内側が青。")+(blank?"":"")+
+  "その右に、拡大した丸が3つ、縦に並ぶ。上は葉の裏の拡大で、2つの細胞が輪のようにならび、真ん中にすき間がある。真ん中は茎の断面の拡大で、6つの維管束が輪のように並び"+(blank?"、":"、それぞれの外側が赤、内側が青。")+
   "下は根の先の拡大で、細い毛が出ている。",
   lab=blank?base+"気孔、孔辺細胞、葉脈、維管束、道管、師管、根毛の名前が空欄":
-  base+"輪をつくる2つの細胞が孔辺細胞、真ん中のすき間が気孔。左上の葉の線が葉脈。茎の断面では、外側が赤の師管、内側が青の道管。根の先の細い毛が根毛";
- return '<div class="fig"><svg viewBox="0 0 340 392" role="img" aria-label="'+lab+'">'+plant(blank)+inset1()+inset2(blank)+inset3()+labels(blank)+'</svg></div>'}
+  base+"各部分の名前の下に、はたらきが小さく書いてある。気孔は気体の出入り口で、葉の裏側に多い。孔辺細胞は気孔を囲む細胞で、開閉して気孔の大きさを変える。葉脈は葉の中の維管束で、上側が道管、下側が師管。維管束は道管と師管の束で、内側が道管、外側が師管。師管は葉でつくられた栄養の通り道。道管は根から吸い上げた水や養分の通り道。根毛は根の先の細い毛で、表面積を広げて吸収効率を上げる";
+ return '<div class="fig"><svg viewBox="0 0 340 392" role="img" aria-label="'+lab+'">'+plant(blank)+inset(56,inset1())+inset(202,inset2(blank))+inset(334,inset3())+labels(blank)+'</svg></div>'}
 
 /* ---------- 文章 ---------- */
 var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
-var Vc=function(t){return '<span class="v">'+t+'</span>'},Mc=function(t){return '<span class="m">'+t+'</span>'};
-/* 図の下に、小さく：つくりごとのはたらき(2-9と同じ形) */
-function rl(nm,c,t){return '<b'+(c?' class="'+c+'"':'')+'>'+nm+'</b><span>'+t+'</span>'}
-var ROLE='<div style="display:grid;grid-template-columns:max-content 1fr;column-gap:.7rem;row-gap:.3rem;align-items:baseline;margin:.5rem 0 .2rem;font-size:.8rem;line-height:1.7;color:var(--muted)">'+
- rl('気孔','',nw('酸素・二酸化炭素・水蒸気の')+nw('出入り口。')+nw('ふつう葉の裏側に多い'))+
- rl('孔辺細胞','',nw('気孔を囲む2つの細胞。')+nw('開閉して、')+nw('気孔の大きさを変える'))+
- rl('葉脈','',nw('維管束が葉で枝分かれしたもの。')+nw(Vc('上側が道管')+'、')+nw(Mc('下側が師管')))+
- rl('維管束','',nw('道管と師管が集まった束。')+nw('茎では、')+nw(Vc('内側が道管')+'、')+nw(Mc('外側が師管')))+
- rl('道管','v',nw('根から吸い上げた')+nw('水や養分の通り道'))+
- rl('師管','m',nw('葉でつくられた')+nw('栄養の通り道'))+
- rl('根毛','',nw('根の先端付近の細い毛。')+nw('表面積を広げて、')+nw('吸収効率を上げる'))+'</div>';
-
 var POINT='<p>'+nw('植物のからだには、')+nw('水や栄養の通り道と、')+nw('気体の出入り口があります。')+'</p>'+fig(false)+
- SM+'※ '+nw('右の丸は拡大した図です')+nw('(上から、葉の裏、茎の断面、根の先)。')+'</p>'+ROLE;
+ SM+'※ '+nw('右の丸は拡大した図です')+nw('(上から、葉の裏、茎の断面、根の先)。')+'</p>';
 
 var QBODY='<p>'+nw('植物のからだのつくりの名前を、')+nw('下の語群から選んで、')+nw('図の空欄に入れなさい。')+'</p>';
 var ANS={a1:"気孔",a2:"葉脈",a3:"維管束",a4:"道管",a5:"師管",a6:"根毛",a7:"孔辺細胞"};
