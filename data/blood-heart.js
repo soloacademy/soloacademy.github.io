@@ -1,5 +1,5 @@
 (function(){
-var INK="#26303b",BLUE="#1f5fa8",RED="#c2410c",GRAY="#8a949f",MUTED="#5d6874",FR="#fdefe8",FB="#e3edf8",FILL="#eceff2",HL="#cfd5db";
+var INK="#26303b",BLUE="#1f5fa8",RED="#c2410c",GRAY="#8a949f",MUTED="#5d6874",FILL="#eceff2",HL="#cfd5db";
 function n(v){return Math.round(v*10)/10}
 function T(x,y,size,txt,cls,anchor){return '<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+size+'"'+(anchor?' text-anchor="'+anchor+'"':'')+(cls?' class="'+cls+'"':'')+'>'+txt+'</text>'}
 /* 色つきの面の上の文字：まわりの白いふちを消す */
@@ -39,28 +39,26 @@ var HP=[
  ["M 404.4 316.5 L 404.4 58.5","#7f7f7f",6,0,1],
  ["M 403.8 55.8 L 391.6 64.4 C 387.9 67 384.9 69.1 381.7 71.1 C 378.6 73.1 376.9 73.9 372.8 76.5 C 368.7 79.1 363.1 82.5 357.1 86.7 C 351.2 91 337 102 337 102 C 329 108.2 318.4 115.8 308.9 123.7 C 299.4 131.6 287.4 142.7 280.1 149.5 C 272.9 156.4 270.6 159.2 265.4 164.8 C 260.2 170.4 254.4 175.9 248.8 183 C 243.2 190.1 236.6 200.5 231.9 207.5 C 227.1 214.5 223.9 218.8 220.4 225 C 216.9 231.2 213.6 238 210.8 244.8 C 208 251.6 204.8 260.9 203.5 265.8 C 202.1 270.7 202.5 272.4 202.8 274.1","#7f7f7f",6,0,1]];
 var HS=.42,HX=-2.2,HY=6.7;
-function hx(x){return n(HX+HS*x)}
-function hy(y){return n(HY+HS*y)}
-function heartLines(){
+function heartLines(g){
+ var kb=g?GRAY:BLUE,kr=g?GRAY:RED;
  var s='<g transform="translate('+HX+','+HY+') scale('+HS+')">';
  HP.forEach(function(p){s+='<path d="'+p[0]+'" transform="matrix(1,0,0,-1,0,540)" fill="'+(p[3]?"#fff":"none")+'" stroke="'+p[1]+'" stroke-width="'+p[2]+'" stroke-linecap="'+(p[4]?"round":"butt")+'" stroke-linejoin="round"/>'});
  /* 血液の流れの矢印：右心(青)と左心(赤) */
- s+='<g fill="none" stroke-width="10" stroke-linecap="round"><path d="M280,284 C280,336 346,346 356,276" stroke="'+BLUE+'"/><path d="M540,284 C540,336 474,346 464,276" stroke="'+RED+'"/></g>'+
-  '<polygon points="356,252 337,280 375,280" fill="'+BLUE+'"/><polygon points="464,252 445,280 483,280" fill="'+RED+'"/></g>';
+ s+='<g fill="none" stroke-width="10" stroke-linecap="round"><path d="M280,284 C280,336 346,346 356,276" stroke="'+kb+'"/><path d="M540,284 C540,336 474,346 464,276" stroke="'+kr+'"/></g>'+
+  '<polygon points="356,252 337,280 375,280" fill="'+kb+'"/><polygon points="464,252 445,280 483,280" fill="'+kr+'"/></g>';
  return s}
 function heart(mode){
- var b=mode==="blank",p=mode==="point",s=heartLines(),lab;
+ var b=mode==="blank",s=heartLines(b),lab;
  function nm(id,cx,cy,txt){return b?box(id,cx,cy,58,24,15):TN(cx,cy+5,15,txt,"b","middle")}
  function vn(id,cx,cy,pre,suf,c){return b?box(id,cx,cy,58,24,15):T(cx,cy+5,14,pre+'<tspan class="'+c+'">'+suf+'</tspan>',"b","middle")}
  s+=ld(58,35,69,42)+ld(284,35,272,42)+ld(141,14,156,37)+ld(199,14,183,38);
  s+=vn("h5",34,24,"大","静脈","v")+vn("h7",306,24,"肺","静脈","v")+vn("h6",112,14,"肺","動脈","m")+vn("h8",228,14,"大","動脈","m");
  s+=ld(63,105,96,105)+ld(63,178,112,176)+ld(277,105,237,105)+ld(277,178,216,179);
  s+=nm("h1",34,105,"右心房")+nm("h3",34,178,"右心室")+nm("h2",306,105,"左心房")+nm("h4",306,178,"左心室");
- if(p)s+=TN(34,198,10,"(壁が厚い)","g","middle")+TN(306,198,10,"(壁が最も厚い)","g","middle");
- s+=T(130,160,12,"静脈血","v b","middle")+T(200,160,12,"動脈血","m b","middle");
- lab="心臓の図。人の体から見た左右なので、図の左側が右、右側が左。心臓の上に、4本の血管が出入りしている。左上の血管が大静脈、中央の2本は、左が肺動脈、右が大動脈、右上の血管が肺静脈。"+
-  "左側の右心房と右心室の中には、静脈血を表す青い矢印、右側の左心房と左心室の中には、動脈血を表す赤い矢印がある。名前の中の動脈は赤、静脈は青で書いてある。"+
-  (b?"4つの部屋と4本の血管の名前は、8つとも空欄。":p?"右心室は壁が厚く、左心室は壁が最も厚い。":"");
+ if(!b)s+=T(130,160,12,"静脈血","v b","middle")+T(200,160,12,"動脈血","m b","middle");
+ lab=b?"心臓の図。人の体から見た左右なので、図の左側が右、右側が左。心臓の中に、4つの部屋と、血液の流れを表す灰色の矢印がある。心臓の上に、4本の血管が出入りしている。4つの部屋と4本の血管の名前は、8つとも空欄。":
+  "心臓の図。人の体から見た左右なので、図の左側が右、右側が左。心臓の上に、4本の血管が出入りしている。左上の血管が大静脈、中央の2本は、左が肺動脈、右が大動脈、右上の血管が肺静脈。"+
+  "左側の右心房と右心室の中には、静脈血を表す青い矢印、右側の左心房と左心室の中には、動脈血を表す赤い矢印がある。名前の中の動脈は赤、静脈は青で書いてある。";
  return svgY(0,224,lab,s)}
 
 /* ---------- 補充問題の模式図：血液が全身をめぐるようす。ア〜カ＝血管。hl＝答えの記号(解答の図で目立たせる) ---------- */
@@ -95,6 +93,8 @@ var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var HD='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hd(x,first){return '<h3 style="'+HD+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 var M=function(t){return '<span class="m">'+t+'</span>'},V=function(t){return '<span class="v">'+t+'</span>'};
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
+function j(){return Array.prototype.slice.call(arguments).map(nw).join('')}
 var IC1="data/blood-heart-redcell.png",IC2="data/blood-heart-platelet.png";
 var IC3="data/blood-heart-liver.png",IC4="data/blood-heart-lung.png";
 var GG="#5d6874";
@@ -103,49 +103,49 @@ var IC5=SV('<circle cx="32" cy="32" r="29" fill="'+GG+'"/><g fill="#fff"><circle
  IC6=SV('<path d="M14,9 H48 A6,6 0 0 1 48,21 H16 A6,6 0 0 0 16,33 H48 A6,6 0 0 1 48,45 H16 A6,6 0 0 0 16,57 H44" fill="none" stroke="'+GG+'" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'),
  IC7=SV('<path d="M44,5 C56,5 61,17 61,29 C61,45 53,57 41,57 C32,57 28,50 31,44 C33,40 34,38 32,35 C29,31 27,26 29,19 C31,11 36,5 44,5 Z" fill="'+GG+'"/><path d="M5,20 C14,20 22,24 33,26" fill="none" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round"/><path d="M5,38 C14,38 22,34 33,32" fill="none" stroke="#1f5fa8" stroke-width="4.5" stroke-linecap="round"/><path d="M38,53 C36,58 36,60 40,61" fill="none" stroke="'+GG+'" stroke-width="4.5" stroke-linecap="round"/>');
 var GRD='display:grid;grid-template-columns:max-content 2rem 1fr;column-gap:.6rem;row-gap:.9rem;align-items:center;margin:.8rem 0';
-function gr(a,c,u,gap,w){
+function gr(a,c,u,w){
  return '<b style="white-space:nowrap">'+a+'</b>'+
   '<span style="display:flex;justify-content:center">'+(u?'<img src="'+u+'" alt="" aria-hidden="true" style="width:'+(w||'1.5rem')+';height:auto">':'')+'</span>'+
   '<span style="font-size:.88rem;line-height:1.6">'+c+'</span>'}
 var TB='<div style="'+GRD+'">'+
  gr('赤血球','酸素を運ぶ<br><span style="white-space:nowrap">(ヘモグロビン</span><wbr><span style="white-space:nowrap">＝赤い色素)</span>',IC1)+gr('白血球','<span style="white-space:nowrap">菌やウイルスを</span><wbr><span style="white-space:nowrap">分解する</span>',IC5)+gr('血小板','<span style="white-space:nowrap">出血時に</span><wbr><span style="white-space:nowrap">血を固める</span>',IC2)+
- gr('血しょう','いろいろな物質を運ぶ<br><span style="white-space:nowrap">(栄養、</span><wbr><span style="white-space:nowrap">二酸化炭素、</span><wbr><span style="white-space:nowrap">不要物など)</span>',null,1)+'</div>';
+ gr('血しょう','いろいろな物質を運ぶ<br><span style="white-space:nowrap">(栄養、</span><wbr><span style="white-space:nowrap">二酸化炭素、</span><wbr><span style="white-space:nowrap">不要物など)</span>',null)+'</div>';
 
 var ORG='<div style="'+GRD+'">'+
- gr('肺','<span style="white-space:nowrap">酸素をとり入れ、</span><wbr><span style="white-space:nowrap">二酸化炭素を出す</span>',IC4,0,'1.9rem')+gr('小腸','<span style="white-space:nowrap">消化した</span><wbr><span style="white-space:nowrap">栄養分を吸収する</span>',IC6)+
- gr('肝臓','栄養分をたくわえる<br><span style="white-space:nowrap">アンモニアを、</span><wbr><span style="white-space:nowrap">害の少ない尿素に変える</span><br>胆汁をつくる',IC3,0,'1.9rem')+
+ gr('肺','<span style="white-space:nowrap">酸素をとり入れ、</span><wbr><span style="white-space:nowrap">二酸化炭素を出す</span>',IC4,'1.9rem')+gr('小腸','<span style="white-space:nowrap">消化した</span><wbr><span style="white-space:nowrap">栄養分を吸収する</span>',IC6)+
+ gr('肝臓','栄養分をたくわえる<br><span style="white-space:nowrap">アンモニアを、</span><wbr><span style="white-space:nowrap">害の少ない尿素に変える</span><br>胆汁をつくる',IC3,'1.9rem')+
  gr('腎臓','<span style="white-space:nowrap">血液から、</span><wbr><span style="white-space:nowrap">尿素などの不要物を</span><wbr><span style="white-space:nowrap">こし出して、</span><wbr><span style="white-space:nowrap">尿をつくる</span>',IC7)+'</div>';
 
 var POINT=hd('血液',true)+
  TB+
- SM+'※ 血しょうは、液体の成分です。その一部が血管からしみ出ると、<b style="color:var(--ink);font-size:1.05rem">組織液</b>になります。</p>'+
+ SM+'※ '+j('血しょうは、','液体の成分です。','その一部が血管から','しみ出ると、','<b>組織液</b>になります。')+'</p>'+
  hd('心臓')+
- '<p>心臓から出る血管を<b>動脈</b>、心臓に入る血管を<b>静脈</b>といいます。'+M('動脈血')+'は酸素が多い血液、'+V('静脈血')+'は酸素が少ない血液です。</p>'+heart("point")+
- SM+'※ 図は、体の正面から見た心臓です。そのため、右心房と右心室は、図の左側にあります。<br>※ 肺動脈には静脈血、肺静脈には動脈血が流れます。名前と中身が、逆になっています。</p>'+
+ '<p>'+j('心臓から出る血管を<b>動脈</b>、','心臓に入る血管を<b>静脈</b>といいます。',M('動脈血')+'は酸素が多い血液、',V('静脈血')+'は酸素が少ない血液です。')+'</p>'+heart("point")+
+ SM+'※ '+j('図は、体の正面から見た心臓です。','そのため、','右心房と右心室は、','図の左側にあります。')+'<br>※ '+j('壁は、','右心室が厚く、','左心室が最も厚いです。')+'<br>※ '+j('肺動脈には静脈血、','肺静脈には動脈血が流れます。','動脈なのに静脈血、','静脈なのに動脈血です。')+'</p>'+
  hd('臓器のはたらき')+
- '<p>血液は、全身をめぐる間に、いろいろな臓器を通ります。</p>'+ORG+
+ '<p>'+j('血液は、','全身をめぐる間に、','いろいろな臓器を通ります。')+'</p>'+ORG+
  hd('血液の流れ')+
- '<p>心臓から肺を通って心臓にもどる流れを<b>肺循環</b>、心臓から全身を通って心臓にもどる流れを<b>体循環</b>といいます。</p>'+flow()+
- SM+'※ 矢印の赤は動脈血、青は静脈血です。名前の赤は動脈、青は静脈です。</p>';
+ '<p>'+j('心臓から肺を通って','心臓にもどる流れを','<b>肺循環</b>、','心臓から全身を通って','心臓にもどる流れを','<b>体循環</b>といいます。')+'</p>'+flow()+
+ SM+'※ '+j('矢印の赤は動脈血、','青は静脈血です。','名前の赤は動脈、','青は静脈です。')+'</p>';
 
-var TIGHT='<style>.mx{font-size:.9rem}.mx th,.mx td{padding-left:.15rem;padding-right:.15rem}.mx th{font-size:.72rem}.mx button.dot{width:1.9rem}.mx td:first-child{padding-right:.4rem}</style>';
+var TIGHT='<style>.mx{font-size:.9rem}.mx th,.mx td{padding-left:.15rem;padding-right:.15rem}.mx th{font-size:.75rem}.mx button.dot{width:1.9rem}.mx td:first-child{padding-right:.4rem}</style>';
 var QBODY=TIGHT+'<p>血液と心臓について、答えなさい。</p>';
 var BL=["赤血球","白血球","血小板","血しょう"];
 var ANS8={h1:"右心房",h2:"左心房",h3:"右心室",h4:"左心室",h5:"大静脈",h6:"肺動脈",h7:"肺静脈",h8:"大動脈"};
 var CH=["肺動脈","右心室","大静脈","左心房","腎静脈","大動脈","右心房","肝静脈","肺静脈","左心室"];
 
-var ANS='<p>(1) 酸素を運ぶ：<b>赤血球</b><br>　　血を固める：<b>血小板</b><br>　　菌を分解：<b>白血球</b><br>　　栄養を運ぶ：<b>血しょう</b><br>　　液体成分：<b>血しょう</b></p>'+
+var ANS='<div style="display:grid;grid-template-columns:2.4rem 1fr;margin:.7rem 0"><span>(1)</span><span>酸素を運ぶ：<b>赤血球</b><br>血を固める：<b>血小板</b><br>菌を分解：<b>白血球</b><br>栄養を運ぶ：<b>血しょう</b><br>液体成分：<b>血しょう</b></span></div>'+
  '<p>(2)</p>'+heart("ans");
 
-var SBODY=TIGHT+'<p>図は、血液が全身をめぐるようすを、簡単に表した模式図です。矢印は、血液の流れる向きです。ア〜カは、血管です。</p>'+body(null);
-var SHEAD='丸をタップして、ア〜カから選びなさい。<br>(1) 食後、栄養分が最も多い<span style="white-space:nowrap">血液が流れる血管</span><br>(2) 尿素が最も少ない血液が流れる血管<br>(3) 静脈血が流れる動脈<br>(4) 動脈血が流れる静脈';
+var SBODY=TIGHT+'<p>'+j('図は、','血液が全身をめぐるようすを、','簡単に表した模式図です。','矢印は、','血液の流れる向きです。','ア〜カは、血管です。')+'</p>'+body(null);
+var SHEAD=j('丸をタップして、','ア〜カから選びなさい。')+'<br>(1) '+j('食後、栄養分が最も多い','血液が流れる血管')+'<br>(2) '+j('尿素が最も少ない','血液が流れる血管')+'<br>(3) 静脈血が流れる動脈<br>(4) 動脈血が流れる静脈';
 var AB=["ア","イ","ウ","エ","オ","カ"];
 var SOL2=body("アイオカ")+
- '<p>(1) <b>オ</b>：小腸で吸収された、ブドウ糖やアミノ酸が、肝臓へ向かう血管に入る。</p>'+
- SM+'※ 肝臓には、大動脈からも血管が来ています。栄養分が多いのは、小腸から来る血管(オ)です。</p>'+
- '<p>(2) <b>カ</b>：不要な尿素は、腎臓でこし出されて、尿になる。腎臓から出る血管で、最も少ない。</p>'+
- '<p>(3) <b>ア</b>：肺動脈。動脈で、静脈血が流れるのは、肺動脈だけ。</p>'+
- '<p>(4) <b>イ</b>：肺静脈。静脈で、動脈血が流れるのは、肺静脈だけ。</p>';
+ '<p>(1) <b>オ</b>：'+j('小腸で吸収された、','ブドウ糖やアミノ酸が、','肝臓へ向かう血管に入る。')+'</p>'+
+ SM+'※ '+j('肝臓には、','大動脈からも','血管が来ています。','栄養分が多いのは、','小腸から来る血管(オ)です。')+'</p>'+
+ '<p>(2) <b>カ</b>：'+j('不要な尿素は、','腎臓でこし出されて、','尿になる。','腎臓から出る血管で、最も少ない。')+'</p>'+
+ '<p>(3) <b>ア</b>：'+j('肺動脈。','動脈で、','静脈血が流れるのは、肺動脈だけ。')+'</p>'+
+ '<p>(4) <b>イ</b>：'+j('肺静脈。','静脈で、','動脈血が流れるのは、肺静脈だけ。')+'</p>';
 
 window.UNIT={
 no:"2-14",title:"血液と心臓",
@@ -153,12 +153,12 @@ sections:[
 {type:"text",point:true,title:"厳選ポイント",html:POINT},
 {type:"problem",title:"問題",body:QBODY,
  parts:[
-  {head:"(1) あてはまる成分を、丸をタップして選びなさい。",label:"酸素を運ぶ",type:"choice",choices:BL,accept:["赤血球"]},
+  {head:'(1) '+j('あてはまる成分を、','丸をタップして選びなさい。'),label:"酸素を運ぶ",type:"choice",choices:BL,accept:["赤血球"]},
   {label:"血を固める",type:"choice",choices:BL,accept:["血小板"]},
   {label:"菌を分解",type:"choice",choices:BL,accept:["白血球"]},
   {label:"栄養を運ぶ",type:"choice",choices:BL,accept:["血しょう"]},
   {label:"液体成分",type:"choice",choices:BL,accept:["血しょう"]},
-  {head:"(2) 心臓の図の空欄に入る名前を、下の語群から選びなさい。",type:"tree",svg:heart("blank"),answers:ANS8,choices:CH}
+  {head:'(2) '+j('心臓の図の空欄に','入る名前を、','下の語群から選びなさい。'),type:"tree",svg:heart("blank"),answers:ANS8,choices:CH}
  ]},
 {type:"answer",html:ANS},
 {type:"problem",title:"補充問題",body:SBODY,
