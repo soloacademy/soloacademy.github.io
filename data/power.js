@@ -47,26 +47,19 @@ function figPower(){
    T(X[i],210,12,i?"暗い":"明るい","g","middle")}
  return figBox(0,218,"電球の図。同じ電球のアイコンが2つ並ぶ。左は100V-100Wの電球で、光の点が7個あり、明るい。式は、100V × □ ＝ 100Wで、□に入る流れる電流は1A。右は100V-40Wの電球で、光の点が5個あり、暗い。光の点は、上と、左下と右下、その間に1つずつ。式は、100V × □ ＝ 40Wで、□に入る流れる電流は0.4A。電力が大きいほど、明るい",s)}
 
-/* ---------- 熱量(J)：電熱線で水が温まる ---------- */
-function ar(x,y1,y2){return line(x,y1,x,y2,RED,1.5)+'<path d="M'+(x-4)+','+(y2+6)+' L'+x+','+y2+' L'+(x+4)+','+(y2+6)+'" fill="none" stroke="'+RED+'" stroke-width="1.5"/>'}
-function ld(x1,y1,x2,y2){return line(x1,y1,x2,y2,INK,1)+'<circle cx="'+x2+'" cy="'+y2+'" r="2.5" fill="'+INK+'"/>'}
-function figHeat(){
- var s='<rect x="71" y="72" width="178" height="57" fill="#cfe0f3"/>'+
-  '<path d="M70,48 V130 H250 V48" fill="none" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>'+
-  /* 電熱線(コイル)と、外へ出る2本の線 */
-  line(90,112,90,34,INK,1.5)+line(150,112,150,34,INK,1.5)+
-  '<circle cx="90" cy="34" r="3" fill="'+INK+'"/><circle cx="150" cy="34" r="3" fill="'+INK+'"/>'+
-  '<path d="M90,112 L95,104 L105,120 L115,104 L125,120 L135,104 L145,120 L150,112" fill="none" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>'+
-  /* 熱(赤い矢印) */
-  ar(105,100,90)+ar(120,100,90)+ar(135,100,90)+TN(120,85,12,"熱量(J)","m b","middle")+
-  /* 温度計 */
-  '<rect x="201" y="30" width="8" height="82" rx="4" fill="#fff" stroke="'+INK+'" stroke-width="1.2"/>'+
-  '<circle cx="205" cy="118" r="7" fill="'+RED+'" stroke="'+INK+'" stroke-width="1.2"/>'+
-  line(205,118,205,62,RED,3)+
-  line(90,34,90,16,INK,1.5)+line(90,16,118,16,INK,1.5)+line(118,8,118,24,INK,1.5)+line(124,11,124,21,INK,1.5)+line(124,16,150,16,INK,1.5)+line(150,16,150,34,INK,1.5)+
-  T(4,117,13,"電熱線","b")+ld(48,113,92,113)+
-  T(262,64,13,"温度計","b")+ld(258,60,211,62);
- return figBox(4,140,"熱量の図。水の入った容器の中に、電熱線と温度計がある。電熱線の2本の線は、上で電池につながっている。電熱線に電流を流すと、熱が出て、水が温まる。温度計の液が上がる。熱の量の単位はジュール(J)",s)}
+/* ---------- 電力量(J)：電球 × 時計(秒) ＝ 電力量 ---------- */
+function figJ(){
+ var s=
+  '<image href="'+IB+'" x="25" y="6" width="76" height="76"/>'+
+  T(63,106,18,"20W","m b","middle")+
+  T(118,60,22,"×","b","middle")+
+  '<circle cx="175" cy="52" r="26" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/>'+
+  line(175,28,175,33,INK,1.5)+line(175,71,175,76,INK,1.5)+line(151,52,156,52,INK,1.5)+line(194,52,199,52,INK,1.5)+
+  line(175,52,175,37,INK,2)+line(175,52,188,59,INK,1.5)+
+  T(175,106,18,"15秒","v b","middle")+
+  T(232,60,22,"＝","b","middle")+
+  T(285,59,20,"300J","m b","middle");
+ return figBox(0,116,"電力量(J)の図。左は20Wの電球。その右に、かけ算の記号と、15秒を表す時計。さらに右に、等号と300J。電力量(J)は、電力に、使った時間(秒)をかけたもの",s)}
 
 /* ---------- 電力量(Wh)：家電(ドライヤー) × 時計 ＝ 電力量 ---------- */
 function figWh(){
@@ -101,19 +94,13 @@ var POINT=
  '<p>'+nw('電力は、')+nw('1秒あたりに消費される')+nw('電気エネルギーの量です。')+nw('単位は、')+nw('W(ワット)です。')+'</p>'+
  tri({t:NV,l:NR,r:NA}).replace('width:12rem','width:14rem')+
  SM+'※ '+nw('オームの法則は、')+nw('2-16で学びました。')+'</p>'+
- '<p>'+nw('Ω＝V÷A の÷を、')+nw('×にかえると、')+nw('電力の式になります。')+'</p>'+
  F('<span style="color:var(--muted)">①</span> '+nw('Ω(抵抗)')+' ＝ '+nw('V(電圧)')+' '+M('<b>÷</b>')+' '+nw('A(電流)')+'<br><span style="color:var(--muted)">②</span> '+nw(M('W(電力)'))+' ＝ '+nw('V(電圧)')+' '+M('<b>×</b>')+' '+nw(V('A(電流)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
  '<p>'+nw('(例) 100Vの電源に、')+nw('100Wと40Wの電球を')+nw('つなぐ。')+'</p>'+
  figPower()+
- hd('電力量(J)')+
- '<p>'+nw('電力(W)に、')+nw('使った時間(秒)をかけたものが、')+nw('<b>電力量(J)</b>です。')+'</p>'+
- '<p>'+nw('③ J ＝ W × 何だっけ？')+'</p>'+
- F('<span style="color:var(--muted)">③</span> '+nw(M('J(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('秒(時間)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
- figHeat()+
- '<p>'+nw('(例) 20W × 15秒 ＝ <b>300J</b>')+'</p>'+
- hd('電力量(Wh)')+
- '<p>'+nw('時間を、')+nw('秒でなく、')+nw('時間(h)ではかると、')+nw('電力量は、')+nw('<b>Wh</b>で表せます。')+'</p>'+
- F('<span style="color:var(--muted)">④</span> '+nw(M('Wh(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('h(時間)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
+ hd('電力量')+
+ '<p>'+nw('電力(W)に、')+nw('使った時間をかけたものが、')+nw('<b>電力量</b>です。')+nw('時間を秒ではかると')+nw('<b>J</b>、')+nw('時間(h)ではかると')+nw('<b>Wh</b>で表します。')+'</p>'+
+ F('<span style="color:var(--muted)">③</span> '+nw(M('J(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('秒(時間)'))+'<br><span style="color:var(--muted)">④</span> '+nw(M('Wh(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('h(時間)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
+ figJ()+
  figWh()+
  F('1Wh ＝ 3600J')+
  SM+'※ '+nw('③のJの式を忘れたら、')+nw('先に④のWhの式を')+nw('思い出します。')+nw('Wh ＝ W × h だから、')+nw('hを秒にかえて、')+nw('J ＝ W × 秒です。')+nw('1h ＝ 3600秒です。')+'</p>';
