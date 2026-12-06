@@ -17,6 +17,11 @@ function box(id,cx,cy,w,h,fs){
 function node(mode,id,cx,cy,w,h,fs,txt,cls){
  if(mode==="blank")return box(id,cx,cy,w,h,fs);
  return '<rect x="'+n(cx-w/2)+'" y="'+n(cy-h/2)+'" width="'+w+'" height="'+h+'" rx="4" fill="#fff" stroke="'+GRAY+'" stroke-width="1.2"/>'+TN(cx,cy+fs*.36,fs,txt,cls,"middle")}
+/* 大脳の枠：名前が見える版では、参考の図と同じ大脳のアイコンを上に置く。空欄版には入れない（答えが分かってしまうため） */
+function nodeBrain(mode){
+ if(mode==="blank")return box("a4",298,92,60,100,13);
+ return '<rect x="268" y="42" width="60" height="100" rx="4" fill="#fff" stroke="'+GRAY+'" stroke-width="1.2"/>'+
+  im(ICB,276,56,44,34)+TN(298,122,13,"大脳","b","middle")}
 function lab(mode,id,cx,cy,w,txt){return mode==="blank"?box(id,cx,cy,w,22,13):T(cx,cy+5,13,txt,"b","middle")}
 
 /* ---------- 神経の図：左＝感覚器官・運動器官、まん中＝末梢神経(点線の枠)、右＝中枢神経(灰色の面)
@@ -32,7 +37,7 @@ function nerve(mode){
   node(mode,"a1",34,62,60,26,12,"感覚器官","b")+arr(66,56,86,56,BLUE)+arr(66,68,86,68,RED)+
   node(mode,"a2",120,62,64,26,13,"感覚神経","b")+arr(154,56,174,56,BLUE)+arr(154,68,174,68,RED)+
   node(mode,"a3",206,92,60,100,13,"脊髄","b")+
-  node(mode,"a4",298,92,60,100,13,"大脳","b")+
+  nodeBrain(mode)+
   node(mode,"a5",120,122,64,26,13,"運動神経","b")+
   node(mode,"a6",34,122,60,26,12,"運動器官","b")+
   /* 反射(赤)：脊髄の中で折り返す */
