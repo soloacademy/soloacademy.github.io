@@ -37,7 +37,8 @@ function figPower(){
  var X=[85,255],W=["100","40"],A=["1","0.4"],G=[[0,45,-45,90,-90,135,-135],[-135,-67.5,0,67.5,135]],s='',i,x1,y=176;
  for(i=0;i<2;i++){x1=X[i]-45;
   s+='<image href="'+IB+'" x="'+(X[i]-50)+'" y="26" width="100" height="100"/>'+dots(X[i],57,G[i])+
-   T(X[i],154,16,'100V-<tspan class="m">'+W[i]+'W</tspan>',"b","middle")+
+   /* 電球の表示(定格)：式より小さい文字にして、電球のそばの表示に見せる */
+   T(X[i],152,12,'100V-<tspan class="m">'+W[i]+'W</tspan>',null,"middle")+
    /* 100V × □ ＝ ○W：□に、流れる電流を入れる */
    T(x1,y,13,"100V",null,"end")+T(x1+12,y,13,"×",null,"middle")+
    '<rect x="'+(x1+22)+'" y="'+(y-16)+'" width="36" height="22" rx="4" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>'+
