@@ -14,7 +14,7 @@ function flask(cx,y0,o){
  var W=60,H=64,x=cx-W/2,s='',i;
  s+='<rect x="'+n(x)+'" y="'+(y0+34)+'" width="'+W+'" height="'+(H-34)+'" fill="'+LIQ+'"/>'+
   '<path d="M'+n(x)+','+y0+' V'+(y0+H)+' H'+n(x+W)+' V'+y0+'" fill="none" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>'+
-  TN(cx,y0+45,12,"塩酸",null,"middle");
+  (o.nolabel?'':TN(cx,y0+45,12,"塩酸",null,"middle"));
  if(o.stone)[[-15,-4],[0,-4],[14,-4],[-7,-9]].forEach(function(p){
   s+='<ellipse cx="'+n(cx+p[0])+'" cy="'+(y0+H+p[1])+'" rx="6" ry="3.5" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="1"/>'});
  if(o.lid)s+='<rect x="'+n(x-3)+'" y="'+(y0-6)+'" width="'+(W+6)+'" height="6" fill="'+GRAY+'" stroke="'+INK+'" stroke-width="1.2"/>';
@@ -26,7 +26,7 @@ function flask(cx,y0,o){
 /* 厳選ポイントの図：反応前(密閉)→反応後(密閉)→ふたを開けた(数字なし)。石灰石は反応前だけ(完全に反応して残らない) */
 function figPoint(){
  var y0=68,X=[52,152,258],s=T(X[0],20,13,"反応前(密閉)","b","middle")+T(X[1],20,13,"反応後(密閉)","b","middle")+T(X[2]+14,20,13,"ふたを開けた","b","middle")+
-  flask(X[0],y0,{lid:true,stone:true})+flask(X[1],y0,{lid:true,gas:"in"})+flask(X[2],y0,{open:true,gas:"out"})+
+  flask(X[0],y0,{lid:true,stone:true})+flask(X[1],y0,{lid:true,gas:"in",nolabel:true})+flask(X[2],y0,{open:true,gas:"out",nolabel:true})+
   right(X[0]+36,X[1]-36,y0+30)+right(X[1]+36,X[2]-36,y0+30)+
   line(X[0]+14,y0+60,X[0]+36,y0+78,INK,1)+'<circle cx="'+(X[0]+14)+'" cy="'+(y0+60)+'" r="2.5" fill="'+INK+'"/>'+T(X[0]+38,y0+83,12,"石灰石","g")+
   T(102,170,14,"質量は変わらない","b","middle")+T(X[2],170,14,'質量が<tspan class="m">減る</tspan>',"b","middle");
@@ -35,7 +35,7 @@ function figPoint(){
 /* 問題・解答の図：反応前(500g)→反応後(密閉)→ふたを開けた(495g)。show＝答えを入れる */
 function figQ(show){
  var y0=68,X=[52,152,258],s=T(X[0],20,13,"反応前(密閉)","b","middle")+T(X[1],20,13,"反応後(密閉)","b","middle")+T(X[2]+14,20,13,"ふたを開けた","b","middle")+
-  flask(X[0],y0,{lid:true,stone:true})+flask(X[1],y0,{lid:true,gas:"in"})+flask(X[2],y0,{open:true,gas:"out"})+
+  flask(X[0],y0,{lid:true,stone:true})+flask(X[1],y0,{lid:true,gas:"in",nolabel:true})+flask(X[2],y0,{open:true,gas:"out",nolabel:true})+
   right(X[0]+36,X[1]-36,y0+30)+right(X[1]+36,X[2]-36,y0+30)+
   T(X[0],154,17,"500g","b","middle")+T(X[1],154,17,show?"500g":"(1)","b","middle")+T(X[2],154,17,"495g","b","middle");
  if(show)s+=T(X[2],178,14,"5g逃げた","b","middle");
