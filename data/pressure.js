@@ -29,14 +29,15 @@ function figUnit(){
   T(170,80,14,"0.3m × 0.4m","v b","middle")+T(170,108,16,"＝ 0.12m²","v b","middle");
  return svg(144,"縦30cm、横40cmの長方形の図。縦は30cm、つまり0.3m。横は40cm、つまり0.4m。面積は、0.3m×0.4mで、0.12m²",s)}
 
-/* ---------- 問題の図：床に置いた直方体(縮尺 1cm＝4px) ---------- */
+/* ---------- 問題の図：床に置いた直方体(縮尺 1cm＝4px)。点線＝見えない底の面(床に接する面) ---------- */
 function fig1(a){
- var x0=118,yb=110,w=200,h=60,d=80,s=L(60,yb,332,yb,GRAY,1.2)+bx(x0,yb,w,h,d)+
-  T(x0+w/2,yb-h/2+6,18,a?"8N":"800g",a?"m b":"b","middle")+
-  T(x0+w/2,132,14,a?"横 0.5m":"横 50cm",a?"v b":"b","middle")+
-  T(64,92,14,a?"縦 0.2m":"縦 20cm",a?"v b":"b","end");
- if(a)s+=T(170,158,15,"面積 0.1m²","v b","middle")+T(170,180,15,"圧力 80Pa","b","middle");
- return svg(a?190:146,a?"直方体の図に、答えを書き込んだ図。質量800gは、力8N。横は0.5m、縦は0.2mで、面積は0.1m²。圧力は80Pa":"床に置いた直方体の図。直方体の中に、質量800gと書いてある。床に接する面は、横50cm、縦20cm",s)}
+ var x0=118,yb=110,w=200,h=60,d=80,ox=.6*d,oy=.45*d,
+  s=L(60,yb,332,yb,GRAY,1.2)+bx(x0,yb,w,h,d)+
+  '<path d="M'+n(x0-ox)+','+n(yb-oy)+' H'+n(x0+w-ox)+' L'+(x0+w)+','+yb+'" fill="none" stroke="'+GRAY+'" stroke-width="1.2" stroke-dasharray="4 3"/>'+
+  T(x0+w/2,100,18,a?"8N":"800g","b","middle")+
+  T(x0+w/2,132,14,a?"横 0.5m":"横 50cm","b","middle")+
+  T(64,92,14,a?"縦 0.2m":"縦 20cm","b","end");
+ return svg(146,a?"直方体の図に、単位をそろえた値を書き込んだ図。質量800gは、力8N。床に接する面は、横0.5m、縦0.2m。点線は、見えない底の面":"床に置いた直方体の図。直方体の中に、質量800gと書いてある。床に接する面(点線)は、横50cm、縦20cm",s)}
 
 /* ---------- 補充の図：直方体(4cm×5cm×10cm)の置き方3つ(縮尺 1cm＝6px) ---------- */
 function figSupp(a){
@@ -45,10 +46,10 @@ function figSupp(a){
   s=L(6,yb,334,yb,GRAY,1.2),i,b,ox,x0;
  for(i=0;i<3;i++){b=B[i];ox=.6*b[2];x0=CX[i]-b[0]/2+ox/2;
   s+=bx(x0,yb,b[0],b[1],b[2])+T(CX[i],16,16,LT[i],"b","middle");
-  if(a){s+=T(CX[i],122,13,"面積 "+b[4],"v b","middle")+T(CX[i],142,13,"圧力 "+b[5],"b","middle");
+  if(a){s+=T(CX[i],122,13,"面積 "+b[4],null,"middle")+T(CX[i],142,13,"圧力 "+b[5],i===1?"b":null,"middle");
    if(i===1)s+='<rect x="'+(CX[i]-52)+'" y="128" width="104" height="19" rx="6" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
   else s+=T(CX[i],122,13,"底面 "+b[3],null,"middle")}
- if(a)s+=T(4,16,14,"力 6N","m b");
+ if(a)s+=T(4,16,14,"力 6N","b");
  return svg(a?156:134,a?"同じ直方体の置き方3つ。力は6N。アは、面積0.005m²で、圧力1200Pa。イは、面積0.002m²で、圧力3000Pa。イの圧力を四角で囲んである。ウは、面積0.004m²で、圧力1500Pa":"同じ直方体の置き方3つ。アは、底面が5cm×10cm。イは、底面が4cm×5cm。ウは、底面が4cm×10cm",s)}
 
 /* ---------- 文章 ---------- */
@@ -57,24 +58,28 @@ var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 function nw(t){return '<span style="white-space:nowrap">'+t+'</span>'}
 var M=function(t){return '<b class="m">'+t+'</b>'},V=function(t){return '<b class="v">'+t+'</b>'};
+/* 解答：番号の列と中身の列(式→代入)。①②③は小さい灰色 */
+function ql(k,rows){return '<div style="display:grid;grid-template-columns:2.4rem 1fr;margin:.7rem 0"><span>'+k+'</span><span>'+rows.map(nw).join('<br>')+'</span></div>'}
+var MK=function(t){return '<span style="color:var(--muted);font-size:.8rem;margin-right:.3rem">'+t+'</span>'};
 
 var POINT=hdg('圧力',true)+
  '<p>'+nw('面を押す力の大きさを、')+nw('面積あたりで表したものを、')+nw('<b>圧力</b>といいます。')+'</p>'+
  '<div class="formula" style="white-space:normal;padding:.8rem 1rem"><span style="font-size:.95rem">圧力(Pa) ＝ <span class="m">力(N)</span> ÷ <span class="v">面積(m²)</span></span></div>'+
- SM+'※ '+nw('Pa(パスカル)は、')+nw('N/m² のことです。')+'</p>'+
- '<p>'+nw('力が同じなら、')+nw('面積が小さいほど、')+nw('圧力は大きくなります。')+'<br>'+nw('面積が同じなら、')+nw('力が大きいほど、')+nw('圧力は大きくなります。')+'</p>'+figMean()+
+ SM+'※ '+nw('Pa(パスカル)は、')+nw('N/m² のことです。')+'</p>'+figMean()+
  hdg('単位変換')+
  '<p>'+M('力')+'：'+nw('100gを1Nとして、')+nw('Nにします。')+'<br>例：300g ＝ 3N</p>'+
- SM+'※ '+nw('地球上で、')+nw('100gの物体にはたらく重力が、')+nw('約1Nです。')+'</p>'+
- '<p>'+V('面積')+'：'+nw('縦と横を、mにしてから、')+nw('かけます。')+'</p>'+figUnit()+
- SM+'※ '+nw('別の方法として、')+nw('cm²のまま面積を求めて、')+nw('10000でわっても、')+nw('同じ0.12m²です。')+'</p>';
+ SM+'※ '+nw('地球上で、100gの物体に')+nw('はたらく重力が、約1Nです。')+'</p>'+
+ '<p>'+V('面積')+'：'+nw('縦と横を、')+nw('mにしてから、かけます。')+'</p>'+figUnit();
 
 var QBODY='<p>'+nw('図のように、')+nw('質量800gの直方体を、')+nw('水平な床に置いた。')+nw('100g＝1Nとして、')+nw('(1)〜(3)を求めなさい。')+'</p>'+fig1(false);
-var ANS='<p>'+nw('単位を、Nとmにそろえてから、')+nw('圧力を求めます。')+'</p>'+fig1(true)+
- '<p>(1) '+M('力')+'：800 ÷ 100 ＝ '+M('8N')+'<br>(2) '+V('面積')+'：0.2m × 0.5m ＝ '+V('0.1m²')+'<br>(3) 圧力：<span class="m">8N</span> ÷ <span class="v">0.1m²</span> ＝ <b>80Pa</b></p>';
+var ANS=fig1(true)+
+ ql('(1)',['力(N) ＝ 質量(g) ÷ 100','＝ 800 ÷ 100 ＝ <b>8N</b>'])+
+ ql('(2)',['面積 ＝ 縦 × 横','＝ 0.2m × 0.5m ＝ <b>0.1m²</b>'])+
+ ql('(3)',['圧力 ＝ 力 ÷ 面積','＝ 8N ÷ 0.1m² ＝ <b>80Pa</b>']);
 var SBODY='<p>'+nw('質量600gの直方体を、')+nw('水平な床に、')+nw('ア〜ウのように置いた。')+nw('100g＝1Nとして、')+nw('(1)(2)に答えなさい。')+'</p>'+figSupp(false);
-var SOL='<p>'+nw('力は、600g ＝ ')+M('6N')+nw('です。')+nw('面積を、m²にして、')+nw('圧力を比べます。')+'</p>'+figSupp(true)+
- '<p>(1) '+nw('面積が小さいほど、')+nw('圧力は大きいので、')+'<b>イ</b><br>(2) <span class="m">6N</span> ÷ <span class="v">0.002m²</span> ＝ <b>3000Pa</b></p>';
+var SOL=figSupp(true)+
+ ql('(1)',['面積が最小の<b>イ</b>'])+
+ ql('(2)',[MK('①')+'力：600÷100＝6N',MK('②')+'面積：0.04m×0.05m＝0.002m²',MK('③')+'圧力：6N÷0.002m²＝<b>3000Pa</b>']);
 
 window.UNIT={
 no:"2-19",title:"圧力",
