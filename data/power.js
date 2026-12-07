@@ -20,7 +20,7 @@ function tri(o){
  lab="関係図。1つの円で、上が"+o.t[1].replace(/[()]/g,"")+"("+o.t[0]+")、左下が"+o.l[1].replace(/[()]/g,"")+"("+o.l[0]+")、右下が"+o.r[1].replace(/[()]/g,"")+"("+o.r[0]+")。左下と右下の間は×、上と左下の間、上と右下の間は÷"+
   (o.tv?"。上は"+o.tv:"")+(o.lv?"。左下は"+o.lv:"")+(o.rv?"。右下は"+o.rv:"")+(o.ans?"。答えは"+nm[["t","l","r"].indexOf(o.ans)]:"");
  return '<div class="fig" style="margin:.4rem 0;width:12rem;flex:0 0 auto"><svg viewBox="-24 18 348 158" role="img" aria-label="'+lab+'">'+b+'</svg></div>'}
-var NP=["W","(電力)"],NV=["V","(電圧)"],NA=["A","(電流)"],NR=["Ω","(抵抗)"],NJ=["J","(電力量)"],NS=["秒","(時間)"],NWH=["Wh","(電力量)"],NH=["h","(時間)"];
+var NV=["V","(電圧)"],NA=["A","(電流)"],NR=["Ω","(抵抗)"];
 /* 図と文を並べる(せまい画面では、図の下に文) */
 function row(fig,txt){return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;margin:.9rem 0">'+fig+'<div style="flex:1 1 8rem">'+txt+'</div></div>'}
 
@@ -85,6 +85,19 @@ function figWh(){
   T(290,59,20,"2400Wh","m b","middle");
  return figBox(0,116,"電力量の図。左はドライヤーで1200W。その右に、かけ算の記号と、2時間を表す時計。さらに右に、等号と2400Wh。電力量は、電力に、使った時間をかけたもの",s)}
 
+/* ---------- 電力量(J)：器具のW × 秒 ＝ J(電球20W × 15秒 ＝ 300J) ---------- */
+function figJ(){
+ var s='<image href="'+IB+'" x="30" y="6" width="56" height="56"/>'+
+  T(58,106,18,"20W","m b","middle")+
+  T(118,60,22,"×","b","middle")+
+  '<circle cx="175" cy="52" r="26" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/>'+
+  line(175,28,175,33,INK,1.5)+line(175,71,175,76,INK,1.5)+line(151,52,156,52,INK,1.5)+line(194,52,199,52,INK,1.5)+
+  line(175,52,175,37,INK,2)+line(175,52,188,59,INK,1.5)+
+  T(175,106,18,"15秒","v b","middle")+
+  T(232,60,22,"＝","b","middle")+
+  T(290,59,20,"300J","m b","middle");
+ return figBox(0,116,"電力量(J)の図。左は電球で20W。その右に、かけ算の記号と、15秒を表す時計。さらに右に、等号と300J。電力量(J)は、電力(W)に、使った秒数をかけたもの",s)}
+
 /* 文章。 */
 function M(t){return '<span class="m">'+t+'</span>'}
 function V(t){return '<span class="v">'+t+'</span>'}
@@ -101,14 +114,14 @@ var POINT=
  F('<span style="color:var(--muted)">①</span> '+nw('Ω(抵抗)')+' ＝ '+nw('V(電圧)')+' '+M('<b>÷</b>')+' '+nw('A(電流)')+'<br><span style="color:var(--muted)">②</span> '+nw(M('W(電力)'))+' ＝ '+nw('V(電圧)')+' '+M('<b>×</b>')+' '+nw(V('A(電流)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
  '<p>(例) 100Vの電源に、'+nw('100Wと40Wの電球を')+'つなぐ。</p>'+
  figPower()+
- SM+'※ 電力は、1秒あたりに消費される電気エネルギーの量です。</p>'+
- hd('電力量(J・Wh)')+
- F('<span style="color:var(--muted)">③</span> '+nw(M('J(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('s(秒)'))+'<br><span style="color:var(--muted)">④</span> '+nw(M('Wh(電力量・熱量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('h(時間)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
- SM+'※ ③は、④の時間(h)を、秒に変えたものです。1h ＝ 3600秒</p>'+
- figHeat()+
- '<p>(例) 20W × 15秒 ＝ <b>300J</b></p>'+
+ SM+'※ '+nw('電力は、')+nw('1秒あたりに')+nw('消費される')+nw('電気エネルギーの量です。')+'</p>'+
+ hd('電力量')+
+ '<p>'+nw('電力に、')+nw('使った時間をかけたものを、')+nw('<b>電力量</b>といいます。')+'</p>'+
+ F('<span style="color:var(--muted)">③</span> '+nw(M('J(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('s(秒)'))+'<br><span style="color:var(--muted)">④</span> '+nw(M('Wh(電力量)'))+' ＝ '+nw('W(電力)')+' × '+nw(V('h(時間)'))).replace('white-space:normal','white-space:normal;font-size:.9rem')+
+ figJ()+
  figWh()+
- F('1Wh ＝ 3600J');
+ F('1Wh ＝ 3600J')+
+ SM+'※ '+nw('③のJの式を忘れたら、')+nw('先に④のWhの式を')+nw('思い出します。')+nw('Wh ＝ W × h だから、')+nw('hを秒にかえて、')+nw('J ＝ W × 秒です。')+nw('1h ＝ 3600秒です。')+'</p>';
 
 function Q(a){return a.map(function(t,i){return '<p>('+(i+1)+') '+t+'</p>'}).join('')}
 var QBODY=Q([
@@ -116,10 +129,12 @@ var QBODY=Q([
  '100Vの電源につなぐと、800Wの電力を消費する電子レンジがある。流れる電流(A)を求めなさい。',
  '40Wの電球を、25秒間つけた。消費した電力量(J)を求めなさい。']);
 
+/* 解答：式→代入の順。色はつけず、答えだけ黒の太字 */
+function sl(k,rows){return '<div style="display:grid;grid-template-columns:2.4rem 1fr;margin:.7rem 0"><span>'+k+'</span><span>'+rows.join('<br>')+'</span></div>'}
 var ANS=
- row(tri({t:NP,l:NV,r:NA,tv:'500W',lv:'100V',rv:'5A',ans:'t'}),'<p style="margin:.2rem 0">(1) 100V × 5A ＝ <b>500W</b></p>')+
- row(tri({t:NP,l:NV,r:NA,tv:'800W',lv:'100V',rv:'8A',ans:'r'}),'<p style="margin:.2rem 0">(2) 800W ÷ 100V ＝ <b>8A</b></p>')+
- row(tri({t:NJ,l:NP,r:NS,tv:'1000J',lv:'40W',rv:'25秒',ans:'t'}),'<p style="margin:.2rem 0">(3) 40W × 25秒 ＝ <b>1000J</b></p>');
+ sl('(1)',['W ＝ V × A','＝ 100V × 5A ＝ <b>500W</b>'])+
+ sl('(2)',['A ＝ W ÷ V','＝ 800W ÷ 100V ＝ <b>8A</b>'])+
+ sl('(3)',['J ＝ W × 秒','＝ 40W × 25秒 ＝ <b>1000J</b>']);
 
 var SBODY=Q([
  '6Vの電源につないだ豆電球に、0.5Aの電流が流れた。豆電球の電力(W)を求めなさい。',
@@ -130,14 +145,14 @@ var SBODY=Q([
  '20Ωの抵抗に、10Vの電圧を加えた。流れる電流(A)と、消費する電力(W)を求めなさい。']);
 
 var SOL2=
- row(tri({t:NP,l:NV,r:NA,tv:'3W',lv:'6V',rv:'0.5A',ans:'t'}),'<p style="margin:.2rem 0">(1) 6V × 0.5A ＝ <b>3W</b></p>')+
- row(tri({t:NJ,l:NP,r:NS,tv:'12000J',lv:'100W',rv:'120秒',ans:'t'}),'<p style="margin:.2rem 0">(2) 2分 ＝ 120秒<br>100W × 120秒 ＝ <b>12000J</b></p>')+
- row(tri({t:NWH,l:NP,r:NH,tv:'1800Wh',lv:'600W',rv:'3h',ans:'t'}),'<p style="margin:.2rem 0">(3) 600W × 3h ＝ <b>1800Wh</b></p>')+
- row(tri({t:NWH,l:NP,r:NH,tv:'750Wh',lv:'1500W',rv:'0.5h',ans:'t'}),'<p style="margin:.2rem 0">(4) 30分 ＝ 0.5h<br>1500W × 0.5h ＝ <b>750Wh</b></p>')+
- row(tri({t:NWH,l:NP,r:NH,tv:'200Wh',lv:'50W',rv:'4h',ans:'r'}),'<p style="margin:.2rem 0">(5) 200Wh ÷ 50W ＝ <b>4h</b></p>')+
+ sl('(1)',['W ＝ V × A','＝ 6V × 0.5A ＝ <b>3W</b>'])+
+ sl('(2)',['2分 ＝ 120秒','J ＝ W × 秒','＝ 100W × 120秒 ＝ <b>12000J</b>'])+
+ sl('(3)',['Wh ＝ W × h','＝ 600W × 3h ＝ <b>1800Wh</b>'])+
+ sl('(4)',['30分 ＝ 0.5h','Wh ＝ W × h','＝ 1500W × 0.5h ＝ <b>750Wh</b>'])+
+ sl('(5)',['h ＝ Wh ÷ W','＝ 200Wh ÷ 50W ＝ <b>4h</b>'])+
  '<p style="margin:1.4rem 0 0">(6) 先に電流、次に電力</p>'+
- row(tri({t:NV,l:NR,r:NA,tv:'10V',lv:'20Ω',rv:'0.5A',ans:'r'}),'<p style="margin:.2rem 0">10V ÷ 20Ω ＝ <b>0.5A</b></p>')+
- row(tri({t:NP,l:NV,r:NA,tv:'5W',lv:'10V',rv:'0.5A',ans:'t'}),'<p style="margin:.2rem 0">10V × 0.5A ＝ <b>5W</b></p>');
+ row(tri({t:NV,l:NR,r:NA,tv:'10V',lv:'20Ω',rv:'0.5A',ans:'r'}),'<p style="margin:.2rem 0">A ＝ V ÷ Ω<br>＝ 10V ÷ 20Ω ＝ <b>0.5A</b></p>')+
+ '<p style="margin:.2rem 0 .9rem">W ＝ V × A<br>＝ 10V × 0.5A ＝ <b>5W</b></p>';
 
 /* ---------- 参考：電力量と熱量の違い(電力量＝赤、熱量＝青、逃げた分＝灰色) ---------- */
 function figRef(){
@@ -152,6 +167,7 @@ function figRef(){
   T(170,152,14,'<tspan class="v">熱量</tspan> ＜ <tspan class="m">電力量</tspan>',"b","middle");
  return figBox(0,162,"電力量と熱量の図。上の長い棒が電力量で、電熱線が使った電気エネルギー。下の棒は熱量で、水の温度を上げるのに使われたエネルギー。熱量の棒は、電力量の棒より短く、右の灰色の点線の部分が、まわりに逃げた分。熱量は、電力量より小さい",s)}
 var REF='<div style="font-size:.88rem;line-height:1.8">'+
+ figHeat()+
  figRef()+
  '<p style="margin:.2rem 0">実際は、熱が容器や空気にも逃げます。そのため、熱量は、電力量より小さくなります。</p></div>';
 
