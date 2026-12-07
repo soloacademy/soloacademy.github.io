@@ -55,8 +55,8 @@ function figStraight(){
   [Math.PI/4,5*Math.PI/4].forEach(function(t){
    s+=chev(170+r*Math.cos(t),112-K*r*Math.sin(t),Math.atan2(-K*Math.cos(t),-Math.sin(t)),FLD)})});
  /* 方位磁針：針は電流と平行(縦)。N極(下)は手前で大きく、S極(上)は奥へ倒れて、短く細く見える */
- s+='<polygon points="'+cx+','+(cy+15)+' '+(cx+6)+','+(cy-1)+' '+(cx-6)+','+(cy-1)+'" fill="'+INK+'"/>'+
-  '<polygon points="'+cx+','+(cy-10)+' '+(cx+4)+','+(cy-1)+' '+(cx-4)+','+(cy-1)+'" fill="'+BOX+'"/>'+
+ s+='<polygon points="'+cx+','+(cy+15)+' '+(cx+5)+','+(cy-1)+' '+(cx-5)+','+(cy-1)+'" fill="'+INK+'"/>'+
+  '<polygon points="'+cx+','+(cy-10)+' '+(cx+5)+','+(cy-1)+' '+(cx-5)+','+(cy-1)+'" fill="'+BOX+'"/>'+
   T(cx,cy+36,13,"N","b","middle")+T(cx-6,cy-30,12,"方位磁針","g","middle")+
   T(184,40,13,"電流","m b")+T(232,80,13,"磁界","v b");
  s+='</g>';
@@ -113,16 +113,16 @@ function figFl(o){
   return pg([[x,y],[x+w,y],[x+w+ox,y+oy],[x+ox,y+oy]],"#fff")+pg([[x+w,y],[x+w+ox,y+oy],[x+w+ox,y+h+oy],[x+w,y+h]],f)+
    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="'+INK+'" stroke-width="1.5"/>'+TN(x+w/2,y+h/2+8,22,t,"b","middle")}
  s+=mg(8,L)+mg(252,R);
- [44,136].forEach(function(y){s+=o.fld==="right"?arr(86,y,246,y,FLD,2):arr(246,y,86,y,FLD,2)});
- s+=T(X,34,12,"磁界","v b","middle");
+ [56,128].forEach(function(y){s+=o.fld==="right"?arr(86,y,246,y,FLD,2):arr(246,y,86,y,FLD,2)});
+ s+=T(X,46,12,"磁界","v b","middle");
  /* 導線＝電流の矢印。手前(左下)から奥(右上)へ、または、奥から手前へ */
  var u=Math.hypot(DX,DY),ex=X-DX/u*38,ey=Y-DY/u*38,bx=X+DX/u*38,by=Y+DY/u*38;
  /* (ex,ey)＝奥の端(右上)、(bx,by)＝手前の端(左下) */
  s+=(o.cur==="toward"?arr(ex,ey,bx,by,CUR,3.5):arr(bx,by,ex,ey,CUR,3.5))+
-  T(136,86,12,"電流","m b","end")+T(136,101,12,o.cur==="toward"?"(手前向き)":"(奥向き)","g","end");
- if(o.force==="up")s+=arr(X,Y,X,60,INK,3)+T(X+12,74,14,"力","b");
- else if(o.force==="down")s+=arr(X,Y,X,124,INK,3)+T(X+12,120,14,"力","b");
- else s+=T(X+14,Y+30,14,"力は?","b");
+  T(136,92,12,"電流","m b","end");
+ if(o.force==="up")s+=arr(X,Y,X,66,INK,3)+T(X+12,80,14,"力","b");
+ else if(o.force==="down")s+=arr(X,Y,X,118,INK,3)+T(X+12,114,14,"力","b");
+ else s+=T(X+14,Y+22,14,"力は?","b");
  var lab="磁石のN極とS極の間に、導線がある立体図。磁石は箱の形で、左が"+L+"極、右が"+R+"極。磁界は"+(o.fld==="right"?"右":"左")+"向き(青い矢印)。導線は、箱の間を手前(左下)から奥(右上)へ通り、電流は"+(o.cur==="toward"?"手前":"奥")+"向き(赤い矢印)。"+(o.force?"力は"+(o.force==="up"?"上":"下")+"向き(黒い矢印)":"力の向きが「?」");
  return svgY(170,lab,s)}
 
@@ -199,7 +199,7 @@ function pk(l,t,c,a){return {label:l,text:t,type:"pick",choices:c,accept:[a]}}
 var QS=[
  {title:"問題",body:TIGHT+'<p>(1) 下向きの電流が流れる導線の、すぐ右に方位磁針を置いた。</p>'+figWire("down",false),parts:[pk("","N極が指す向き",DIR4,"手前")]},
  {body:'<p>(2) 電流を流すと、コイルの左端がN極になった。</p>'+figCoil({ends:{l:"N",r:"S"},ask:true}),parts:[pk("","手前側の導線の、電流の向き",["上","下","右","左"],"上")]},
- {body:'<p>(3) 磁石の間に導線を置いて、電流を流す。電流は手前向き、磁界は左向きである。</p>'+figFl({cur:"toward",fld:"left",force:null}),parts:[pk("","導線が受ける力の向き",["上","下","右","左"],"下")]},
+ {body:'<p>(3) 磁石の間に導線を置いて、電流を流す。電流は手前向き、磁界は左向きである。</p>'+figFl({cur:"toward",fld:"left",force:null}),parts:[pk("","導線が受ける力の向き",["上","下"],"下")]},
  {body:'<p>(4) コイルに磁石を出し入れして、検流計の針の動きを調べた。S極を近づけると、針は右に振れた。</p>'+
   figInd([{t:"S極を近づける",mv:"in",pole:"S",deg:40,cap:"針は右に振れた"},{t:"N極を遠ざける",mv:"out",pole:"N",deg:null,cap:"針は?"}]),parts:[pk("","N極を遠ざけたときの、針の動き",SW,"右に振れる")]}];
 
@@ -212,18 +212,18 @@ var ANS='<p>(1) 右手の親指＝電流(下向き)。右側の磁界は、<b>�
 /* ---------- 補充問題 ---------- */
 var SOL2='<p>(1) 右手の親指＝電流(右向き)。真下の磁界は、<b>奥向き</b>です。</p>'+figWire("right",true)+
  '<p>(2) 左手の中指＝電流(手前)、人差し指＝磁界(右)。親指＝力は、<b>上向き</b>です。</p>'+figFl({cur:"toward",fld:"right",force:"up"})+
- '<p>(3) 電流も磁界も逆にすると、力は同じ<b>上向き</b>です。</p>'+figFl({cur:"away",fld:"left",force:"up"})+
- '<p>(4) 動きは同じで、極だけ逆です。針は反対の、<b>左に振れます</b>。</p>'+
+ '<p>電流も磁界も逆にすると、力は同じ<b>上向き</b>です。</p>'+figFl({cur:"away",fld:"left",force:"up"})+
+ '<p>(3) 動きは同じで、極だけ逆です。針は反対の、<b>左に振れます</b>。</p>'+
  figInd([{t:"N極を遠ざける",mv:"out",pole:"N",deg:40},{t:"S極を遠ざける",mv:"out",pole:"S",deg:-40},{t:"N極を止める",mv:"stop",pole:"N",deg:0}])+
- '<p>(5) 磁石が止まると、誘導電流は流れません。<b>振れません</b>。</p>';
+ '<p>磁石が止まると、誘導電流は流れません。<b>振れません</b>。</p>';
 
 var SS=[
  {title:"補充問題",body:'<p>(1) 右向きの電流が流れる導線の、すぐ下に方位磁針を置いた。</p>'+figWire("right",false),parts:[pk("","N極が指す向き",DIR4,"奥")]},
- {body:'<p>(2)(3) 磁石の間に導線を置いて、電流を流す。電流は手前向き、磁界は右向きである。</p>'+figFl({cur:"toward",fld:"right",force:null}),
-  parts:[pk("(2)","導線が受ける力の向き",["上","下","右","左"],"上"),pk("(3)","電流と磁界の向きを両方逆にしたときの、力の向き",["上","下","右","左"],"上")]},
- {body:'<p>(4)(5) コイルに磁石を出し入れして、検流計の針の動きを調べた。N極を遠ざけると、針は右に振れた。</p>'+
+ {body:'<p>(2) 磁石の間に導線を置いて、電流を流す。電流は手前向き、磁界は右向きである。</p>'+figFl({cur:"toward",fld:"right",force:null}),
+  parts:[pk("","導線が受ける力の向き",["上","下"],"上"),pk("",nw('電流と磁界の向きを')+nw('両方逆にしたときの、')+nw('力の向き'),["上","下"],"上")]},
+ {body:'<p>(3) コイルに磁石を出し入れして、検流計の針の動きを調べた。N極を遠ざけると、針は右に振れた。</p>'+
   figInd([{t:"N極を遠ざける",mv:"out",pole:"N",deg:40,cap:"針は右に振れた"},{t:"S極を遠ざける",mv:"out",pole:"S",deg:null,cap:"針は?"},{t:"N極を止める",mv:"stop",pole:"N",deg:null,cap:"針は?"}]),
-  parts:[pk("(4)","S極を遠ざけたときの、針の動き",SW,"左に振れる"),pk("(5)","N極をコイルの中で止めたときの、針の動き",SW,"振れない")],solution:SOL2}];
+  parts:[pk("","S極を遠ざけたときの、針の動き",SW,"左に振れる"),pk("",nw('N極をコイルの中で')+nw('止めたときの、')+nw('針の動き'),SW,"振れない")],solution:SOL2}];
 
 function prob(q){var o={type:"problem",body:q.body,parts:q.parts};if(q.title)o.title=q.title;if(q.solution)o.solution=q.solution;return o}
 window.UNIT={
