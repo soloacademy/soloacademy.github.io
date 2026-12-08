@@ -104,34 +104,40 @@ function figWire(orient,ans){
   lab="右向きの電流が流れる導線の立体図。導線のすぐ下に、方位磁針がある"+(ans?"。N極は、奥(右上の斜め)向きを指す":"")}
  return svgY(h,lab,s)}
 
-/* ---------- 図4：磁石の間のコイル。磁石は箱(立体)で、N極とS極は縦に並ぶ(磁界＝y軸)。
-   コイルは水平に置き、奥の辺だけを、磁石の間に左右(x軸)に通す(電流＝x軸)。力は、手前・奥(z軸)。
-   cur＝right/left(奥の辺の電流)、fld＝down(上がN極)/up(上がS極)、force＝toward/away(なければ「力は?」) ---------- */
+/* ---------- 図4：U字磁石とコイル。U字磁石は、口を手前に向け、上の腕がN極(またはS極)、下の腕がS極(またはN極)。磁界＝y軸。
+   コイルは水平で、U字磁石の奥(つなぎの部分)を回りこむ。奥の辺は、磁石に隠れる。磁石の間を通る手前の辺の電流＝x軸。力＝手前・奥(z軸)。
+   cur＝right/left(磁石の間の辺の電流)、fld＝down(上がN極)/up(上がS極)、force＝toward/away(なければ「力は?」) ---------- */
 function figFl(o){
- var s='',T0=o.fld==="down"?"N":"S",B0=o.fld==="down"?"S":"N",ox=24,oy=-18,R=o.cur==="right",Y0=112;
+ var s='',T0=o.fld==="down"?"N":"S",B0=o.fld==="down"?"S":"N",R=o.cur==="right",Y0=112,fT=o.fld==="down"?NF:SF,fB=o.fld==="down"?SF:NF;
  function pg(q,f){return '<polygon points="'+q.map(function(v){return n(v[0])+','+n(v[1])}).join(' ')+'" fill="'+f+'" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>'}
- function mg(y,t,pole){var x=120,w=100,h=34,f=t==="N"?NF:SF;
-  return pg([[x,y],[x+w,y],[x+w+ox,y+oy],[x+ox,y+oy]],pole?f:"#fff")+pg([[x+w,y],[x+w+ox,y+oy],[x+w+ox,y+h+oy],[x+w,y+h]],f)+
-   '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="'+INK+'" stroke-width="1.5"/>'+TN(x+w/2,y+h/2+8,22,t,"b","middle")}
- s+=mg(44,T0,false)+mg(164,B0,true);
- [142,206].forEach(function(x){s+=o.fld==="down"?arr(x,84,x,134,FLD,2):arr(x,134,x,84,FLD,2)});
- s+=T(112,92,12,"磁界","v b","end");
- /* コイル：水平な長方形。手前の辺(t=-30)は磁石の外、奥の辺(t=25)は磁石の間 */
+ function rc(x,y,w,h,f){return '<rect x="'+n(x)+'" y="'+n(y)+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="'+INK+'" stroke-width="1.5"/>'}
  function pt(x,t){return [x+.6*t,Y0-.45*t]}
- var F1=pt(105,-30),F2=pt(235,-30),B2=pt(235,25),B1=pt(105,25),k=R?1:-1;
  function mid(p,q){return [(p[0]+q[0])/2,(p[1]+q[1])/2]}
  function ang(p,q){return Math.atan2(q[1]-p[1],q[0]-p[0])}
- /* 電流の向き：奥の辺(右向きなら B1→B2)→右の辺(手前へ)→手前の辺(左へ)→左の辺(奥へ) */
- var seq=R?[B1,B2,F2,F1,B1]:[B2,B1,F1,F2,B2],i,m;
- s+='<path d="M'+n(F1[0])+','+n(F1[1])+' L'+n(F2[0])+','+n(F2[1])+' L'+n(B2[0])+','+n(B2[1])+' L'+n(B1[0])+','+n(B1[1])+' Z" fill="none" stroke="'+CUR+'" stroke-width="2.4" stroke-linejoin="round"/>';
- for(i=1;i<4;i++){m=mid(seq[i],seq[i+1]);s+=chv(m[0],m[1],ang(seq[i],seq[i+1]),CUR,6,2)}
- var c=mid(B1,B2),h1=pt(150,25),h2=pt(220,25);
- s+=(R?arr(h1[0],h1[1],h2[0],h2[1],CUR,3.5):arr(h2[0],h2[1],h1[0],h1[1],CUR,3.5))+T(66,F1[1]+4,12,"電流","m b","end");
- if(o.force==="toward")s+=arr(c[0],c[1],c[0]-18,c[1]+13.5,INK,3)+T(c[0]-30,c[1]+40,14,"力","b");
- else if(o.force==="away")s+=arr(c[0],c[1],c[0]+18,c[1]-13.5,INK,3)+T(c[0]+24,c[1]-11,14,"力","b");
- else s+=T(238,140,14,"力は?","b");
- var lab="磁石のN極とS極の間に、コイルの奥の辺を通した立体図。磁石は箱の形で、上が"+T0+"極、下が"+B0+"極。磁界は"+(o.fld==="down"?"下":"上")+"向き(青い矢印)。コイルは水平に置いてあり、磁石の間を通る奥の辺の電流は"+(R?"右":"左")+"向き(赤い矢印)。"+(o.force?"力は"+(o.force==="toward"?"手前(左下の斜め)":"奥(右上の斜め)")+"向き(黒い矢印)":"力の向きが「?」");
- return svgY(214,lab,s)}
+ function pl(q){return q.map(function(v){return n(v[0])+','+n(v[1])}).join(' ')}
+ /* コイル(4点)：手前の辺は t=10(磁石の間)、奥の辺は t=75(磁石の奥)。幅は磁石より広い */
+ var F1=pt(80,10),F2=pt(265,10),B2=pt(265,75),B1=pt(80,75),seq=R?[F1,F2,B2,B1,F1]:[F2,F1,B1,B2,F2],i,m;
+ /* 1 奥の辺と、左右の辺(磁石より奥にある部分は、あとで磁石が隠す) */
+ s+='<polyline points="'+pl([F1,B1,B2,F2])+'" fill="none" stroke="'+CUR+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+ for(i=0;i<4;i++){if(i===0)continue;m=mid(seq[i],seq[i+1]);if(i===2)continue;s+=chv(m[0],m[1],ang(seq[i],seq[i+1]),CUR,7,2.2)}
+ /* 2 U字磁石：奥のつなぎ(t=36〜60)→下の腕→上の腕の順 */
+ s+=rc(131.6,23.8,120,72,fT)+rc(131.6,95.8,120,72,fB)+
+  pg([[131.6,23.8],[251.6,23.8],[266,13],[146,13]],fT)+
+  pg([[251.6,23.8],[266,13],[266,85],[251.6,95.8]],fT)+pg([[251.6,95.8],[266,85],[266,157],[251.6,167.8]],fB);
+ function arm(y,f,t){return pg([[110,y],[230,y],[251.6,y-16.2],[131.6,y-16.2]],f)+pg([[230,y],[251.6,y-16.2],[251.6,y+17.8],[230,y+34]],f)+rc(110,y,120,34,f)+TN(170,y+25,22,t,"b","middle")}
+ s+=arm(150,fB,B0)+arm(40,fT,T0);
+ /* 3 磁界の矢印と、磁石の間の辺(手前)、力 */
+ [140,215].forEach(function(x){s+=o.fld==="down"?arr(x,84,x,134,FLD,2):arr(x,134,x,84,FLD,2)});
+ s+=T(146,98,12,"磁界","v b")+
+  '<line x1="'+n(F1[0])+'" y1="'+n(F1[1])+'" x2="'+n(F2[0])+'" y2="'+n(F2[1])+'" stroke="'+CUR+'" stroke-width="2.4" stroke-linecap="round"/>';
+ m=mid(seq[0],seq[1]);s+=chv(m[0],m[1],ang(seq[0],seq[1]),CUR,7,2.2);
+ s+=T(78,F1[1]+4,12,"電流","m b","end");
+ var c=mid(F1,F2);
+ if(o.force==="toward")s+=arr(c[0],c[1],c[0]-19,c[1]+14.3,INK,3)+T(c[0]-32,c[1]+36,14,"力","b");
+ else if(o.force==="away")s+=arr(c[0],c[1],c[0]+19,c[1]-14.3,INK,3)+T(c[0]+26,c[1]-14,14,"力","b");
+ else s+=T(228,130,14,"力は?","b");
+ var lab="U字磁石とコイルの立体図。U字磁石は口を手前に向け、上の腕が"+T0+"極、下の腕が"+B0+"極。磁界は"+(o.fld==="down"?"下":"上")+"向き(青い矢印)。水平なコイルが、U字磁石の奥を回りこみ、奥の辺は磁石に隠れている。磁石の間を通る手前の辺の電流は"+(R?"右":"左")+"向き(赤い矢じるし)。"+(o.force?"力は"+(o.force==="toward"?"手前(左下の斜め)":"奥(右上の斜め)")+"向き(黒い矢印)":"力の向きが「?」");
+ return svgY(200,lab,s)}
 
 var FLEMIMG="data/magnetism-flem.png";
 /* ---------- 図5：左手(中指＝電流、人差し指＝磁界、親指＝力) ---------- */
@@ -206,7 +212,7 @@ function pk(l,t,c,a){return {label:l,text:t,type:"pick",choices:c,accept:[a]}}
 var QS=[
  {title:"問題",body:TIGHT+'<p>(1) 下向きの電流が流れる導線の、すぐ右に方位磁針を置いた。</p>'+figWire("down",false),parts:[pk("","N極が指す向き",DIR4,"手前")]},
  {body:'<p>(2) 電流を流すと、コイルの左端がN極になった。</p>'+figCoil({ends:{l:"N",r:"S"},ask:true}),parts:[pk("","手前側の導線の、電流の向き",["上","下","右","左"],"上")]},
- {body:'<p>(3) 磁石の間にコイルを通して、電流を流す。電流は右向き、磁界は下向きである。</p>'+figFl({cur:"right",fld:"down",force:null}),parts:[pk("","導線が受ける力の向き",["手前","奥"],"奥")]},
+ {body:'<p>(3) U字磁石の間にコイルを通して、電流を流す。磁石の間の電流は右向き、磁界は下向きである。</p>'+figFl({cur:"right",fld:"down",force:null}),parts:[pk("","導線が受ける力の向き",["手前","奥"],"奥")]},
  {body:'<p>(4) コイルに磁石を出し入れして、検流計の針の動きを調べた。S極を近づけると、針は右に振れた。</p>'+
   figInd([{t:"S極を近づける",mv:"in",pole:"S",deg:40,cap:"針は右に振れた"},{t:"N極を遠ざける",mv:"out",pole:"N",deg:null,cap:"針は?"}]),parts:[pk("","N極を遠ざけたときの、針の動き",SW,"右に振れる")]}];
 
@@ -226,7 +232,7 @@ var SOL2='<p>(1) 右手の親指＝電流(右向き)。真下の磁界は、<b>�
 
 var SS=[
  {title:"補充問題",body:'<p>(1) 右向きの電流が流れる導線の、すぐ下に方位磁針を置いた。</p>'+figWire("right",false),parts:[pk("","N極が指す向き",DIR4,"奥")]},
- {body:'<p>(2) 磁石の間にコイルを通して、電流を流す。電流は左向き、磁界は下向きである。</p>'+figFl({cur:"left",fld:"down",force:null}),
+ {body:'<p>(2) U字磁石の間にコイルを通して、電流を流す。磁石の間の電流は左向き、磁界は下向きである。</p>'+figFl({cur:"left",fld:"down",force:null}),
   parts:[pk("","導線が受ける力の向き",["手前","奥"],"手前"),pk("",nw('電流と磁界の向きを')+nw('両方逆にしたときの、')+nw('力の向き'),["手前","奥"],"手前")]},
  {body:'<p>(3) コイルに磁石を出し入れして、検流計の針の動きを調べた。N極を遠ざけると、針は右に振れた。</p>'+
   figInd([{t:"N極を遠ざける",mv:"out",pole:"N",deg:40,cap:"針は右に振れた"},{t:"S極を遠ざける",mv:"out",pole:"S",deg:null,cap:"針は?"},{t:"N極を止める",mv:"stop",pole:"N",deg:null,cap:"針は?"}]),
