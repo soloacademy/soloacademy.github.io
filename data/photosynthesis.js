@@ -1,5 +1,5 @@
 (function(){
-var RED="#c2410c";
+var RED="#c2410c",BLUE="#1f5fa8";
 var INK="#26303b",MUTED="#5d6874",RULE="#c9d0d7",BOX="#b4bbc3";
 /* 液の色：BTB溶液の本物の色(この単元では、色は液だけ。ただし、補充の解答の「ちがい」だけ赤) */
 var LB="#8bb8e8",LG="#9ccf86",LY="#f5dd6a";
@@ -11,8 +11,8 @@ function line(x1,y1,x2,y2,k,w){return '<line x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'
 function svg(h,label,body){return '<div class="fig"><svg viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg></div>'}
 function svgY(y0,h,label,body){return '<div class="fig" style="margin:.4rem 0"><svg viewBox="0 '+y0+' 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg></div>'}
 /* 右向き(矢じりは右)と左向き(矢じりは左)の矢印 */
-function arrow(x1,x2,y){return line(x1,y,x2,y,INK,1.5)+'<path d="M'+(x2-6)+','+(y-5)+' L'+x2+','+y+' L'+(x2-6)+','+(y+5)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
-function larrow(x1,x2,y){return line(x1,y,x2,y,INK,1.5)+'<path d="M'+(x2+6)+','+(y-5)+' L'+x2+','+y+' L'+(x2+6)+','+(y+5)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
+function arrow(x1,x2,y,k){k=k||INK;return line(x1,y,x2,y,k,1.5)+'<path d="M'+(x2-6)+','+(y-5)+' L'+x2+','+y+' L'+(x2-6)+','+(y+5)+'" fill="none" stroke="'+k+'" stroke-width="1.5"/>'}
+function larrow(x1,x2,y,k){k=k||INK;return line(x1,y,x2,y,k,1.5)+'<path d="M'+(x2+6)+','+(y-5)+' L'+x2+','+y+' L'+(x2+6)+','+(y+5)+'" fill="none" stroke="'+k+'" stroke-width="1.5"/>'}
 
 /* ---------- 厳選ポイントの図0：光合成の式。葉緑体(角丸四角)の中を矢印が通り、始点と終点は四角の外。四角の上から、光が当たる(短い矢印3本) ---------- */
 function ray(x){return line(x,26,x,42,INK,1.5)+'<path d="M'+(x-4)+',36 L'+x+',42 L'+(x+4)+',36" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
@@ -31,8 +31,8 @@ function figBoth(){
   '<rect x="151" y="32" width="60" height="76" rx="12" fill="#fff" stroke="'+INK+'" stroke-width="1.2"/>'+
   '<rect x="157" y="40" width="48" height="30" rx="8" fill="#fff" stroke="'+INK+'" stroke-width="1.2"/>'+
   TN(X,54,12,"葉緑体",null,"middle")+TN(X,102,13,"細胞",null,"middle")+
-  arrow(100,262,62)+larrow(262,100,80)+
-  T(4,76,13,"二酸化炭素＋水","b")+T(268,76,13,"栄養＋酸素","b")+T(104,55,12,"光合成","b")+T(218,96,12,"細胞呼吸","b")+
+  arrow(100,262,62,BLUE)+larrow(262,100,80,RED)+
+  T(4,76,13,"二酸化炭素＋水","b")+T(268,76,13,"栄養＋酸素","b")+T(104,55,12,"光合成","v b")+T(218,96,12,"細胞呼吸","m b")+
   line(X,108,X,126,INK,1.5)+'<path d="M176,120 L181,126 L186,120" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'+T(X,143,13,"エネルギー","b","middle");
  return svgY(0,150,"光合成と細胞呼吸の式。左の、二酸化炭素と水から、右の、栄養と酸素へ向かう、右向きの矢印が光合成。その下の、右から左へ向かう、左向きの矢印が細胞呼吸。2本の矢印は、細胞の中を通り、右向きの矢印は、細胞の中の葉緑体を通る。葉緑体には、上から光が当たっている。細胞の下へ、エネルギーが出ていく",s)}
 
@@ -98,7 +98,7 @@ var POINT=hd('光合成',true)+
  hd('呼吸')+
  '<p>'+S(['呼吸は、','酸素をとり入れて、','二酸化炭素を出す','はたらきです。','光が当たっていても、','当たっていなくても、','いつも行われています。'])+'</p>'+figDN()+
  hd('BTB溶液の色の変化')+
- '<p>'+S(['BTB溶液は、','二酸化炭素が増えると黄色に、','減ると青色に','変わる液です。','実験では、','青色のBTB溶液を','入れた水に','息を吹き込んで、','緑色にした液を','使います。'])+'</p>'+figTubes()+
+ '<p>'+S(['実験では、','青色のBTB溶液を','入れた水に','息を吹き込んで、','緑色にした液を','使います。','二酸化炭素が増えると黄色に、','減ると青色に','変わります。'])+'</p>'+figTubes()+
  hd('細胞呼吸')+
  '<p>'+S(['細胞呼吸は、','細胞の中で、','酸素を使って','栄養を分解し、','エネルギーを','とり出すはたらきです。','このとき、','二酸化炭素と水ができます。'])+'</p>'+figBoth();
 
