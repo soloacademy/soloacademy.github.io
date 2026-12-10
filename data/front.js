@@ -58,7 +58,7 @@ function umb(cx,t){return '<path d="M'+(cx-13)+','+(t+13)+' A13,13 0 0 1 '+(cx+1
 function man(cx,t){return '<circle cx="'+cx+'" cy="'+(t+4)+'" r="4" fill="'+MUTED+'"/>'+
  '<path d="M'+(cx-8)+','+(t+4)+' L'+cx+','+(t+12)+' L'+(cx+8)+','+(t+4)+' M'+cx+','+(t+9)+' V'+(t+22)+' M'+(cx-5)+','+(t+31)+' L'+cx+','+(t+22)+' L'+(cx+5)+','+(t+31)+'" fill="none" stroke="'+MUTED+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'}
 function figMain(){
- var s='',i;
+ var s='',i,x;
  /* 題：前線の名前と記号(縦の線の右側に付く)と、進む向きの矢印 */
  s+=T(10,20,16,"寒冷前線","v b")+L(84,3,84,31,BLUE,2);
  [9,25].forEach(function(y){s+='<polygon points="84,'+(y-5)+' 84,'+(y+5)+' 93,'+y+'" fill="'+BLUE+'"/>'});
@@ -74,12 +74,13 @@ function figMain(){
   L(10,92,70,92,GRAY,1.2)+L(70,92,114,170,BLUE,3)+L(200,170,330,116,RED,3)+L(10,170,330,170,INK,3)+
   '<circle cx="114" cy="170" r="4.5" fill="'+BLUE+'"/><circle cx="200" cy="170" r="4.5" fill="'+RED+'"/>';
  /* 雲と雨 */
- s+='<rect x="104" y="44" width="52" height="78" rx="18" fill="#fff" stroke="'+GRAY+'" stroke-width="1.5"/>'+
+ s+='<rect x="82" y="44" width="52" height="78" rx="18" fill="#fff" stroke="'+GRAY+'" stroke-width="1.5"/>'+L(70,92,114,170,BLUE,3)+
   '<rect x="212" y="70" width="80" height="26" rx="13" fill="#fff" stroke="'+GRAY+'" stroke-width="1.5"/>'+
   '<rect x="262" y="38" width="64" height="12" rx="6" fill="#fff" stroke="'+GRAY+'" stroke-width="1.2"/>'+TN(256,49,12,"空高くの雲","g","end");
- for(i=0;i<4;i++)s+=L(120+10*i,126,116+10*i,166,GRAY,1.5);
+ /* 寒冷前線の雨：前線より寒気側(通過直後)の、せまい範囲 */
+ for(i=0;i<4;i++){x=78+8*i;s+=L(x,n(92+(x-70)/.5641+4),x,166,GRAY,1.5)}
  for(i=0;i<6;i++)s+=L(224+12*i,100,218+12*i,166,GRAY,1.5);
- s+=TN(130,88,13,"積乱雲","b","middle")+TN(252,88,13,"乱層雲","b","middle")+
+ s+=TN(108,88,13,"積乱雲","b","middle")+TN(252,88,13,"乱層雲","b","middle")+
   TN(40,62,15,"暖気","m b","middle")+TN(40,80,12,"(軽い)","g","middle")+
   TN(40,112,15,"寒気","v b","middle")+TN(40,128,12,"(重い)","g","middle")+
   TN(300,150,15,"寒気","v b","middle")+TN(300,165,12,"(重い)","g","middle")+
