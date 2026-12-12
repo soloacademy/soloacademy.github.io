@@ -29,6 +29,8 @@ function upArrow(sx,sy,x,yt,col,fl){return tube('M'+sx+','+sy+' C'+(sx-8)+','+sy
 /* 暖気が寒気の上を這い上がる矢印(温暖前線)：(sx,sy)から(ex,ey)へまっすぐ */
 function slopeArrow(sx,sy,ex,ey,col,fl){var dx=ex-sx,dy=ey-sy,l=Math.sqrt(dx*dx+dy*dy);
  return tube('M'+sx+','+sy+' L'+ex+','+ey,col,fl)+hh(ex,ey,dx/l,dy/l,col,fl)}
+/* 名前の線：先に点 */
+function ld(x1,y1,x2,y2){return L(x1,y1,x2,y2,INK,1)+'<circle cx="'+n(x2)+'" cy="'+n(y2)+'" r="2.5" fill="'+INK+'"/>'}
 /* 寒冷前線の前線面(曲線)：左は水平、足もとへ近づくほど急。P＝3次ベジェの4点 */
 function bzP(P,t){var u=1-t;return [u*u*u*P[0][0]+3*u*u*t*P[1][0]+3*u*t*t*P[2][0]+t*t*t*P[3][0],u*u*u*P[0][1]+3*u*u*t*P[1][1]+3*u*t*t*P[2][1]+t*t*t*P[3][1]]}
 function bzD(P){return 'M'+P[0][0]+','+P[0][1]+' C'+P[1][0]+','+P[1][1]+' '+P[2][0]+','+P[2][1]+' '+P[3][0]+','+P[3][1]}
@@ -62,13 +64,13 @@ function fig(kind,mode,num){
   s+='<path d="'+bzD(PC)+'" fill="none" stroke="'+(bl?INK:kc)+'" stroke-width="3" stroke-linecap="round"/>'}
  else for(i=NIM.length-1;i>=0;i--)s+=cl(NIM[i][0],NIM[i][1],NIM[i][2]);
  /* 暖気の矢印 */
- s+=c?upArrow(268,168,252,76,AC,FL):slopeArrow(98,160.3,186.4,135.6,AC,FL);
+ s+=c?upArrow(258,168,240,76,AC,FL):slopeArrow(98,160.3,186.4,135.6,AC,FL);
  /* 題 */
  s+=T(10,18,16,"図"+num,"g b");
  s+=bl?box(id+"1",82,13,76,24,15):T(44,18,16,NM,kcl+" b");
  /* 名前 */
- if(c)s+=lab("2",66,58,48,"暖気","m b",15)+lab("3",66,126,48,"寒気","v b",15)+lab("4",296,70,58,CL,"b")+lab("5",130,152,66,RN,"b");
- else s+=lab("2",60,58,48,"暖気","m b",15)+lab("3",296,150,48,"寒気","v b",15)+lab("4",186,56,64,CL,"b")+lab("5",58,118,92,RN,"b");
+ if(c)s+=lab("2",66,58,48,"暖気","m b",15)+lab("3",66,126,48,"寒気","v b",15)+lab("4",146,70,58,CL,"b")+ld(175,72,195,76)+lab("5",130,152,66,RN,"b");
+ else s+=lab("2",60,58,48,"暖気","m b",15)+lab("3",296,150,48,"寒気","v b",15)+lab("4",186,56,64,CL,"b")+ld(200,68,208,80)+lab("5",58,118,92,RN,"b");
  /* 進む向き */
  s+=TN(14,150,12,"進む向き","g")+arr(14,162,64,162,MUTED,1.5);
  var al=bl?"図"+num+"の断面図。地面の上に、空気の境目(前線)があり、雲のイラストと、雨の線、太い矢印がある。右へ進む矢印がある。前線の名前、暖気、寒気、雲の名前、雨のようすが空欄。":
@@ -106,9 +108,9 @@ function figMain(){
  s+='<path d="'+bzD(PM)+'" fill="none" stroke="'+BLUE+'" stroke-width="3" stroke-linecap="round"/>';
  for(i=NIM.length-1;i>=0;i--)s+=cl(NIM[i][0],NIM[i][1],NIM[i][2]);
  /* 暖気の矢印：寒冷前線では跳ね上げられ、温暖前線では寒気の上を這い上がる */
- s+=upArrow(146,164,132,74,RED,TINT)+slopeArrow(190,161,258,133,RED,TINT)+
+ s+=upArrow(138,164,118,74,RED,TINT)+slopeArrow(190,161,258,133,RED,TINT)+
   '<circle cx="114" cy="170" r="4.5" fill="'+BLUE+'"/><circle cx="200" cy="170" r="4.5" fill="'+RED+'"/>';
- s+=TN(146,100,13,"積乱雲","b","start")+TN(216,78,13,"乱層雲","b","middle")+
+ s+=TN(140,103,13,"積乱雲","b","start")+ld(138,99,124,99)+TN(222,86,13,"乱層雲","b","middle")+ld(226,91,232,105)+
   TN(168,147,15,"暖気","m b","middle")+TN(168,163,12,"(軽い)","g","middle")+
   TN(40,112,15,"寒気","v b","middle")+TN(40,128,12,"(重い)","g","middle")+
   TN(312,150,15,"寒気","v b","middle")+TN(312,165,12,"(重い)","g","middle")+
