@@ -66,12 +66,33 @@ function figSupp(){
 function pmk(cx,cy,ch,k){var c=k==="m"?RED:BLUE;
  return '<circle cx="'+n(cx)+'" cy="'+n(cy)+'" r="13" fill="#fff" stroke="'+c+'" stroke-width="1.5"/>'+TN(cx,cy+5,15,ch,k+" b","middle")}
 function figPress(){
- var Q=[{t:'冬',h:[70,100],l:[290,150]},
-        {t:'夏',h:[262,216],l:[70,90]}],s='',i,q,ox,oy=24;
+ var Q=[{t:'冬',h:[60,80],l:[290,80]},
+        {t:'夏',h:[200,224],l:[200,40]}],s='',i,q,ox,oy=24;
  for(i=0;i<2;i++){q=Q[i];ox=i*176;
   s+=TN(ox+1,16,14,q.t,"b")+'<g transform="translate('+ox+','+oy+') scale('+n(SC*1000)/1000+')">'+land(3.4)+frame(3)+'</g>'+
    pmk(ox+q.h[0]*SC,oy+q.h[1]*SC,"高","m")+pmk(ox+q.l[0]*SC,oy+q.l[1]*SC,"低","v")}
- return svg(156,"冬と夏の、日本付近の気圧配置の略図。北が上。左は冬で、西の大陸の上に高気圧、東の太平洋の上に低気圧があり、西高東低。右は夏で、南東の太平洋の上に高気圧、北西の大陸の上に低気圧があり、南高北低",s)}
+ return svg(156,"冬と夏の、日本付近の気圧配置の略図。北が上。左は冬で、同じ高さで、西(左)に高気圧、東(右)に低気圧があり、西高東低。右は夏で、同じ左右の位置で、北(上)に低気圧、南(下)に高気圧があり、南高北低",s)}
+
+/* ---------- 参考の図：ジェット気流と気団(上＝春・秋、下＝梅雨)。ユーラシア大陸(左)と日本(右)の模式図。高原は灰色の台形、ジェット気流は灰色の帯 ---------- */
+function jpn(){return '<g transform="translate(198,11.4) scale(.5)">'+[HK,HN,SK,KY].map(function(a){return '<polygon points="'+P(a,0)+'" fill="#fff" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"/>'}).join('')+'</g>'}
+function mts(y){return '<polygon points="20,'+y+' 34,'+(y-14)+' 138,'+(y-14)+' 152,'+y+'" fill="'+MUTED+'"/>'+TN(20,y-20,12,"チベット高原","g")}
+function jband(d){return '<path d="'+d+'" fill="none" stroke="'+BOX+'" stroke-width="10"/>'}
+function jhead(pts){return '<polygon points="'+pts+'" fill="'+BOX+'"/>'}
+function rarr(x1,x2,y){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+INK+'" stroke-width="1.5"/><path d="M'+(x2-6)+','+(y-4)+' L'+x2+','+y+' L'+(x2-6)+','+(y+4)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
+function pnl(oy,title,body){
+ return '<g transform="translate(0,'+oy+')"><rect x="0" y="0" width="340" height="158" fill="'+SEA+'"/>'+
+  '<polygon points="0,0 232,0 232,40 226,80 218,110 212,158 0,158" fill="'+FILL+'"/>'+jpn()+
+  TN(292,150,12,"日本","g","middle")+TN(4,18,14,title,"b")+body+
+  '<rect x=".6" y=".6" width="338.8" height="156.8" fill="none" stroke="'+BOX+'" stroke-width="1.2"/></g>'}
+function figRef(){
+ var A=mts(52)+jband('M8,82 H228')+jhead('228,72 246,82 228,92')+TN(170,70,12,"ジェット気流","b")+
+  '<ellipse cx="100" cy="122" rx="42" ry="16" fill="none" stroke="'+MUTED+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(100,126,12,"揚子江気団","g","middle")+
+  rarr(144,166,122)+
+  '<ellipse cx="192" cy="122" rx="26" ry="14" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(192,150,12,"移動性高気圧","b","middle")+
+  rarr(220,246,122),
+ B=mts(80)+jband('M8,36 H196 Q232,36 240,62')+jband('M8,104 H196 Q234,104 240,66')+jband('M240,64 L256,52')+jhead('266,42 262.5,58.3 249.7,45.5')+TN(100,26,12,"ジェット気流","b")+
+  '<ellipse cx="272" cy="22" rx="54" ry="16" fill="none" stroke="'+BLUE+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(272,26,12,"オホーツク海気団","v b","middle");
+ return svg(324,"参考の図。ユーラシア大陸(左)と日本(右)の模式図で、上下に2つ並ぶ。チベット高原は灰色の台形、ジェット気流は灰色の帯の矢印。上は春・秋で、ジェット気流はチベット高原の南を通る。その南の揚子江気団の一部がちぎれて、移動性高気圧になり、日本へ向かう。下は梅雨で、ジェット気流はチベット高原の北と南に分かれ、東で合流する。合流するところに、オホーツク海気団ができる",pnl(0,"春・秋",A)+pnl(166,"梅雨",B))}
 var HI='<span class="m">高</span>',LO='<span class="v">低</span>';
 
 /* ---------- 文章 ---------- */
@@ -89,7 +110,7 @@ function seasonTbl(){
   OG=nw(M('小笠原気団')+'と')+'<br>'+nw(V('オホーツク海気団')),
   GS=function(t){return nw('<span style="color:var(--muted)">'+t+'</span>')},
   AU=nw(M('小笠原気団')+' VS')+'<br>'+GS('オホーツク海気団')+'<br>'+GS('(揚子江気団)')+'<br>'+GS('シベリア気団'),
-  MV=nw('<b>移動性高気圧</b>'),AL=nw('低気圧と交互'),
+  MV=nw('<b>移動性高気圧</b>')+'<br>'+GS('(揚子江気団)'),AL=nw('低気圧と交互'),
   WN=nw('<b>西'+HI+'東'+LO+'</b>'),SU=nw('<b>南'+HI+'北'+LO+'</b>'),SB=nw(V('シベリア気団')),
   R=[['冬',SB,WN],
      ['春',MV,AL],
@@ -114,7 +135,8 @@ var POINT=hdg('気団',true)+
  '<p>'+j('冬は','西'+HI+'東'+LO+'の','気圧配置。')+'<br>'+j('夏は','南'+HI+'北'+LO+'の','気圧配置になります。')+'</p>'+figPress()+
  seasonTbl()+
  SM+'※ '+j('秋は、','シベリア気団や','移動性高気圧も、','小笠原気団と','ぶつかります。')+'</p>'+
- SM+'※ '+j('大陸南部の、','温暖・乾燥の','揚子江気団の','一部が、','移動性高気圧に','なります。')+'</p>';
+ SM+'※ '+j('大陸南部の、','温暖・乾燥の','揚子江気団の','一部が、','移動性高気圧に','なります。')+'</p>'+
+ hdg('参考：ジェット気流と気団')+figRef();
 
 var QBODY='<p>'+j('図は、','日本付近の','気団の位置です。','空欄に入る名前を、','語群から選びなさい。')+'</p>';
 var ANSQ={a1:"オホーツク海気団",a2:"小笠原気団",a3:"シベリア気団"};
