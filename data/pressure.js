@@ -64,7 +64,7 @@ var MK=function(t){return '<span style="color:var(--muted);font-size:.8rem;margi
 
 var POINT=hdg('圧力',true)+
  '<p>'+nw('面を押す力の大きさを、')+nw('面積あたりで表したものを、')+nw('<b>圧力</b>といいます。')+'</p>'+
- '<div class="formula" style="white-space:normal;padding:.8rem 1rem"><span style="font-size:.95rem">圧力(Pa) ＝ <span class="m">力(N)</span> ÷ <span class="v">面積(m²)</span></span></div>'+
+ '<div class="formula" style="white-space:normal;padding:.8rem 1rem"><span style="font-size:.95rem">圧力(Pa) ＝ <span class="frac"><span class="m">力(N)</span><span class="v">面積(m²)</span></span></span></div>'+
  SM+'※ '+nw('Pa(パスカル)は、')+nw('N/m² のことです。')+'</p>'+figMean()+
  hdg('単位変換')+
  '<p>'+M('力')+'：'+nw('100gを1Nとして、')+nw('Nにします。')+'<br>例：300g ＝ 3N</p>'+
