@@ -15,9 +15,19 @@ function ar(x1,x2,y,k){return L(x1,y,x2,y,k,1.5)+'<path d="M'+(x2-5)+','+(y-4)+'
 var S=3.2,YB=150;
 function panel(p,cx,A){
  var h=p.sat*S,full=p.vap>=p.sat,vh=Math.min(p.vap,p.sat)*S,s='';
+ var ex=0;
+ var bh=(p.vap-p.sat)*S;
  s+=R(cx-25,YB-vh,50,vh,BLUE,"none",0)+R(cx-25,YB-h,50,h,"none",RED,2);
  if(!full)s+='<text x="'+n(cx)+'" y="'+n(YB-vh/2+5)+'" font-size="14" class="b" text-anchor="middle" style="stroke:none;fill:#fff;font-weight:'+((A&&!p.av)?400:700)+'">'+p.vap+'</text>';
- if(p.vap>p.sat)s+=R(cx-25,YB-h-(p.vap-p.sat)*S,50,(p.vap-p.sat)*S,"none",RED,1.5,true);
+ if(p.vap>p.sat)s+=R(cx-25-ex,YB-h-bh,50+ex,bh,"none",RED,1.5,true);
+ if(!A){
+  var y0=YB-p.vap*S;
+  s+=T(cx+29,y0-1,14,"湿度","b")+T(cx+29,y0+15,14,p.hum,"b")+
+   T(cx,26,15,p.t+"℃","b","middle")+
+   T(cx,172,14,p.sat,"m b","middle");
+  if(p.note==="露点")s+=T(cx,YB-h-8,14,"露点","b","middle");
+  else if(p.note)s+=T(cx-4,YB-h-bh-5,12,p.note.replace(" ",""),p.nc||"b","middle");
+  return s}
  s+=T(cx+29,YB-h+13,14,p.sat,A?"g":"m b")+
   T(cx,26,15,p.t+"℃",A?(p.at?"b":"g"):"b","middle")+
   T(cx,172,14,"湿度 "+p.hum,A?(p.ah?"b":"g"):"b","middle");
@@ -27,8 +37,8 @@ function fig(P,A,label){
  var CX=P.length===3?[48,160,272]:[100,240],s='',i;
  P.forEach(function(p,k){s+=panel(p,CX[k],A)});
  for(i=0;i<P.length-1;i++)s+=T((CX[i]+CX[i+1])/2,14,12,"冷やす","g","middle")+ar(CX[i]+34,CX[i+1]-34,21,MUTED);
- if(!A)s+=R(14,206,16,12,BLUE,"none",0)+T(36,217,13,"水蒸気量","v b")+R(132,206,16,12,"#fff",RED,2)+T(154,217,13,"飽和水蒸気量","m b");
- return svg(A?204:226,label,s)}
+ if(!A)s+=R(14,190,16,12,"#fff",RED,2)+T(36,201,13,"飽和水蒸気量","m b")+R(132,190,16,12,BLUE,"none",0)+T(154,201,13,"水蒸気量","v b");
+ return svg(A?204:210,label,s)}
 
 /* ---------- 厳選ポイントの図：水蒸気13.6g/m³の空気を冷やす ---------- */
 function figPoint(){

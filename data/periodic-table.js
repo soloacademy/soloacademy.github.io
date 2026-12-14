@@ -29,7 +29,7 @@ function fig(blank){
   var RF=[[["He","ヘリウム"],["Li","リチウム"],["Be","ベリリウム"],["B","ホウ素"]],[["F","フッ素"],["Ne","ネオン"],["Si","ケイ素"],["P","リン"],["Ar","アルゴン"]]],
    RX=[[96,158.4,216.9,289.5],[96,141.3,193.5,242.1,278]],RS=10,yb=Y0+3*PY;
   RF.forEach(function(r,ri){r.forEach(function(c,ci){
-   s+='<text x="'+RX[ri][ci]+'" y="'+(yb+14+ri*16)+'" font-size="'+RS+'" class="g" style="stroke:none"><tspan font-weight="700">'+c[0]+'</tspan> '+c[1]+'</text>'})});
+   s+='<text x="'+RX[ri][ci]+'" y="'+(yb+14+ri*16)+'" font-size="'+RS+'" class="g pt-ref" style="stroke:none"><tspan font-weight="700">'+c[0]+'</tspan> '+c[1]+'</text>'})});
  }
  lab=blank?"周期表の図。1行目は、左のはしと右のはしの2マス。2行目と3行目は、8マスずつ。4行目は、左の2マス。各マスの左下に、原子番号1から20が書いてある。元素記号が空欄":
   "周期表の図。1行目は、左から水素H、右のはしにヘリウムHe。2行目は、左からリチウムLi、ベリリウムBe、ホウ素B、炭素C、窒素N、酸素O、フッ素F、ネオンNe。3行目は、左からナトリウムNa、マグネシウムMg、アルミニウムAl、ケイ素Si、リンP、硫黄S、塩素Cl、アルゴンAr。4行目は、左からカリウムK、カルシウムCa。各マスの左下に、原子番号が書いてある。表の右下の空き(カルシウムの右)に、元素名として、1行目は、He ヘリウム、Li リチウム、Be ベリリウム、B ホウ素、2行目は、F フッ素、Ne ネオン、Si ケイ素、P リン、Ar アルゴンが書いてある";
@@ -48,8 +48,14 @@ var SM='<p class="note" style="font-size:.8rem;margin:.2rem 0">';
 var HDS='font-size:1.05rem;font-weight:700;line-height:1.5;margin:1.8rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid #c9d0d7';
 function hdg(x,first){return '<h3 style="'+HDS+(first?';margin-top:.9rem':'')+'">'+x+'</h3>'}
 
+/* 印刷版だけ：図の中の参考の元素名を隠し、希ガスの右側に「参考」として縦に並べる。Web版では、.pt-sideが非表示なので、見た目は変わらない */
+var REFS=[["He","ヘリウム"],["Li","リチウム"],["Be","ベリリウム"],["B","ホウ素"],["F","フッ素"],["Ne","ネオン"],["Si","ケイ素"],["P","リン"],["Ar","アルゴン"]];
+var PTCSS='<style>.pt-side{display:none}@media print{.pt-ref{display:none}.pt-wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.4rem 1.2rem}.pt-wrap>.fig{flex:0 1 21rem;min-width:0;max-width:100%;margin:0}.pt-side{display:block;font-size:.8rem;line-height:1.7;color:var(--muted);white-space:nowrap}}</style>';
+var PTSIDE='<div class="pt-side"><div style="font-weight:700">参考</div>'+REFS.map(function(r){return '<div><b>'+r[0]+'</b> '+r[1]+'</div>'}).join('')+'</div>';
+function figWrap(){return PTCSS+'<div class="pt-wrap">'+fig(false)+PTSIDE+'</div>'}
+
 var POINT=hdg('周期表',true)+
- '<p>'+nws(['周期表は、','元素を','<b>原子番号</b>の','小さい順に','並べた表です。'])+' '+nws(['マスの左下の','小さい数字が、','原子番号です。'])+'</p>'+fig(false)+
+ '<p>'+nws(['周期表は、','元素を','<b>原子番号</b>の','小さい順に','並べた表です。'])+' '+nws(['マスの左下の','小さい数字が、','原子番号です。'])+'</p>'+figWrap()+
  SM+'※ '+nws(['縦の列は、','性質が似ています。'])+'<br>'+nws(['この配置のまま','覚えます。'])+'</p>'+
  hdg('覚え方')+GOHTML;
 

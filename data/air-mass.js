@@ -30,19 +30,24 @@ var AM=[
  {id:"a1",cx:270,cy:34,rx:66,ry:28,k:"v",nm:"オホーツク海気団",pr:"寒冷・湿潤",bw:124},
  {id:"a2",cx:262,cy:216,rx:66,ry:34,k:"m",nm:"小笠原気団",pr:"温暖・湿潤",bw:104}];
 function ell(a,col,sw,dash){return '<ellipse cx="'+a.cx+'" cy="'+a.cy+'" rx="'+a.rx+'" ry="'+a.ry+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'}
+/* 厳選ポイントの図だけ、4隅に同じ大きさで置く(右上＝オホーツク海、左上＝シベリア、右下＝小笠原。左下＝揚子江は下で描く) */
+var PTP={a1:[272,36],a3:[70,50],a2:[272,214]};
+function ptpos(a){return {id:a.id,cx:PTP[a.id][0],cy:PTP[a.id][1],rx:62,ry:30,k:a.k,nm:a.nm,pr:a.pr,bw:a.bw}}
 /* mode＝pt(名前と性質)、bl(問題：空欄・色なし)、an(解答：名前だけ) */
 function map(mode){
  var bl=mode==="bl",s=land(1.5);
  if(!bl)s+=TN(10,22,12,"大陸","g");
  AM.forEach(function(a){
+  if(mode==="pt")a=ptpos(a);
   s+=ell(a,bl?MUTED:(a.k==="m"?RED:BLUE),1.8,true);
   if(bl)s+=box(a.id,a.cx,a.cy,a.bw,26,14);
   else{s+=TN(a.cx,a.cy+(mode==="pt"?-1:5),14,a.nm,(mode==="pt"?a.k+" ":"")+"b","middle");
    if(mode==="pt")s+=TN(a.cx,a.cy+17,12,a.pr,"g","middle")}});
+ if(mode==="pt")s+=ell({cx:54,cy:212,rx:46,ry:28},MUTED,1.8,true)+TN(54,216,12,"(揚子江気団)","g","middle");
  s+=frame(1.2);
  var lab="日本付近の気団の位置を表した略図。北が上。左の灰色の面が大陸で、まわりは海。日本は、北海道・本州・四国・九州の4つの島で表してある。"+
   (bl?"気団は、大陸の上、日本の北東の海の上、日本の南東の海の上に、点線の楕円で3つある。名前は3つとも空欄":
-  "大陸の上にシベリア気団、日本の北東の海の上にオホーツク海気団、日本の南東の海の上に小笠原気団がある。"+(mode==="pt"?"シベリア気団は寒冷・乾燥、オホーツク海気団は寒冷・湿潤、小笠原気団は温暖・湿潤":""));
+  "大陸の上にシベリア気団、日本の北東の海の上にオホーツク海気団、日本の南東の海の上に小笠原気団がある。"+(mode==="pt"?"シベリア気団は寒冷・乾燥、オホーツク海気団は寒冷・湿潤、小笠原気団は温暖・湿潤。左下に、灰色の点線で、揚子江気団":""));
  return svg(262,lab,s)}
 
 /* ---------- 補充の解答の図：4コマの略図(2×2)。答えの気団に印 ---------- */
@@ -109,7 +114,7 @@ function seasonTbl(){
   H='text-align:left;padding:.3rem .6rem;line-height:1.5;',
   OG=nw(M('小笠原気団')+'と')+'<br>'+nw(V('オホーツク海気団')),
   GS=function(t){return nw('<span style="color:var(--muted)">'+t+'</span>')},
-  AU=nw(M('小笠原気団')+' VS')+'<br>'+GS('オホーツク海気団')+'<br>'+GS('(揚子江気団)')+'<br>'+GS('シベリア気団'),
+  AU=nw(M('小笠原気団')+'と')+'<br>'+GS('オホーツク海気団')+'<br>'+GS('(揚子江気団)')+'<br>'+GS('シベリア気団'),
   MV=nw('<b>移動性高気圧</b>')+'<br>'+GS('(揚子江気団)'),AL=nw('低気圧と交互'),
   WN=nw('<b>西'+HI+'東'+LO+'</b>'),SU=nw('<b>南'+HI+'北'+LO+'</b>'),SB=nw(V('シベリア気団')),
   R=[['冬',SB,WN],
