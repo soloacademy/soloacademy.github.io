@@ -84,20 +84,22 @@ function mts(y){return '<polygon points="20,'+y+' 34,'+(y-14)+' 138,'+(y-14)+' 1
 function jband(d){return '<path d="'+d+'" fill="none" stroke="'+BOX+'" stroke-width="10"/>'}
 function jhead(pts){return '<polygon points="'+pts+'" fill="'+BOX+'"/>'}
 function rarr(x1,x2,y){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+INK+'" stroke-width="1.5"/><path d="M'+(x2-6)+','+(y-4)+' L'+x2+','+y+' L'+(x2-6)+','+(y+4)+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'}
-function pnl(oy,title,body){
- return '<g transform="translate(0,'+oy+')"><rect x="0" y="0" width="340" height="158" fill="'+SEA+'"/>'+
-  '<polygon points="0,0 232,0 232,40 226,80 218,110 212,158 0,158" fill="'+FILL+'"/>'+jpn()+
-  TN(292,150,12,"日本","g","middle")+TN(4,18,14,title,"b")+body+
-  '<rect x=".6" y=".6" width="338.8" height="156.8" fill="none" stroke="'+BOX+'" stroke-width="1.2"/></g>'}
+/* 2つの図は、同じ地図：チベット高原・揚子江気団・オホーツク海気団・日本は同じ位置。変わるのは、ジェット気流の通り道だけ。上＝梅雨、下＝春・秋 */
+function pnl(oy,title,jets,hot,over){
+ return '<g transform="translate(0,'+oy+')"><rect x="0" y="0" width="340" height="160" fill="'+SEA+'"/>'+
+  '<polygon points="0,0 232,0 232,40 226,80 218,110 212,160 0,160" fill="'+FILL+'"/>'+jpn()+TN(292,150,12,"日本","g","middle")+mts(84)+jets+
+  '<ellipse cx="100" cy="130" rx="42" ry="19" fill="none" stroke="'+MUTED+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(100,142,12,"揚子江気団","g","middle")+
+  '<ellipse cx="300" cy="22" rx="38" ry="20" fill="none" stroke="'+(hot?BLUE:MUTED)+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(300,19,12,"オホーツク",hot?"v b":"g","middle")+TN(300,34,12,"海気団",hot?"v b":"g","middle")+
+  over+TN(4,18,14,title,"b")+
+  '<rect x=".6" y=".6" width="338.8" height="158.8" fill="none" stroke="'+BOX+'" stroke-width="1.2"/></g>'}
 function figRef(){
- var A=mts(52)+jband('M8,82 H228')+jhead('228,72 246,82 228,92')+TN(170,70,12,"ジェット気流","b")+
-  '<ellipse cx="100" cy="122" rx="42" ry="16" fill="none" stroke="'+MUTED+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(100,126,12,"揚子江気団","g","middle")+
-  rarr(144,166,122)+
-  '<ellipse cx="192" cy="122" rx="26" ry="14" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(192,150,12,"移動性高気圧","b","middle")+
-  rarr(220,246,122),
- B=mts(80)+jband('M8,36 H196 Q232,36 240,62')+jband('M8,104 H196 Q234,104 240,66')+jband('M240,64 L256,52')+jhead('266,42 262.5,58.3 249.7,45.5')+TN(100,26,12,"ジェット気流","b")+
-  '<ellipse cx="272" cy="22" rx="54" ry="16" fill="none" stroke="'+BLUE+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(272,26,12,"オホーツク海気団","v b","middle");
- return svg(324,"参考の図。ユーラシア大陸(左)と日本(右)の模式図で、上下に2つ並ぶ。チベット高原は灰色の台形、ジェット気流は灰色の帯の矢印。上は春・秋で、ジェット気流はチベット高原の南を通る。その南の揚子江気団の一部がちぎれて、移動性高気圧になり、日本へ向かう。下は梅雨で、ジェット気流はチベット高原の北と南に分かれ、東で合流する。合流するところに、オホーツク海気団ができる",pnl(0,"春・秋",A)+pnl(166,"梅雨",B))}
+ var W=jband('M8,36 H196 Q232,36 240,62')+jband('M8,98 H196 Q234,98 240,66')+jband('M240,64 L256,52')+jhead('266,42 262.5,58.3 249.7,45.5')+TN(100,26,12,"ジェット気流","b"),
+ S=jband('M8,122 H232')+jhead('232,112 248,122 232,132')+TN(4,110,12,"ジェット気流","b"),
+ PC='<ellipse cx="178" cy="122" rx="24" ry="13" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-dasharray="5 4"/>'+TN(178,152,12,"移動性高気圧","b","middle"),
+ G='<path d="M54,175 L60,168 L66,175 M60,168 V192" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'+TN(72,186,12,"夏へ北上","b")+
+  '<path d="M194,185 L200,192 L206,185 M200,168 V192" fill="none" stroke="'+INK+'" stroke-width="1.5"/>'+TN(212,186,12,"冬へ南下","b");
+ return svg(360,"参考の図。ユーラシア大陸(左)と日本(右)の同じ地図が、上下に2つ並ぶ。チベット高原、揚子江気団、オホーツク海気団、日本の位置は、2つとも同じ。灰色の帯の矢印がジェット気流で、変わるのはこの通り道だけ。下は春・秋で、ジェット気流はチベット高原の南を通り、揚子江気団の上を通って日本へ向かう。揚子江気団の一部がちぎれて、移動性高気圧になり、ジェット気流に乗って日本へ来る。上は梅雨で、ジェット気流はチベット高原の北と南に分かれ、東で合流する。合流するところに、オホーツク海気団ができる。春・秋から梅雨へ、ジェット気流は北へ上がる(夏へ北上)。梅雨から春・秋へ、南へ下がる(冬へ南下)。2つの図の間に、上向きの矢印と、下向きの矢印がある",
+  pnl(0,"梅雨",W,true,'')+pnl(200,"春・秋",S,false,PC)+G)}
 var HI='<span class="m">高</span>',LO='<span class="v">低</span>';
 
 /* ---------- 文章 ---------- */

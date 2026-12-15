@@ -17,11 +17,11 @@ function down(x,y1,y2){return line(x,y1,x,y2,INK,1.5)+'<path d="M'+n(x-5)+','+n(
 
 /* ---------- 厳選ポイントの図：銅に酸素が結びついて、酸化銅になる(数字なし) ---------- */
 function figPoint(){
- var y=36,h=34,s=rect(20,y,90,h,FR,RED)+TN(65,y+22,14,"銅","m b","middle")+
-  T(152,y+h/2-8,13,"加熱","b","middle")+right(124,180,y+h/2)+
-  rect(196,y,90,h,FR,RED)+TN(241,y+22,14,"銅","m b","middle")+
-  rect(286,y,40,h,FB,BLUE)+TN(306,y+22,13,"酸素","v b","middle")+
-  T(306,22,12,"増えた","v b","middle")+brUp(286,326,28)+
+ var y=36,h=34,s=rect(20,y,104,h,FR,RED)+TN(72,y+22,14,"銅","m b","middle")+
+  T(160,y+h/2-8,13,"加熱","b","middle")+right(136,184,y+h/2)+
+  rect(196,y,104,h,FR,RED)+TN(248,y+22,14,"銅","m b","middle")+
+  rect(300,y,26,h,FB,BLUE)+TN(313,y+22,12,"酸素","v b","middle")+
+  T(313,22,12,"増えた","v b","middle")+brUp(300,326,28)+
   brDn(196,326,y+h+8)+T(261,y+h+26,14,"酸化銅","b","middle");
  return svg(104,"銅を加熱すると、銅に酸素が結びついて、酸化銅ができる図。左は銅。右は酸化銅で、銅の部分と、結びついた酸素の部分がある。酸素の分だけ、質量が増える",s)}
 
